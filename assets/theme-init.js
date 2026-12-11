@@ -1,7 +1,10 @@
-// Restore the explicit choice before painting; dark remains the default.
+const systemThemeQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
+let preferredTheme;
 try {
-    if (localStorage.getItem('pukno-theme') === 'light') {
-        document.documentElement.dataset.theme = 'light';
-        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
-    }
-} catch (_) { /* Storage may be unavailable in private or restricted contexts. */ }
+    const saved = localStorage.getItem('pukno-theme');
+    if (saved === 'dark' || saved === 'light') preferredTheme = saved;
+} catch (_) { /* System detection still works without storage. */ }
+
+const resolveTheme = () => preferredTheme || (systemThemeQuery?.matches ? 'dark' : 'light');
+document.documentElement.dataset.theme = resolveTheme();
+document.querySelector('meta[name="theme-color"]').content = resolveTheme() === 'dark' ? '#090909' : '#ffffff';

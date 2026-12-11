@@ -1,0 +1,40 @@
+.platform-hero .hero-particles { display: none; }
+.platform-hero .orbit-lines { pointer-events: none; }
+.platform-hero .node-context { --delay: 2s; }
+.platform-hero .node-intelligence { --delay: 4s; }
+.platform-hero .node-agents { --delay: 6s; }
+.platform-hero .node-compute { --delay: 8s; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .platform-hero .orbit-logo { animation: hero-breathe 5s ease-in-out infinite; }
+    .platform-hero .waves { animation: hero-waves 9s ease-in-out infinite alternate; }
+    .platform-hero .orbit-node { animation: hero-light 10s ease-in-out var(--delay, 0s) infinite; }
+    .platform-hero .hero-particles {
+        display: inline;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-dasharray: .3 100;
+        opacity: .7;
+        animation: hero-flow 4s linear infinite;
+    }
+}
+
+@keyframes hero-breathe { 50% { transform: scale(1.055); } }
+@keyframes hero-waves { to { transform: translateY(7px); opacity: .25; } }
+@keyframes hero-flow { to { stroke-dashoffset: -100.3; } }
+@keyframes hero-light { 10% { border-color: currentColor; box-shadow: 0 0 12px var(--mono-border); } 20%, 100% { border-color: var(--mono-border); } }
+
+@media (hover: hover) {
+    .platform-hero .orbit-node:hover .icon { stroke-width: 2.4; }
+    .platform-hero .orbit:has(.node-memory:hover) #hero-memory,
+    .platform-hero .orbit:has(.node-context:hover) #hero-context,
+    .platform-hero .orbit:has(.node-intelligence:hover) #hero-intelligence,
+    .platform-hero .orbit:has(.node-agents:hover) #hero-agents,
+    .platform-hero .orbit:has(.node-compute:hover) #hero-compute {
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-dasharray: none;
+    }
+}
