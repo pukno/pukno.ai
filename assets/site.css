@@ -4177,6 +4177,7 @@ html[lang="el"] .links { gap: 14px; font-size: 12px; }
     --shadow: 0 22px 70px rgba(0,0,0,.24);
     --r: 20px;
     --max: 1280px;
+    --nav-height: 76px;
     --mono-page: #090909;
     --mono-subtle: #111;
     --mono-card: #171717;
@@ -4227,7 +4228,7 @@ body { color: var(--mono-ink); font-family: -apple-system, BlinkMacSystemFont, "
 .soft, [data-theme="light"] .soft { background: var(--mono-subtle); }
 .container { max-width: var(--max); }
 .nav, [data-theme="light"] .nav {
-    height: 76px;
+    height: var(--nav-height);
     background: color-mix(in srgb, var(--mono-page) 90%, transparent);
     border-bottom: 1px solid var(--mono-border);
     backdrop-filter: blur(18px);
@@ -4387,7 +4388,7 @@ footer, [data-theme="light"] footer { background: var(--mono-subtle); color: var
 .notify-modal-close, [data-theme="light"] .notify-modal-close { color: var(--mono-ink); background: var(--mono-card); border-color: var(--mono-border); }
 :where(a, button, summary):focus-visible { outline: 2px solid var(--mono-ink); outline-offset: 3px; }
 @media (max-width: 980px) {
-    .nav, [data-theme="light"] .nav { height: 66px; }
+    :root { --nav-height: 66px; }
     .mobile-menu, [data-theme="light"] .mobile-menu { background: var(--mono-page); color: var(--mono-ink); border-color: var(--mono-border); }
     .mobile-menu a, [data-theme="light"] .mobile-menu a { color: var(--mono-ink); }
 }
@@ -4539,10 +4540,10 @@ footer, [data-theme="light"] footer { background: var(--mono-subtle); color: var
     height: auto;
     min-height: 300px;
     aspect-ratio: 16 / 10;
-    background: radial-gradient(ellipse at 25% 15%, rgba(95, 160, 153, .24), transparent 65%), linear-gradient(145deg, #102222, #071010 80%);
+    background: radial-gradient(ellipse at 25% 15%, rgba(255, 255, 255, .09), transparent 65%), linear-gradient(145deg, #1a1a1a, #0b0b0b 80%);
 }
 .future-card .escreen strong { font-size: clamp(21px, 2.4vw, 27px); line-height: 1.2; margin-top: 38px; }
-.future-card .escreen .reply { margin-top: 24px; }
+.future-card .escreen .reply { margin-top: 24px; background: #242424; border-color: #444; color: #ededed; }
 .future-card .iphone { width: 210px; max-width: 100%; height: 350px; padding: 48px 16px 18px; border: 7px solid #454d4d; border-radius: 36px; box-shadow: 0 20px 50px rgba(0, 0, 0, .2); }
 .future-card .iphone .island { width: 68px; height: 18px; top: 10px; }
 .future-card .iphone strong { font-size: 20px; margin-top: 38px; }
@@ -4579,4 +4580,169 @@ footer, [data-theme="light"] footer { background: var(--mono-subtle); color: var
     .future-card .eco-mac .ebase { height: 12px; }
     .future-card .ecosystem { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
     .future-agent-window { padding: 20px; }
+}
+
+.eyebrow.numbered-eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .13em;
+    color: var(--mono-muted);
+}
+
+.section .display.section-heading {
+    font-size: clamp(33px, 4vw, 54px);
+    line-height: 1.12;
+    letter-spacing: -.045em;
+    font-weight: 650;
+}
+
+/* Technology section and signup capability cards. */
+.platform-capabilities.section { padding-block: clamp(56px, 8vw, 112px); background: var(--mono-subtle); border-block: 1px solid var(--mono-border); }
+.platform-capabilities .center-head { text-align: center; max-width: 840px; margin: 0 auto 42px; }
+.platform-capabilities .center-head p { margin: 18px auto 0; max-width: 690px; }
+.platform-capabilities .numbered-eyebrow { margin-bottom: 14px; }
+
+.cta-capabilities { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0 auto 24px; }
+.cta-capabilities .pillar { padding: 14px 12px; border: 1px solid var(--mono-border); border-radius: 12px; background: var(--surface); }
+.cta-capabilities .card-top { display: flex; justify-content: center; margin-bottom: 8px; }
+.cta-capabilities .icon { width: 20px; height: 20px; }
+.cta-capabilities h3 { margin: 0 0 4px; font-size: 15px; line-height: 1.25; }
+.cta-capabilities strong { font-size: 12px; }
+.cta-capabilities p { margin: 4px 0 0; color: var(--mono-muted); font-size: 12px; line-height: 1.5; }
+@media (max-width: 800px) {
+    .cta-capabilities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cta-capabilities .pillar:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 650px) {
+    .platform-capabilities .center-head { margin-bottom: 25px; }
+}
+
+/* Compute environments diagram. */
+.platform-compute .compute-diagram { max-width: 900px; margin: auto; }
+.platform-compute .compute-top { border: 1px solid var(--mono-border); border-radius: 8px; background: var(--surface); padding: 15px; text-align: center; max-width: 440px; margin: auto; font-weight: 650; }
+.platform-compute .compute-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+.platform-compute .compute-brand img { border-radius: 8px; object-fit: contain; }
+.platform-compute .compute-intelligence {
+    padding: clamp(16px, 3vw, 28px);
+    border: 1px solid var(--mono-border);
+    border-radius: 16px;
+    background: var(--surface);
+    text-align: center;
+}
+.platform-compute .compute-intelligence h4 { margin: 0 0 16px; font-size: 22px; line-height: 1.25; }
+.platform-compute .intelligence-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.platform-compute .intelligence-node {
+    display: grid;
+    align-content: center;
+    gap: 4px;
+    padding: 14px 10px;
+    border: 1px solid var(--mono-border);
+    border-radius: 10px;
+    background: var(--mono-subtle);
+}
+.platform-compute .intelligence-node:last-child { grid-column: 1 / -1; }
+.platform-compute .intelligence-node > span { font-size: 13px; color: var(--mono-muted); }
+.platform-compute :is(.intelligence-heading, .diagram-label) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.platform-compute .intelligence-heading img {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    border-radius: 4px;
+    object-fit: contain;
+}
+.platform-compute .diagram-icon { width: 20px; height: 20px; flex: none; }
+.platform-compute .secondary-top { font-weight: 500; color: var(--mono-muted); }
+.platform-compute .compute-stem { height: 20px; border-left: 1px solid var(--mono-muted); margin-left: 50%; }
+.platform-compute .compute-branches { height: 35px; position: relative; }
+.platform-compute .compute-branches:before { content: ""; position: absolute; top: 0; left: 50%; height: 17px; border-left: 1px solid var(--mono-muted); }
+.platform-compute .compute-branches:after { content: ""; position: absolute; left: 16.67%; right: 16.67%; top: 17px; bottom: 0; border: 1px solid var(--mono-muted); border-bottom: 0; }
+.platform-compute .compute-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; }
+.platform-compute .compute-node { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 25px 16px; border: 1px solid var(--mono-border); border-radius: 12px; background: var(--surface); gap: 10px; }
+.platform-compute .compute-node:nth-child(2):before { content: ""; position: absolute; bottom: 100%; height: 18px; border-left: 1px solid var(--mono-muted); }
+.platform-compute .compute-node--future { border-style: dashed; }
+.platform-compute .compute-node h4 { font-size: 20px; }
+.platform-compute .compute-node p { font-size: 14px; color: var(--mono-muted); }
+.platform-compute .compute-node .icon { width: 26px; height: 26px; }
+.platform-compute .compute-node small { font: 11px ui-monospace, monospace; color: var(--mono-muted); }
+.platform-compute .compute-node h4, .platform-compute .compute-node p { margin: 0; }
+.platform-compute .compute-node h4 { line-height: 1.25; }
+@media (max-width: 650px) {
+    .platform-compute .intelligence-grid,
+    .platform-compute .compute-grid { grid-template-columns: minmax(0, 1fr); }
+    .platform-compute .compute-branches { height: 20px; border-left: 1px solid var(--mono-muted); margin-left: 50%; }
+    .platform-compute .compute-branches::before,
+    .platform-compute .compute-branches::after,
+    .platform-compute .compute-node:nth-child(2)::before { display: none; }
+}
+
+/* Agent branches and shared sandboxed execution environments. */
+.platform-compute .architecture-agents {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 28px 0 0;
+}
+.platform-compute .architecture-agents::before,
+.platform-compute .architecture-agents::after,
+.platform-compute .architecture-agents li::before {
+    content: "";
+    position: absolute;
+    border-color: var(--mono-muted);
+    border-style: solid;
+    border-width: 0 0 0 1px;
+}
+.platform-compute .architecture-agents::before { top: 8px; height: 10px; left: 50%; }
+.platform-compute .architecture-agents::after {
+    top: 18px;
+    inset-inline: calc((100% - 24px) / 8);
+    border-width: 1px 0 0;
+}
+.platform-compute .architecture-agents li,
+.platform-compute .execution-node {
+    position: relative;
+    padding: 10px 8px;
+    border: 1px solid var(--mono-border);
+    border-radius: 8px;
+    background: var(--mono-page);
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.4;
+}
+.platform-compute .architecture-agents li { display: grid; align-content: center; }
+.platform-compute .architecture-agents li::before { bottom: 100%; height: 11px; left: 50%; }
+.platform-compute .execution-links { grid-column: 1 / -1; height: 40px; }
+.platform-compute .execution-links svg {
+    display: block;
+    width: calc((100% + 14px) / 3);
+    height: 100%;
+    margin-left: calc((100% - 28px) / 6);
+    overflow: visible;
+    fill: none;
+    stroke: var(--mono-muted);
+}
+.platform-compute .execution-node span { display: block; margin-top: 4px; color: var(--mono-muted); }
+.platform-compute .execution-caption { max-width: 560px; margin: 18px auto 0; text-align: center; }
+.platform-compute .execution-caption h4 { margin: 0 0 4px; font-size: 15px; }
+.platform-compute .execution-caption p { margin: 0; color: var(--mono-muted); font-size: 13px; }
+@media (max-width: 650px) {
+    .platform-compute .architecture-agents { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 8px; }
+    .platform-compute .architecture-agents::before,
+    .platform-compute .architecture-agents::after,
+    .platform-compute .architecture-agents li::before,
+    .platform-compute .execution-links { display: none; }
+    .platform-compute .compute-grid { row-gap: 14px; }
 }

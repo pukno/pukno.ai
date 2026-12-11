@@ -36,6 +36,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/platform-hero.css">
 </head>
 
 <body>
@@ -45,10 +46,10 @@
                     src="assets/pukno-logo-darkmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG" data-light-src="assets/pukno-logo-lightmode.JPG"
                     alt="Λογότυπο PUKNO">PUKNO</a>
             <nav class="links" aria-label="Κύρια πλοήγηση">
-                <a href="#context" data-nav-link>Η μνήμη σου</a>
+                <a href="#technology" data-nav-link>Τεχνολογία</a>
+                <a href="#product" data-nav-link>Προϊόν</a>
                 <a href="#privacy" data-nav-link>Ιδιωτικότητα</a>
-                <a href="#product" data-nav-link>Το PUKNO σήμερα</a>
-                <a href="#future" data-nav-link>Το μέλλον του PUKNO</a>
+                <a href="#future" data-nav-link>Οδικός χάρτης</a>
                 <a href="#faq" data-nav-link>Συχνές ερωτήσεις</a>
             </nav>
             <a class="pill" href="#notify" aria-haspopup="dialog">Ζήτησε πρόσβαση</a>
@@ -71,280 +72,278 @@
             </button>
         </div>
         <nav class="mobile-menu" id="mobile-navigation" aria-label="Πλοήγηση για κινητά" hidden>
-            <a href="#context" data-nav-link>Η μνήμη σου</a>
+            <a href="#technology" data-nav-link>Τεχνολογία</a>
+            <a href="#product" data-nav-link>Προϊόν</a>
             <a href="#privacy" data-nav-link>Ιδιωτικότητα</a>
-            <a href="#product" data-nav-link>Το PUKNO σήμερα</a>
-            <a href="#future" data-nav-link>Το μέλλον του PUKNO</a>
+            <a href="#future" data-nav-link>Οδικός χάρτης</a>
             <a href="#faq" data-nav-link>Συχνές ερωτήσεις</a>
         </nav>
     </header>
     <main id="top">
-        <section class="section dark hero hero--split">
-            <div class="container hero-layout">
-                <div class="hero-copy">
+        <section class="platform-hero" aria-labelledby="platform-hero-title">
+            <div class="eyebrow">
+                Τοπικά • Ιδιωτικά • Κρυπτογραφημένα
+            </div>
+            <h1 id="platform-hero-title">Personalised Intelligence</h1>
+            <p class="hero-tagline">Μόνο για σένα</p>
+            <p class="hero-lead">Μια πλατφόρμα προσωπικής νοημοσύνης που δίνει προτεραιότητα στην τοπική επεξεργασία και συνδυάζει προσωπική και διαρκή μνήμη. Η επεξεργασία γίνεται τοπικά ή μέσω Confidential Compute.</p>
+            <div class="actions">
+                <a class="btn primary" href="#notify" aria-haspopup="dialog">Ζήτησε πρόσβαση <span aria-hidden="true">↗</span></a>
+                <a class="btn secondary" href="#product">Εξερεύνησε το PUKNO <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="orbit" role="group" aria-label="Πέντε δυνατότητες του PUKNO">
+                <svg class="orbit-lines" viewBox="0 0 1000 370" preserveAspectRatio="none" aria-hidden="true">
+                    <g class="waves">
+                        <path d="M-30 95 C260 -20, 690 420, 1030 90"/>
+                        <path d="M-30 110 C260 -1, 690 405, 1030 103"/>
+                        <path d="M-30 125 C260 18, 690 390, 1030 116"/>
+                        <path d="M-30 140 C260 37, 690 375, 1030 129"/>
+                        <path d="M-30 155 C260 56, 690 360, 1030 142"/>
+                        <path d="M-30 170 C260 75, 690 345, 1030 155"/>
+                        <path d="M-30 185 C260 94, 690 330, 1030 168"/>
+                        <path d="M-30 200 C260 113, 690 315, 1030 181"/>
+                        <path d="M-30 215 C260 132, 690 300, 1030 194"/>
+                        <path d="M-30 230 C260 151, 690 285, 1030 207"/>
+                        <path d="M-30 245 C260 170, 690 270, 1030 220"/>
+                        <path d="M-30 260 C260 189, 690 255, 1030 233"/>
+                        <path d="M-30 275 C260 208, 690 240, 1030 246"/>
+                        <path d="M-30 290 C260 227, 690 225, 1030 259"/>
+                        <path d="M-30 305 C260 246, 690 210, 1030 272"/>
+                        <path d="M-30 320 C260 265, 690 195, 1030 285"/>
+                        <path d="M-30 335 C260 284, 690 180, 1030 298"/>
+                        <path d="M-30 350 C260 303, 690 165, 1030 311"/>
+                        <path d="M-30 365 C260 322, 690 150, 1030 324"/>
+                    </g>
+                    <g class="spokes">
+                        <path d="M500 185 L190 88.80000000000001"/>
+                        <path d="M500 185 L810 88.80000000000001"/>
+                        <path d="M500 185 L150 281.2"/>
+                        <path d="M500 185 L850 281.2"/>
+                        <path d="M500 185 L500 336.7"/>
+                        <ellipse cx="500" cy="185" rx="260" ry="125"/>
+                    </g>
+                </svg>
+                <div class="orbit-core">
+                    <img class="orbit-logo" src="assets/pukno-logo-darkmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG" data-light-src="assets/pukno-logo-lightmode.JPG" width="70" height="70" alt="">
+                    <span>PUKNO</span>
+                </div>
+                <div class="orbit-node" style="--x:19%;--y:24%">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 5C8 0 3 4 4 8c-5 3-3 9 1 10 0 5 7 6 7 1m0-14c4-5 9-1 8 3 5 3 3 9-1 10 0 5-7 6-7 1V5M5 8l3 2v4m11-6-3 2v4M5 18l3-2m11 2-3-2"/>
+                    </svg>
+                    <span>Μνήμη</span>
+                </div>
+                <div class="orbit-node" style="--x:81%;--y:24%">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="5" r="3"/>
+                        <circle cx="5" cy="19" r="3"/>
+                        <circle cx="19" cy="19" r="3"/>
+                        <path d="m10 8-4 8m8-8 4 8M8 19h8"/>
+                    </svg>
+                    <span>Context</span>
+                </div>
+                <div class="orbit-node" style="--x:15%;--y:76%">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/>
+                    </svg>
+                    <span>Νοημοσύνη</span>
+                </div>
+                <div class="orbit-node" style="--x:85%;--y:76%">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="8" y="2" width="8" height="6" rx="1"/>
+                        <rect x="2" y="16" width="8" height="6" rx="1"/>
+                        <rect x="14" y="16" width="8" height="6" rx="1"/>
+                        <path d="M12 8v4H6v4m6-4h6v4"/>
+                    </svg>
+                    <span>Agents</span>
+                </div>
+                <div class="orbit-node" style="--x:50%;--y:91%">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="5" y="5" width="14" height="14" rx="2"/>
+                        <rect x="9" y="9" width="6" height="6"/>
+                        <path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>
+                    </svg>
+                    <span>Υπολογιστική ισχύς</span>
+                </div>
+            </div>
+            <div class="hero-note">
+                Για Mac. Σχεδιασμένο γύρω από εσένα.
+            </div>
+        </section>
 
 
-                    <div class="eyebrow cyan reveal">
-                        Προσωπική τεχνητή νοημοσύνη
-                    </div>
 
 
-                    <h1 class="reveal">Προσωπική μνήμη<br><span class="gradient">για το AI σου.</span></h1>
 
-                    <p class="lead reveal">Η τεχνητή νοημοσύνη γίνεται προσωπική όταν θυμάται.</p>
+
+
+
+
+
+
+
+
+
+
+        <section id="technology" class="section platform-capabilities" aria-labelledby="compute-heading">
+            <section id="compute" class="container platform-compute" aria-labelledby="compute-heading">
+                <div class="center-head">
+                    <div class="eyebrow numbered-eyebrow">01 / Τεχνολογία</div>
+                    <h2 class="display section-heading" id="compute-heading">
+                        Μία πλατφόρμα νοημοσύνης. Διαφορετικά περιβάλλοντα εκτέλεσης.
+                    </h2>
                     <p>
-                        <strong>Το PUKNO δημιουργεί μια ιδιωτική μνήμη από όλα όσα βλέπεις, διαβάζεις και δουλεύεις, κάνοντας το AI σου πραγματικά προσωπικό.</strong>
+                        Τοπικό υλικό από προεπιλογή, προαιρετική απομακρυσμένη εκτέλεση όταν χρειάζεται, και μακροπρόθεσμο όραμα κατανεμημένης εκτέλεσης.
                     </p>
-
-
-
-
-
-                    <div class="hero-actions reveal"><a class="btn primary" href="#notify" aria-haspopup="dialog">Ζήτησε
-                            πρόσβαση</a><a class="btn secondary" href="#product">Δες το στην πράξη</a></div>
-
-
                 </div>
-                <div class="mac-stage reveal" id="hero-slider" role="region" aria-roledescription="carousel"
-                    aria-label="Προεπισκοπήσεις του PUKNO">
-                    <div class="glow"></div>
-                    <div class="mac">
-                        <div class="screen-shell">
-                            <div class="screen-viewport" id="hero-slides">
-                                <figure class="hero-slide hero-slide--fill" id="hero-slide-timeline" role="group"
-                                    aria-roledescription="slide" aria-label="1 από 5: Χρονολόγιο"
-                                    data-caption="Όλη σου η μέρα, σε ένα χρονολόγιο. Δες πώς πέρασε η μέρα σου στις εφαρμογές σου και γύρισε σε οποιαδήποτε στιγμή.">
-                                    <img src="assets/screenshots/darkmode/3_pukno_screen_timeline_sidebar_closed.png"
-                                        alt="Χρονολόγιο ημέρας του PUKNO με ιστόγραμμα δραστηριότητας, λίστα συμβάντων και επιλεγμένο συμβάν Spotify"
-                                        decoding="async" fetchpriority="high">
-                                </figure>
-                                <figure class="hero-slide hero-slide--fill" id="hero-slide-activity" role="group"
-                                    aria-roledescription="slide" aria-label="2 από 5: Δραστηριότητα"
-                                    data-caption="Η δραστηριότητά σου με μια ματιά. Δες πόσο χρόνο αφιερώνεις, πόσες δραστηριότητες καταγράφηκαν και ποιες εφαρμογές χρησιμοποιείς περισσότερο."
-                                    hidden>
-                                    <img src="assets/screenshots/darkmode/2_pukno_screen_activity_sidebar_closed.png"
-                                        alt="Επισκόπηση δραστηριότητας του PUKNO με συνολικά συμβάντα, ενεργό χρόνο και συχνά χρησιμοποιούμενες εφαρμογές"
-                                        decoding="async" loading="lazy">
-                                </figure>
-
-                                <figure class="hero-slide hero-slide--fill" id="hero-slide-search" role="group"
-                                    aria-roledescription="slide" aria-label="3 από 5: Αναζήτηση"
-                                    data-caption="Βρες ακριβώς αυτό που ψάχνεις. Αναζήτησε στο ιστορικό σου και περιόρισε τα αποτελέσματα με φίλτρα."
-                                    hidden>
-                                    <img src="assets/screenshots/darkmode/3_pukno_screen_timeline_search_sidebar_closed.png"
-                                        alt="Αποτελέσματα αναζήτησης για Rust στο χρονολόγιο του PUKNO με φίλτρα δραστηριότητας και ημερομηνίας"
-                                        decoding="async" loading="lazy">
-                                </figure>
-                                <figure class="hero-slide hero-slide--fill" id="hero-slide-quick-look" role="group"
-                                    aria-roledescription="slide" aria-label="4 από 5: Προεπισκόπηση"
-                                    data-caption="Ξαναδές όσα είδες. Δες ξανά οποιοδήποτε αποθηκευμένο στιγμιότυπο της οθόνης σου."
-                                    hidden>
-                                    <img src="assets/screenshots/darkmode/3_pukno_screen_timeline_search_quicklook_sidebar_closed.png"
-                                        alt="Προεπισκόπηση του PUKNO με καταγεγραμμένο στιγμιότυπο του Spotify"
-                                        decoding="async" loading="lazy">
-                                </figure>
-                                <figure class="hero-slide hero-slide--fill" id="hero-slide-chat" role="group"
-                                    aria-roledescription="slide" aria-label="5 από 5: Συνομιλία"
-                                    data-caption="Η τεχνητή νοημοσύνη, στο Mac σου. Επίλεξε το μοντέλο AI που προτιμάς και διατήρησε τις συνομιλίες σου δίπλα στο ιστορικό της δραστηριότητάς σου."
-                                    hidden>
-                                    <img src="assets/screenshots/darkmode/5_pukno_screen_chat_timeline_sidebar_closed.png"
-                                        alt="Συνομιλία του PUKNO που ανακαλεί τη δραστηριότητα του προηγούμενου απογεύματος, με συμβάντα και χρονικές σημάνσεις"
-                                        decoding="async" loading="lazy">
-                                </figure>
-
-
+                <div class="compute-diagram">
+                    <div class="compute-top compute-brand">
+                        <img src="assets/pukno-logo-darkmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG"
+                            data-light-src="assets/pukno-logo-lightmode.JPG" width="44" height="44" alt="">
+                        <strong>PUKNO</strong>
+                    </div>
+                    <div class="compute-stem" aria-hidden="true"></div>
+                    <div class="compute-intelligence" id="architecture">
+                        <h4 class="intelligence-heading">
+                            <img src="assets/pukno-logo-darkmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG"
+                                data-light-src="assets/pukno-logo-lightmode.JPG" width="22" height="22" alt="">
+                            <span>PUKNO Intelligence</span>
+                        </h4>
+                        <div class="intelligence-grid">
+                            <div class="intelligence-node">
+                                <strong class="diagram-label">
+                                    <svg class="diagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5C8 0 3 4 4 8c-5 3-3 9 1 10 0 5 7 6 7 1m0-14c4-5 9-1 8 3 5 3 3 9-1 10 0 5-7 6-7 1V5M5 8l3 2v4m11-6-3 2v4M5 18l3-2m11 2-3-2"/></svg>
+                                    <span>Μνήμη</span>
+                                </strong>
+                                <span>Διαρκής · Δομημένη · Κρυπτογραφημένη</span>
                             </div>
-                        </div>
-                        <div class="base"></div>
-                    </div>
-                    <div class="hero-slider-controls">
-                        <button type="button" data-slide-prev aria-label="Προηγούμενη προεπισκόπηση"
-                            aria-controls="hero-slides">←</button>
-                        <div class="hero-slide-options" role="group" aria-label="Επιλογή προεπισκόπησης">
-                            <button type="button" data-slide="0" aria-controls="hero-slide-timeline"
-                                aria-pressed="true">Χρονολόγιο</button>
-                            <button type="button" data-slide="1" aria-controls="hero-slide-activity"
-                                aria-pressed="false">Δραστηριότητα</button>
-
-                            <button type="button" data-slide="2" aria-controls="hero-slide-search"
-                                aria-pressed="false">Αναζήτηση</button>
-                            <button type="button" data-slide="3" aria-controls="hero-slide-quick-look"
-                                aria-pressed="false">Προεπισκόπηση</button>
-                            <button type="button" data-slide="4" aria-controls="hero-slide-chat"
-                                aria-pressed="false">Συνομιλία</button>
-
-                        </div>
-                        <button type="button" data-slide-next aria-label="Επόμενη προεπισκόπηση"
-                            aria-controls="hero-slides">→</button>
-                    </div>
-                    <p class="hero-slide-caption" id="hero-slide-caption" aria-live="polite" aria-atomic="true">Όλη σου
-                        η μέρα, σε ένα χρονολόγιο. Δες πώς πέρασε η μέρα σου στις εφαρμογές σου και γύρισε σε
-                        οποιαδήποτε στιγμή.</p>
-                </div>
-            </div>
-            <div class="container">
-                <div class="hero-details">
-                    <div class="hero-sub-wrap reveal">
-
-                        <p class="hero-sub" style="font-size:16px;">
-                            <span><i class="fa-solid fa-shield-halved"></i>&nbsp;&nbsp;Τοπικά </span>&nbsp; • &nbsp;
-                            <span><i class="fa-solid fa-lock"></i>&nbsp;&nbsp;Ιδιωτικά </span>&nbsp; • &nbsp;
-                            <span><i class="fa-solid fa-key"></i>&nbsp;&nbsp;Κρυπτογραφημένα </span>
-                        </p>
-                    </div>
-                    <p class="small-note reveal">Σχεδιασμένο με προτεραιότητα στην ιδιωτικότητά σου. Τοπικά στο Mac σου.
-                        Με τον έλεγχο στα χέρια σου.</p>
-                </div>
-            </div>
-        </section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        <section class="section light ask" id="context">
-            <div class="container">
-                <div class="ask-wrap">
-                    <div>
-                        <div class="eyebrow reveal">Ρώτησε όπως θα ρωτούσες έναν φίλο.</div>
-                        <h2 class="display reveal"><span>Εσύ θυμάσαι κάτι.</span><span>Το PUKNO θυμάται τα υπόλοιπα.</span></h2>
-                        <p class="lead reveal">Κάνε ερωτήσεις με φυσικό τρόπο. Το PUKNO συνδέει πληροφορίες από όλη την ψηφιακή σου ζωή, για να σου δίνει απαντήσεις βασισμένες στις δικές σου εμπειρίες και αναμνήσεις.</p>
-                        <div class="ask-list reveal">
-                            <div>«Ποιο ήταν εκείνο το ξενοδοχείο που βρήκα όταν σχεδίαζα το ταξίδι μου στην Ιταλία;»</div>
-                            <div>«Βρες το PDF χρηματοοικονομικής από τις διαλέξεις του MBA μου και φτιάξε μια λίστα με όλα τα βιβλία που αναφέρει.»</div>
-                            <div>«Βρες το άρθρο που διάβασα τον προηγούμενο μήνα για τη βελτίωση του ύπνου και σύνοψε τις προτάσεις του.»</div>
-                            <div>«Βρες εκείνα τα βίντεο στο YouTube που είδα για ταξίδια στην Ελλάδα και φτιάξε μια λίστα με όλα τα ξενοδοχεία και τα μέρη που πρότειναν.»</div>
-                        </div>
-                    </div>
-                    <div class="phone-card reveal">
-                        <div class="assistant-mark"><img
-                                src="assets/pukno-logo-darkmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG" data-light-src="assets/pukno-logo-lightmode.JPG"
-                                alt="">PUKNO</div>
-                        <div class="bigq">Ποια μέρη σκεφτόμουν για μια απόδραση το Σαββατοκύριακο και τι μου άρεσε στο καθένα;</div>
-                        <div class="response">
-                            <div class="response-label">ΒΡΕΘΗΚΕ ΣΤΗ ΜΝΗΜΗ ΣΟΥ</div>
-                            <p>Είχες ψάξει για το Ναύπλιο, την Ύδρα και την Αράχωβα. Δες τι ξεχώριζε στα άρθρα και τα βίντεο που είδες.</p>
-                            <div class="destination-results">
-                                <article class="destination-card">
-                                    <img src="assets/destinations/nafplio.jpg" alt="Το Δημαρχείο Ναυπλίου στην παλιά πόλη" width="960" height="640" loading="lazy" decoding="async">
-                                    <h3>Ναύπλιο</h3>
-                                    <p>Βόλτες στην παλιά πόλη και κοντινές παραλίες.</p>
-                                    <small>Άρθρο · 8 Οκτ</small>
-                                </article>
-                                <article class="destination-card">
-                                    <img src="assets/destinations/hydra.jpg" alt="Η πόλη και το λιμάνι της Ύδρας" width="960" height="634" loading="lazy" decoding="async">
-                                    <h3>Ύδρα</h3>
-                                    <p>Δρόμοι χωρίς αυτοκίνητα και πιο χαλαροί ρυθμοί.</p>
-                                    <small>Βίντεο YouTube · 10 Οκτ</small>
-                                </article>
-                                <article class="destination-card">
-                                    <img src="assets/destinations/arachova.jpg" alt="Η Αράχωβα στην πλαγιά του βουνού" width="960" height="638" loading="lazy" decoding="async">
-                                    <h3>Αράχωβα</h3>
-                                    <p>Θέα στο βουνό και ζεστοί, φιλόξενοι ξενώνες.</p>
-                                    <small>Ταξιδιωτικός οδηγός · 12 Οκτ</small>
-                                </article>
+                            <div class="intelligence-node">
+                                <strong class="diagram-label">
+                                    <svg class="diagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="m10 8-4 8m8-8 4 8M8 19h8"/></svg>
+                                    <span>Πλαίσιο</span>
+                                </strong>
+                                <span>Ανάκτηση · Σχέσεις · Συνάφεια</span>
                             </div>
-                            <aside class="destination-insight">
-                                <h3>ΤΙ ΕΙΧΕ ΣΗΜΑΣΙΑ ΓΙΑ ΣΕΝΑ</h3>
-                                <p>Οι αναζητήσεις σου δείχνουν ότι ήθελες ένα χαλαρό Σαββατοκύριακο, με όμορφες διαδρομές για περπάτημα και ξεχωριστά καταλύματα—όχι ένα γεμάτο πρόγραμμα αξιοθέατων.</p>
-                            </aside>
-                            <p class="destination-demo">Ενδεικτικό παράδειγμα · Οι πηγές και οι ημερομηνίες είναι υποθετικές.</p>
-                            <details class="destination-credits">
-                                <summary>Πηγές φωτογραφιών</summary>
-                                <p>Μικρογραφίες από το Wikimedia Commons, με περικοπή για την προβολή. Οι άδειες αφορούν μόνο τις φωτογραφίες.</p>
-                                <ul>
-                                    <li><a href="https://commons.wikimedia.org/wiki/File:Δημαρχείο_Ναυπλίου,_Nafplio_Town_Hall.jpg">Nafplio Town Hall — Apaleutos25</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-                                    <li><a href="https://commons.wikimedia.org/wiki/File:Hydra_town_01.jpg">Hydra town — Herbert Ortner, Vienna, Austria</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
-                                    <li><a href="https://commons.wikimedia.org/wiki/File:GR-arachova.jpg">Arachova — User: Bgabel at wikivoyage shared</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+                            <div class="intelligence-node">
+                                <strong class="diagram-label">
+                                    <svg class="diagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg>
+                                    <span>Συλλογισμός</span>
+                                </strong>
+                                <span>Κατανόηση · Διερεύνηση</span>
+                            </div>
+                            <div class="intelligence-node">
+                                <strong class="diagram-label">
+                                    <svg class="diagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="6" rx="1"/><rect x="2" y="16" width="8" height="6" rx="1"/><rect x="14" y="16" width="8" height="6" rx="1"/><path d="M12 8v4H6v4m6-4h6v4"/></svg>
+                                    <span>Συντονισμός AI agents</span>
+                                </strong>
+                                <span>Εξειδίκευση · Ανάθεση · Σύνθεση</span>
+                                <ul class="architecture-agents" aria-label="Ομάδα agents του PUKNO">
+                                    <li>Memory Agent</li>
+                                    <li>Work Agent</li>
+                                    <li>Connector Agent</li>
+                                    <li>Research Agent</li>
                                 </ul>
-                            </details>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-
-
-
-        <section class="section dark privacy" id="privacy" aria-labelledby="privacy-heading">
-            <div class="container">
-                <div class="privacy-heading">
-                    <div class="eyebrow cyan reveal">Η ιδιωτικότητα στον πυρήνα του.</div>
-                    <h2 class="display reveal" id="privacy-heading">Οι αναμνήσεις σου. Το Mac σου. Οι κανόνες σου.</h2>
-                    <p class="lead reveal">Η ψηφιακή σου ζωή είναι προσωπική. Γι’ αυτό το PUKNO κρατά τη μνήμη σου κρυπτογραφημένη στο Mac σου, εκτελεί το AI τοπικά από προεπιλογή και σου δίνει τον έλεγχο των δεδομένων σου.</p>
-                </div>
-                <div class="privacy-layout">
-                    <div class="privacy-mac-stage" role="img" aria-label="Απεικόνιση οθονών, εγγράφων και μνήμης AI κρυπτογραφημένων μέσα στο Mac σου">
-                        <div class="privacy-local" aria-hidden="true"><i class="fa-solid fa-hard-drive"></i> Αποθήκευση στο Mac σου</div>
-                        <div class="privacy-mac" aria-hidden="true">
-                            <div class="privacy-mac-screen">
-                                <div class="privacy-window-bar"><span>● ● ●</span><span>PUKNO MEMORY</span><i class="fa-solid fa-lock"></i></div>
-                                <div class="privacy-memory-title">Η προσωπική σου μνήμη</div>
-                                <div class="privacy-memory-items"><div class="privacy-memory-item"><i class="fa-solid fa-window-maximize"></i><span>Οθόνες</span><b></b><b></b></div><div class="privacy-memory-item"><i class="fa-solid fa-file-lines"></i><span>Έγγραφα</span><b></b><b></b></div><div class="privacy-memory-item"><i class="fa-solid fa-microchip"></i><span>Μνήμη AI</span><b></b><b></b></div></div>
-                                <div class="privacy-vault"><span><i class="fa-solid fa-lock"></i></span><strong>Κρυπτογραφημένα. Στη συσκευή σου.</strong></div>
                             </div>
-                            <div class="privacy-mac-base"></div>
                         </div>
-                        <div class="privacy-device-caption" aria-hidden="true">ΤΟΠΙΚΑ · ΚΡΥΠΤΟΓΡΑΦΗΜΕΝΑ · ΔΙΚΑ ΣΟΥ</div>
                     </div>
-                    <div class="privacy-cards">
-                        <button class="privacy-card" type="button" id="privacy-trigger-0" aria-expanded="false" aria-controls="privacy-detail-0" data-privacy-card>
-                            <span class="privacy-card-top"><i class="fa-solid fa-microchip" aria-hidden="true"></i><span class="privacy-plus" aria-hidden="true">+</span></span>
-                            <span class="privacy-card-title">AI στο Mac σου</span>
-                            <span class="privacy-card-summary">Το AI σου λειτουργεί τοπικά από προεπιλογή.</span>
-                        </button>
-                        <button class="privacy-card" type="button" id="privacy-trigger-1" aria-expanded="false" aria-controls="privacy-detail-1" data-privacy-card>
-                            <span class="privacy-card-top"><i class="fa-solid fa-lock" aria-hidden="true"></i><span class="privacy-plus" aria-hidden="true">+</span></span>
-                            <span class="privacy-card-title">Κρυπτογραφημένη μνήμη</span>
-                            <span class="privacy-card-summary">Το ιστορικό σου παραμένει προστατευμένο.</span>
-                        </button>
-                        <button class="privacy-card" type="button" id="privacy-trigger-2" aria-expanded="false" aria-controls="privacy-detail-2" data-privacy-card>
-                            <span class="privacy-card-top"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span class="privacy-plus" aria-hidden="true">+</span></span>
-                            <span class="privacy-card-title">Εσύ έχεις τον έλεγχο</span>
-                            <span class="privacy-card-summary">Επιλέγεις τι θυμάται το PUKNO.</span>
-                        </button>
-                        <button class="privacy-card" type="button" id="privacy-trigger-3" aria-expanded="false" aria-controls="privacy-detail-3" data-privacy-card>
-                            <span class="privacy-card-top"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span class="privacy-plus" aria-hidden="true">+</span></span>
-                            <span class="privacy-card-title">Private Compute</span>
-                            <span class="privacy-card-summary">Προαιρετική ισχύς AI, με τη συγκατάθεσή σου.</span>
-                        </button>
+                    <div class="compute-stem"></div>
+                    <div class="compute-top secondary-top diagram-label">
+                        <svg class="diagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>
+                        <span>Πού εκτελείται το AI</span>
+                    </div>
+                    <div class="compute-branches"></div>
+                    <div class="compute-grid">
+                        <article class="compute-node">
+                            <svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x="5"
+                                    y="5"
+                                    width="14"
+                                    height="14"
+                                    rx="2"
+                                />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path
+                                    d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"
+                                /></svg
+                            ><small>Προεπιλογή</small>
+                            <h4>Τοπική εκτέλεση</h4>
+                            <p>Εκτέλεση στη συσκευή σου.</p>
+                        </article>
+                        <article class="compute-node">
+                            <svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M12 2 3 6v6c0 6 9 10 9 10s9-4 9-10V6l-9-4Z M8 12l3 3 5-6"
+                                /></svg
+                            ><small>Προαιρετική · Διαθέσιμη τώρα</small>
+                            <h4>Εμπιστευτική εκτέλεση</h4>
+                            <p>Απομακρυσμένη εκτέλεση μοντέλων και AI agents με υποστήριξη επαλήθευσης του αξιόπιστου περιβάλλοντος εκτέλεσης (TEE).</p>
+                        </article>
+                        <article class="compute-node compute-node--future">
+                            <svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="5" r="3" />
+                                <circle cx="5" cy="19" r="3" />
+                                <circle cx="19" cy="19" r="3" />
+                                <path d="m10 8-4 8m8-8 4 8M8 19h8" /></svg
+                            ><small>Μελλοντική κατεύθυνση</small>
+                            <h4>Αποκεντρωμένη εκτέλεση</h4>
+                            <p>Εκτέλεση σε δίκτυο αξιόπιστων συσκευών.</p>
+                        </article>
+                        <div class="execution-links" aria-hidden="true">
+                            <svg viewBox="0 0 100 40" preserveAspectRatio="none" focusable="false">
+                                <path d="M0 0V40 M0 0C0 22 100 8 100 40 M100 0V40" vector-effect="non-scaling-stroke"/>
+                            </svg>
+                        </div>
+                        <div class="execution-node">
+                            <strong>macOS Sandbox</strong>
+                            <span>Τοπική εκτέλεση στο Mac σου</span>
+                        </div>
+                        <div class="execution-node">
+                            <strong>Containers</strong>
+                            <span>Τοπικά ή μέσω Confidential Compute</span>
+                        </div>
+                    </div>
+                    <div class="execution-caption">
+                        <h4>Εκτέλεση σε απομονωμένα περιβάλλοντα</h4>
+                        <p>Οι εργασίες εκτελούνται σε απομονωμένα περιβάλλοντα, είτε τοπικά στο Mac σου είτε απομακρυσμένα μέσω Confidential Compute.</p>
                     </div>
                 </div>
-                <div class="privacy-details">
-                    <div class="privacy-detail" id="privacy-detail-0" role="region" aria-labelledby="privacy-trigger-0" hidden>
-                        <div class="privacy-detail-inner"><span class="privacy-detail-icon" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span><div><h3>AI στο Mac σου</h3><p>Τα μοντέλα AI επεξεργάζονται το προσωπικό σου πλαίσιο απευθείας στο Mac σου. Από προεπιλογή, οι ερωτήσεις και οι αναμνήσεις σου παραμένουν στη συσκευή σου, αντί να αποστέλλονται σε μια απομακρυσμένη υπηρεσία AI.</p></div></div>
-                    </div>
-                    <div class="privacy-detail" id="privacy-detail-1" role="region" aria-labelledby="privacy-trigger-1" hidden>
-                        <div class="privacy-detail-inner"><span class="privacy-detail-icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></span><div><h3>Κρυπτογραφημένη μνήμη</h3><p>Το προσωπικό σου ιστορικό αποθηκεύεται τοπικά και κρυπτογραφημένα στο Mac σου. Οι οθόνες, τα έγγραφα και το πλαίσιο που κάνει τη μνήμη σου χρήσιμη παραμένουν προστατευμένα, εκεί όπου δημιουργήθηκαν.</p></div></div>
-                    </div>
-                    <div class="privacy-detail" id="privacy-detail-2" role="region" aria-labelledby="privacy-trigger-2" hidden>
-                        <div class="privacy-detail-inner"><span class="privacy-detail-icon" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span><div><h3>Εσύ έχεις τον έλεγχο</h3><p>Εσύ αποφασίζεις τι γίνεται μέρος της προσωπικής σου μνήμης. Με τις ρυθμίσεις ιδιωτικότητας του PUKNO ελέγχεις τι θυμάται, κρατώντας το προσωπικό σου πλαίσιο με τους δικούς σου όρους.</p></div></div>
-                    </div>
-                    <div class="privacy-detail" id="privacy-detail-3" role="region" aria-labelledby="privacy-trigger-3" hidden>
-                        <div class="privacy-detail-inner"><span class="privacy-detail-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span><div><h3>Private Compute</h3><p>Το Private Compute σχεδιάζεται για εργασίες που χρειάζονται μεγαλύτερα μοντέλα AI. Η απομακρυσμένη επεξεργασία θα είναι προαιρετική και θα απαιτεί τη ρητή συγκατάθεσή σου, σε προστατευμένα περιβάλλοντα εμπιστευτικής υπολογιστικής. Το τοπικό AI παραμένει η προεπιλογή.</p></div></div>
-                    </div>
-                </div>
-            </div>
+            </section>
         </section>
 
         <section class="section dark today" id="product" aria-labelledby="today-heading">
             <div class="container">
                 <div class="today-intro">
-                    <div class="eyebrow cyan reveal">Το PUKNO σήμερα</div>
-                    <h2 class="display reveal" id="today-heading">Η ψηφιακή σου ζωή. Όλα συνδεδεμένα.</h2>
-                    <p class="lead reveal">Από όσα διαβάζεις μέχρι τα έργα στα οποία δουλεύεις, το PUKNO μετατρέπει την καθημερινή σου δραστηριότητα σε μια προσωπική μνήμη που μπορείς να εξερευνήσεις, να αναζητήσεις και να ρωτήσεις.</p>
+                    <div class="eyebrow numbered-eyebrow reveal">02 / Το προϊόν</div>
+                    <h2 class="display section-heading reveal" id="today-heading">Οι γνώσεις σου, συνδεδεμένες.</h2>
+                    <p class="lead reveal">Από όσα διαβάζεις μέχρι τα έργα στα οποία δουλεύεις, το PUKNO μετατρέπει την καθημερινή σου δραστηριότητα σε μια προσωπική μνήμη που μπορείς να εξερευνήσεις, να αναζητήσεις πληροφορίες μέσα της και να κάνεις ερωτήσεις για όσα περιέχει.</p>
                 </div>
                 <div class="today-interactive">
                     <div class="today-controls"><div class="today-tabs" role="tablist" aria-label="Εξερεύνησε τις λειτουργίες του PUKNO"><button type="button" class="today-tab" role="tab" id="today-tab-remember" aria-controls="today-panel-remember" aria-selected="true" tabindex="0"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>Θυμήσου</button><button type="button" class="today-tab" role="tab" id="today-tab-find" aria-controls="today-panel-find" aria-selected="false" tabindex="-1"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Βρες</button><button type="button" class="today-tab" role="tab" id="today-tab-ask" aria-controls="today-panel-ask" aria-selected="false" tabindex="-1"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i>Ρώτησε</button></div><span class="today-available"><span aria-hidden="true"></span>Διαθέσιμο</span></div>
@@ -385,9 +384,70 @@
                         </figure>
                     </div>
                 </div>
-                <div class="today-walkthrough">
-                    <div><div class="eyebrow">PUKNO · macOS</div><h3>Δες το PUKNO στην πράξη</h3><p>Μια πιο κοντινή ματιά στη μνήμη, την αναζήτηση και τη συνομιλία σου.</p></div>
-                    <iframe src="https://www.youtube-nocookie.com/embed/avDB-6EevxY" title="Δες το PUKNO στην πράξη" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            </div>
+        </section>
+
+
+
+
+
+        <section class="section dark privacy" id="privacy" aria-labelledby="privacy-heading">
+            <div class="container">
+                <div class="privacy-heading">
+                    <div class="eyebrow numbered-eyebrow reveal">03 / Ιδιωτικότητα από τον σχεδιασμό</div>
+                    <h2 class="display section-heading reveal" id="privacy-heading">Η προσωπική AI νοημοσύνη ανήκει σε εσένα.</h2>
+                    <p class="lead reveal">Η προσωπική νοημοσύνη δεν πρέπει να είναι εις βάρος της ιδιωτικότητάς σου. Γι’ αυτό το PUKNO διατηρεί τη μνήμη σου κρυπτογραφημένη στο Mac σου, εκτελεί το AI τοπικά από προεπιλογή και σου δίνει τον έλεγχο των δεδομένων σου.</p>
+                </div>
+                <div class="privacy-layout">
+                    <div class="privacy-mac-stage" role="img" aria-label="Απεικόνιση οθονών, εγγράφων και μνήμης AI κρυπτογραφημένων μέσα στο Mac σου">
+                        <div class="privacy-local" aria-hidden="true"><i class="fa-solid fa-hard-drive"></i> Αποθήκευση στο Mac σου</div>
+                        <div class="privacy-mac" aria-hidden="true">
+                            <div class="privacy-mac-screen">
+                                <div class="privacy-window-bar"><span>● ● ●</span><span>PUKNO MEMORY</span><i class="fa-solid fa-lock"></i></div>
+                                <div class="privacy-memory-title">Η προσωπική σου μνήμη</div>
+                                <div class="privacy-memory-items"><div class="privacy-memory-item"><i class="fa-solid fa-window-maximize"></i><span>Οθόνες</span><b></b><b></b></div><div class="privacy-memory-item"><i class="fa-solid fa-file-lines"></i><span>Έγγραφα</span><b></b><b></b></div><div class="privacy-memory-item"><i class="fa-solid fa-microchip"></i><span>Μνήμη AI</span><b></b><b></b></div></div>
+                                <div class="privacy-vault"><span><i class="fa-solid fa-lock"></i></span><strong>Κρυπτογραφημένα. Στη συσκευή σου.</strong></div>
+                            </div>
+                            <div class="privacy-mac-base"></div>
+                        </div>
+                        <div class="privacy-device-caption" aria-hidden="true">ΤΟΠΙΚΑ · ΚΡΥΠΤΟΓΡΑΦΗΜΕΝΑ · ΔΙΚΑ ΣΟΥ</div>
+                    </div>
+                    <div class="privacy-cards">
+                        <button class="privacy-card" type="button" id="privacy-trigger-0" aria-expanded="false" aria-controls="privacy-detail-0" data-privacy-card>
+                            <span class="privacy-card-top"><i class="fa-solid fa-microchip" aria-hidden="true"></i><span class="privacy-plus" aria-hidden="true">+</span></span>
+                            <span class="privacy-card-title">Τοπικό AI ή εμπιστευτική εκτέλεση μοντέλων</span>
+                            <span class="privacy-card-summary">Τοπικά από προεπιλογή. Εμπιστευτική εκτέλεση όταν την επιλέγεις.</span>
+                        </button>
+                        <button class="privacy-card" type="button" id="privacy-trigger-1" aria-expanded="false" aria-controls="privacy-detail-1" data-privacy-card>
+                            <span class="privacy-card-top"><i class="fa-solid fa-lock" aria-hidden="true"></i><span class="privacy-plus" aria-hidden="true">+</span></span>
+                            <span class="privacy-card-title">Κρυπτογραφημένη αποθήκευση</span>
+                            <span class="privacy-card-summary">Η προσωπική σου μνήμη παραμένει κρυπτογραφημένη στο Mac σου.</span>
+                        </button>
+                        <button class="privacy-card" type="button" id="privacy-trigger-2" aria-expanded="false" aria-controls="privacy-detail-2" data-privacy-card>
+                            <span class="privacy-card-top"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span class="privacy-plus" aria-hidden="true">+</span></span>
+                            <span class="privacy-card-title">Έλεγχος από τον χρήστη</span>
+                            <span class="privacy-card-summary">Εσύ αποφασίζεις τι θυμάται το PUKNO.</span>
+                        </button>
+                        <button class="privacy-card" type="button" id="privacy-trigger-3" aria-expanded="false" aria-controls="privacy-detail-3" data-privacy-card>
+                            <span class="privacy-card-top"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span class="privacy-plus" aria-hidden="true">+</span></span>
+                            <span class="privacy-card-title">Confidential Compute</span>
+                            <span class="privacy-card-summary">Προαιρετική απομακρυσμένη εκτέλεση AI agents, διαθέσιμη τώρα.</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="privacy-details">
+                    <div class="privacy-detail" id="privacy-detail-0" role="region" aria-labelledby="privacy-trigger-0" hidden>
+                        <div class="privacy-detail-inner"><span class="privacy-detail-icon" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span><div><h3>Τοπικό AI ή εμπιστευτική εκτέλεση μοντέλων</h3><p>Το PUKNO εκτελεί μοντέλα AI στο Mac σου από προεπιλογή, για εργασίες που μπορεί να χειριστεί η συσκευή σου. Όταν χρειάζεσαι περισσότερη υπολογιστική ισχύ, μπορείς να επιλέξεις εμπιστευτική απομακρυσμένη εκτέλεση μοντέλων, με υποστήριξη επαλήθευσης του αξιόπιστου περιβάλλοντος εκτέλεσης (TEE).</p></div></div>
+                    </div>
+                    <div class="privacy-detail" id="privacy-detail-1" role="region" aria-labelledby="privacy-trigger-1" hidden>
+                        <div class="privacy-detail-inner"><span class="privacy-detail-icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></span><div><h3>Κρυπτογραφημένη αποθήκευση</h3><p>Το προσωπικό σου ιστορικό κρυπτογραφείται και αποθηκεύεται στη συσκευή σου. Η κρυπτογράφηση προστατεύει τόσο το περιεχόμενο που καταγράφεις όσο και το πλαίσιο που το κάνει χρήσιμο.</p></div></div>
+                    </div>
+                    <div class="privacy-detail" id="privacy-detail-2" role="region" aria-labelledby="privacy-trigger-2" hidden>
+                        <div class="privacy-detail-inner"><span class="privacy-detail-icon" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span><div><h3>Έλεγχος από τον χρήστη</h3><p>Εσύ αποφασίζεις τι γίνεται μέρος της προσωπικής σου μνήμης. Με τις ρυθμίσεις ιδιωτικότητας του PUKNO ελέγχεις τι θυμάται, κρατώντας το προσωπικό σου πλαίσιο με τους δικούς σου όρους.</p></div></div>
+                    </div>
+                    <div class="privacy-detail" id="privacy-detail-3" role="region" aria-labelledby="privacy-trigger-3" hidden>
+                        <div class="privacy-detail-inner"><span class="privacy-detail-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span><div><h3>Confidential Compute</h3><p>Μπορείς να επιλέξεις να εκτελούνται οι AI agents απομακρυσμένα μέσω του Confidential Compute, με υποστήριξη επαλήθευσης του αξιόπιστου περιβάλλοντος εκτέλεσης (TEE).</p></div></div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -395,9 +455,9 @@
         <section class="section dark future" id="future" aria-labelledby="future-heading">
             <div class="container">
                 <div class="future-intro">
-                    <div class="eyebrow reveal">Το PUKNO στο μέλλον</div>
-                    <h2 class="display reveal" id="future-heading">Μία μνήμη. Αμέτρητες δυνατότητες.</h2>
-                    <p class="lead reveal">Η προσωπική σου μνήμη δεν πρέπει να περιορίζεται σε μία συσκευή — ή στο να απαντά σε ερωτήσεις. Χτίζουμε ένα μέλλον όπου το AI σου θυμάται τον κόσμο σου και σε βοηθά να κάνεις πράγματα.</p>
+                    <div class="eyebrow numbered-eyebrow reveal">04 / Οδικός χάρτης</div>
+                    <h2 class="display section-heading reveal" id="future-heading">Μία μνήμη. Αμέτρητες δυνατότητες.</h2>
+                    <p class="lead reveal">Η προσωπική σου μνήμη δεν πρέπει να περιορίζεται σε μία συσκευή — ή στο να απαντά σε ερωτήσεις. Χτίζουμε ένα AI που θυμάται όσα έχουν σημασία για σένα και σε βοηθά στις καθημερινές σου εργασίες.</p>
                 </div>
                 <div class="future-roadmap">
                     <article class="future-card reveal" aria-labelledby="future-sync-title">
@@ -421,20 +481,6 @@
 
                         </div>
                     </article>
-                    <article class="future-card reveal" aria-labelledby="future-agents-title">
-                        <div class="future-card-top"><span><i class="fa-solid fa-robot" aria-hidden="true"></i> PUKNO Agents</span><span class="future-planned">Ανάγνωση διαθέσιμη · Ενέργειες μελλοντικά</span></div>
-                        <h3 id="future-agents-title">Από τη μνήμη στην πράξη.</h3>
-                        <p class="future-card-description">Σήμερα, τα agents μπορούν να διαβάζουν την τοπική σου μνήμη και να ανακτούν σχετικό πλαίσιο, χωρίς να αλλάζουν δεδομένα ή να εκτελούν ενέργειες. Ο συντονισμός πολλαπλών agents και η εκτέλεση ενεργειών είναι στα σχέδιά μας — ώστε στο μέλλον ένα agent να μπορεί να ανακαλεί ένα ξενοδοχείο που έψαξες και να προετοιμάζει μια κράτηση για έλεγχο.</p>
-                        <div class="future-visual future-agent-visual">
-                            <div class="future-agent-window">
-                                <div class="future-agent-bar"><span>PUKNO AGENTS</span><span>Μελλοντική ροή · Δεν διατίθεται ακόμη</span></div>
-                                <div class="future-agent-prompt">Βρες εκείνο το ξενοδοχείο που έψαχνα και ετοίμασε μια κράτηση.</div>
-                                <div class="future-agent-step"><i class="fa-solid fa-brain" aria-hidden="true"></i><div><small>Από την προσωπική σου μνήμη</small><strong>Το ξενοδοχείο από την έρευνά σου</strong><span>Σημειώσεις ταξιδιού · Ιστορικό περιήγησης</span></div></div>
-                                <div class="future-agent-connector" aria-hidden="true"></div>
-                                <div class="future-agent-step"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><div><strong>Προετοιμασία κράτησης</strong><span>Έτοιμη για έλεγχο. Δεν έχει γίνει κράτηση.</span></div></div>
-                            </div>
-                        </div>
-                    </article>
                 </div>
                 <p class="future-closing reveal"><i class="fa-solid fa-lock" aria-hidden="true"></i>Μία ιδιωτική μνήμη δίνει δύναμη σε όλα.</p>
             </div>
@@ -446,7 +492,7 @@
 
         <section class="section dark faq-section" id="faq" aria-labelledby="faq-title">
             <div class="container faq-layout">
-                <div class="faq-intro"><div class="eyebrow cyan">Συχνές ερωτήσεις</div><h2 class="display" id="faq-title">Καλές ερωτήσεις.<br><span class="gradient">Ξεκάθαρες απαντήσεις.</span></h2><p class="lead">Όσα χρειάζεται να ξέρεις για το PUKNO, την ιδιωτικότητά σου και όσα έρχονται στη συνέχεια.</p></div>
+                <div class="faq-intro"><div class="eyebrow numbered-eyebrow">05 / Συχνές ερωτήσεις</div><h2 class="display section-heading" id="faq-title">Καλές ερωτήσεις.<br><span class="gradient">Ξεκάθαρες απαντήσεις.</span></h2><p class="lead">Όσα χρειάζεται να ξέρεις για το PUKNO, την ιδιωτικότητά σου και όσα έρχονται στη συνέχεια.</p></div>
                 <div class="faq-tabs" role="tablist" aria-label="Συχνές ερωτήσεις">
                     <button class="faq-tab" type="button" role="tab" id="faq-tab-0" aria-controls="faq-panel-0" aria-selected="true" tabindex="0">Τα πρώτα βήματα</button>
                     <button class="faq-tab" type="button" role="tab" id="faq-tab-1" aria-controls="faq-panel-1" aria-selected="false" tabindex="-1">Ιδιωτικότητα &amp; Ασφάλεια</button>
@@ -454,19 +500,19 @@
                 </div>
                 <div class="faq-list" role="tabpanel" id="faq-panel-0" aria-labelledby="faq-tab-0">
                     <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-0-0" aria-expanded="false" aria-controls="faq-answer-0-0">Τι θυμάται το PUKNO;<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-0-0" role="region" aria-labelledby="faq-question-0-0" inert><div><p>Το PUKNO Memory μετατρέπει τη δραστηριότητα στο Mac σου — εφαρμογές, περιόδους χρήσης και καταγεγραμμένα στιγμιότυπα — σε ένα χρονολόγιο με δυνατότητα αναζήτησης. Βρες στιγμές ανά θέμα ή κάνε ερωτήσεις στη συνομιλία, με σχετικό πλαίσιο και κάρτες πηγών.</p></div></div></article>
-                    <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-0-1" aria-expanded="false" aria-controls="faq-answer-0-1">Λειτουργεί το PUKNO χωρίς σύνδεση στο διαδίκτυο;<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-0-1" role="region" aria-labelledby="faq-question-0-1" inert><div><p>Ναι. Η καταγραφή δραστηριότητας, το ιστορικό και η ανάκληση με τοπικό AI λειτουργούν στο Mac σου, χωρίς να στέλνουν το προσωπικό σου πλαίσιο σε απομακρυσμένη υπηρεσία AI. Το προαιρετικό Private Compute απαιτεί σύνδεση στο διαδίκτυο.</p></div></div></article>
+                    <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-0-1" aria-expanded="false" aria-controls="faq-answer-0-1">Λειτουργεί το PUKNO χωρίς σύνδεση στο διαδίκτυο;<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-0-1" role="region" aria-labelledby="faq-question-0-1" inert><div><p>Ναι. Η καταγραφή δραστηριότητας, το ιστορικό και η ανάκληση με τοπικό AI λειτουργούν στο Mac σου, χωρίς αποστολή του προσωπικού σου πλαισίου σε απομακρυσμένη υπηρεσία AI. Η εμπιστευτική εκτέλεση μοντέλων και το Confidential Compute είναι προαιρετικά και απαιτούν σύνδεση στο διαδίκτυο.</p></div></div></article>
                     <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-0-2" aria-expanded="false" aria-controls="faq-answer-0-2">Ποιες πλατφόρμες υποστηρίζονται;<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-0-2" role="region" aria-labelledby="faq-question-0-2" inert><div><p>Το PUKNO αναπτύσσεται για macOS, με τις πρώτες εκδόσεις να εστιάζουν σε Mac με Apple silicon. Η υποστήριξη Windows και Linux είναι στα σχέδιά μας.</p></div></div></article>
                     <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-0-3" aria-expanded="false" aria-controls="faq-answer-0-3">Τι σημαίνει PUKNO;<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-0-3" role="region" aria-labelledby="faq-question-0-3" inert><div><p>Το PUKNO προέρχεται από το “Personalized Universal KNOwledge”: προσωπική νοημοσύνη που χτίζεται ιδιωτικά από όσα έχεις δει, μάθει και δημιουργήσει.</p></div></div></article>
                 </div>
                 <div class="faq-list" role="tabpanel" id="faq-panel-1" aria-labelledby="faq-tab-1" hidden>
-                    <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-1-0" aria-expanded="false" aria-controls="faq-answer-1-0">Φεύγουν τα δεδομένα μου από τη συσκευή μου;<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-1-0" role="region" aria-labelledby="faq-question-1-0" inert><div><p>Η δραστηριότητα και το προσωπικό σου πλαίσιο επεξεργάζονται τοπικά από προεπιλογή. Αν εγκρίνεις ρητά τη χρήση του Private Compute, το πλαίσιο του συγκεκριμένου αιτήματος επεξεργάζεται απομακρυσμένα σε προστατευμένο περιβάλλον εμπιστευτικής υπολογιστικής.</p></div></div></article>
-                    <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-1-1" aria-expanded="false" aria-controls="faq-answer-1-1">Τι είναι το Private Compute;<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-1-1" role="region" aria-labelledby="faq-question-1-1" inert><div><p>Το Private Compute προσφέρει προαιρετική πρόσβαση σε μεγαλύτερα μοντέλα AI για πιο απαιτητικές εργασίες. Η απομακρυσμένη επεξεργασία απαιτεί τη ρητή συγκατάθεσή σου και ακολουθεί ρυθμίσεις που ελέγχεις εσύ· το τοπικό AI παραμένει η προεπιλογή.</p></div></div></article>
+                    <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-1-0" aria-expanded="false" aria-controls="faq-answer-1-0">Φεύγουν τα δεδομένα μου από τη συσκευή μου;<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-1-0" role="region" aria-labelledby="faq-question-1-0" inert><div><p>Η δραστηριότητα και το προσωπικό σου πλαίσιο επεξεργάζονται τοπικά από προεπιλογή. Αν επιλέξεις εμπιστευτική εκτέλεση μοντέλων ή Confidential Compute, το πλαίσιο που χρειάζεται το συγκεκριμένο αίτημα επεξεργάζεται απομακρυσμένα σε προστατευμένο περιβάλλον.</p></div></div></article>
+                    <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-1-1" aria-expanded="false" aria-controls="faq-answer-1-1">Τι είναι το Confidential Compute;<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-1-1" role="region" aria-labelledby="faq-question-1-1" inert><div><p>Το Confidential Compute σου επιτρέπει να επιλέξεις απομακρυσμένη εκτέλεση AI agents, με υποστήριξη επαλήθευσης του αξιόπιστου περιβάλλοντος εκτέλεσης (TEE). Η εμπιστευτική εκτέλεση μοντέλων AI είναι ξεχωριστή επιλογή. Το τοπικό AI παραμένει η προεπιλογή.</p></div></div></article>
                 </div>
                 <div class="faq-list" role="tabpanel" id="faq-panel-2" aria-labelledby="faq-tab-2" hidden>
                     <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-2-0" aria-expanded="false" aria-controls="faq-answer-2-0">Θα συγχρονίζεται η μνήμη μου μεταξύ συσκευών;<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-2-0" role="region" aria-labelledby="faq-question-2-0" inert><div><p>Το PUKNO Sync είναι στα σχέδιά μας και δεν διατίθεται ακόμη. Σχεδιάζεται για να συνδέει τη μνήμη σου μεταξύ συσκευών με κρυπτογράφηση από άκρο σε άκρο, ώστε μόνο οι εξουσιοδοτημένες συσκευές σου να μπορούν να τη διαβάσουν.</p></div></div></article>
                     <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-2-1" aria-expanded="false" aria-controls="faq-answer-2-1">Μπορεί το PUKNO να ενεργεί για λογαριασμό μου;<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-2-1" role="region" aria-labelledby="faq-question-2-1" inert><div><p>Όχι ακόμη. Σήμερα, τα agents μπορούν να διαβάζουν την τοπική σου μνήμη και να ανακτούν πλαίσιο, αλλά όχι να αλλάζουν δεδομένα ή να εκτελούν ενέργειες. Ο συντονισμός πολλαπλών agents και η εκτέλεση εργασιών είναι στα σχέδιά μας.</p></div></div></article>
                 </div>
-                <div class="faq-cta"><div><h3>Θέλεις να δοκιμάσεις το PUKNO;</h3><p>Δήλωσε ενδιαφέρον για πρώιμη πρόσβαση και βοήθησε να διαμορφώσουμε τη συνέχεια.</p></div><a class="pill" href="#notify" aria-haspopup="dialog">Ζήτησε πρώιμη πρόσβαση</a></div>
+                <div class="faq-cta"><div><h3>Θέλεις να δοκιμάσεις το PUKNO;</h3><p>Δήλωσε ενδιαφέρον για πρώιμη πρόσβαση και βοήθησε να διαμορφώσουμε τη συνέχεια.</p></div><a class="pill" href="#notify" aria-haspopup="dialog">Ζήτησε πρόσβαση</a></div>
             </div>
         </section>
 
@@ -476,11 +522,151 @@
             <div class="container cta-content reveal">
                 <img src="assets/pukno-logo-darkmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG" data-light-src="assets/pukno-logo-lightmode.JPG"
                     alt="Λογότυπο PUKNO" width="120" height="120" loading="lazy">
-                <h2 class="display" id="early-title">Οι αναμνήσεις σου σήμερα.<br><span class="gradient">Η νοημοσύνη σου αύριο.</span></h2>
-                <p class="lead">Κάθε μέρα εμπλουτίζει την προσωπική σου μνήμη. Δώσε στο AI σου το πλαίσιο για να κατανοήσει το παρελθόν σου και να σε βοηθήσει να αξιοποιήσεις όσα έρχονται.</p>
+                <h2 class="display section-heading" id="early-title">Νοημοσύνη που σε κατανοεί.</h2>
+                <div class="cta-capabilities">
+                    <article class="pillar">
+                        <div class="card-top">
+                            <svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M12 5C8 0 3 4 4 8c-5 3-3 9 1 10 0 5 7 6 7 1m0-14c4-5 9-1 8 3 5 3 3 9-1 10 0 5-7 6-7 1V5M5 8l3 2v4m11-6-3 2v4M5 18l3-2m11 2-3-2"
+                                /></svg>
+                        </div>
+                        <h3>Μνήμη</h3>
+                        <strong>Τι γνωρίζεις.</strong>
+                        <p>
+                            Διαρκής, δομημένη προσωπική γνώση που εξελίσσεται με την ψηφιακή δραστηριότητα και τις εμπειρίες σου.
+                        </p>
+                    </article>
+                    <article class="pillar">
+                        <div class="card-top">
+                            <svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="5" r="3" />
+                                <circle cx="5" cy="19" r="3" />
+                                <circle cx="19" cy="19" r="3" />
+                                <path d="m10 8-4 8m8-8 4 8M8 19h8" /></svg>
+                        </div>
+                        <h3>Πλαίσιο</h3>
+                        <strong>Τι έχει σημασία.</strong>
+                        <p>
+                            Σύνδεση προηγούμενων δραστηριοτήτων, σχέσεων και σχετικών πληροφοριών με την εκάστοτε εργασία.
+                        </p>
+                    </article>
+                    <article class="pillar">
+                        <div class="card-top">
+                            <svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"
+                                /></svg>
+                        </div>
+                        <h3>Νοημοσύνη</h3>
+                        <strong>Τι σημαίνει.</strong>
+                        <p>
+                            Συλλογισμός, διερεύνηση και υποστήριξη αποφάσεων με βάση τη γνώση σου και τα σχετικά τεκμήρια.
+                        </p>
+                    </article>
+                    <article class="pillar">
+                        <div class="card-top">
+                            <svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x="8"
+                                    y="2"
+                                    width="8"
+                                    height="6"
+                                    rx="1"
+                                />
+                                <rect
+                                    x="2"
+                                    y="16"
+                                    width="8"
+                                    height="6"
+                                    rx="1"
+                                />
+                                <rect
+                                    x="14"
+                                    y="16"
+                                    width="8"
+                                    height="6"
+                                    rx="1"
+                                />
+                                <path d="M12 8v4H6v4m6-4h6v4" /></svg>
+                        </div>
+                        <h3>PUKNO Agents</h3>
+                        <strong>Τι μπορεί να γίνει.</strong>
+                        <p>
+                            Συντονισμός εξειδικευμένων AI agents για διερεύνηση πληροφοριών και κοινούς στόχους.
+                        </p>
+                    </article>
+                    <article class="pillar">
+                        <div class="card-top">
+                            <svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x="5"
+                                    y="5"
+                                    width="14"
+                                    height="14"
+                                    rx="2"
+                                />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path
+                                    d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"
+                                /></svg>
+                        </div>
+                        <h3>Υπολογιστική ισχύς</h3>
+                        <strong>Πού εκτελείται.</strong>
+                        <p>
+                            Τοπική εκτέλεση, προαιρετική εμπιστευτική υπολογιστική και μελλοντική κατεύθυνση προς αποκεντρωμένους πόρους.
+                        </p>
+                    </article>
+                </div>
+                <p class="lead">Εξατομικευμένη νοημοσύνη, μόνο για τα δικά σου μάτια.</p>
                 <a class="btn primary notify-trigger" href="#notify" aria-haspopup="dialog">
                     <i class="fa-brands fa-apple" aria-hidden="true"></i>
-                    Ζήτησε πρώιμη πρόσβαση
+                    Ζήτησε πρόσβαση
                 </a>
                 <p class="cta-note">Ιδιωτικό από τον σχεδιασμό. Φτιαγμένο για Mac.</p>
             </div>

@@ -115,65 +115,67 @@ if (typeof Tally !== "undefined") {
 const ob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ob.unobserve(e.target) } }), { threshold: .12 }); document.querySelectorAll('.reveal').forEach(el => ob.observe(el));
 
 const heroSlider = document.getElementById('hero-slider');
-const heroSlides = [...heroSlider.querySelectorAll('.hero-slide')];
-const heroSlideButtons = [...heroSlider.querySelectorAll('[data-slide]')];
-const heroSlideCaption = document.getElementById('hero-slide-caption');
-const heroViewport = heroSlider.querySelector('.screen-viewport');
-let heroSlideIndex = 0;
+if (heroSlider) {
+    const heroSlides = [...heroSlider.querySelectorAll('.hero-slide')];
+    const heroSlideButtons = [...heroSlider.querySelectorAll('[data-slide]')];
+    const heroSlideCaption = document.getElementById('hero-slide-caption');
+    const heroViewport = heroSlider.querySelector('.screen-viewport');
+    let heroSlideIndex = 0;
 
-// Keep accessible numbering accurate when optional slides are re-enabled.
-heroSlides.forEach((slide, i) => {
-    slide.setAttribute('aria-label', slide.getAttribute('aria-label')
-        .replace(/^\d+ (?:of|από) \d+:/, `${i + 1} ${ui.of} ${heroSlides.length}:`));
-});
+    // Keep accessible numbering accurate when optional slides are re-enabled.
+    heroSlides.forEach((slide, i) => {
+        slide.setAttribute('aria-label', slide.getAttribute('aria-label')
+            .replace(/^\d+ (?:of|από) \d+:/, `${i + 1} ${ui.of} ${heroSlides.length}:`));
+    });
 
-const showHeroSlide = index => {
-    heroSlideIndex = (index + heroSlides.length) % heroSlides.length;
-    heroSlides.forEach((slide, i) => { slide.hidden = i !== heroSlideIndex; });
+    const showHeroSlide = index => {
+        heroSlideIndex = (index + heroSlides.length) % heroSlides.length;
+        heroSlides.forEach((slide, i) => { slide.hidden = i !== heroSlideIndex; });
+        heroSlideButtons.forEach((button, i) => {
+            button.setAttribute('aria-pressed', String(i === heroSlideIndex));
+        });
+        heroSlideCaption.textContent = heroSlides[heroSlideIndex].dataset.caption;
+    };
+
     heroSlideButtons.forEach((button, i) => {
-        button.setAttribute('aria-pressed', String(i === heroSlideIndex));
+        button.addEventListener('click', () => showHeroSlide(i));
+        button.addEventListener('keydown', event => {
+            let nextIndex;
+            if (event.key === 'ArrowRight') nextIndex = heroSlideIndex + 1;
+            else if (event.key === 'ArrowLeft') nextIndex = heroSlideIndex - 1;
+            else if (event.key === 'Home') nextIndex = 0;
+            else if (event.key === 'End') nextIndex = heroSlides.length - 1;
+            else return;
+            event.preventDefault();
+            showHeroSlide(nextIndex);
+            heroSlideButtons[heroSlideIndex].focus();
+        });
     });
-    heroSlideCaption.textContent = heroSlides[heroSlideIndex].dataset.caption;
-};
+    heroSlider.querySelector('[data-slide-prev]').addEventListener('click', () => showHeroSlide(heroSlideIndex - 1));
+    heroSlider.querySelector('[data-slide-next]').addEventListener('click', () => showHeroSlide(heroSlideIndex + 1));
 
-heroSlideButtons.forEach((button, i) => {
-    button.addEventListener('click', () => showHeroSlide(i));
-    button.addEventListener('keydown', event => {
-        let nextIndex;
-        if (event.key === 'ArrowRight') nextIndex = heroSlideIndex + 1;
-        else if (event.key === 'ArrowLeft') nextIndex = heroSlideIndex - 1;
-        else if (event.key === 'Home') nextIndex = 0;
-        else if (event.key === 'End') nextIndex = heroSlides.length - 1;
-        else return;
-        event.preventDefault();
-        showHeroSlide(nextIndex);
-        heroSlideButtons[heroSlideIndex].focus();
-    });
-});
-heroSlider.querySelector('[data-slide-prev]').addEventListener('click', () => showHeroSlide(heroSlideIndex - 1));
-heroSlider.querySelector('[data-slide-next]').addEventListener('click', () => showHeroSlide(heroSlideIndex + 1));
-
-let heroTouchStart = null;
-heroViewport.addEventListener('touchstart', event => {
-    heroTouchStart = event.touches.length === 1
-        ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
-}, { passive: true });
-heroViewport.addEventListener('touchend', event => {
-    if (!heroTouchStart || !event.changedTouches.length) return;
-    const dx = event.changedTouches[0].clientX - heroTouchStart.x;
-    const dy = event.changedTouches[0].clientY - heroTouchStart.y;
-    heroTouchStart = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
-        showHeroSlide(heroSlideIndex + (dx < 0 ? 1 : -1));
-    }
-}, { passive: true });
-heroViewport.addEventListener('touchcancel', () => { heroTouchStart = null; }, { passive: true });
+    let heroTouchStart = null;
+    heroViewport.addEventListener('touchstart', event => {
+        heroTouchStart = event.touches.length === 1
+            ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+    }, { passive: true });
+    heroViewport.addEventListener('touchend', event => {
+        if (!heroTouchStart || !event.changedTouches.length) return;
+        const dx = event.changedTouches[0].clientX - heroTouchStart.x;
+        const dy = event.changedTouches[0].clientY - heroTouchStart.y;
+        heroTouchStart = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+            showHeroSlide(heroSlideIndex + (dx < 0 ? 1 : -1));
+        }
+    }, { passive: true });
+    heroViewport.addEventListener('touchcancel', () => { heroTouchStart = null; }, { passive: true });
+}
 
 const navHeader = document.querySelector('.nav');
 const navToggle = document.querySelector('.nav-toggle');
 const mobileMenu = document.getElementById('mobile-navigation');
 const navLinks = [...document.querySelectorAll('[data-nav-link]')];
-const navSections = ['context', 'privacy', 'product', 'future', 'faq']
+const navSections = [...new Set(navLinks.map(link => link.hash.slice(1)))]
     .map(id => document.getElementById(id)).filter(Boolean);
 
 const setMenuOpen = open => {
