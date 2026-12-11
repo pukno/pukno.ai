@@ -30,9 +30,9 @@ const setFaqExpanded = (question, expanded) => {
     question.setAttribute('aria-expanded', String(expanded));
     const answer = document.getElementById(question.getAttribute('aria-controls'));
     answer.inert = !expanded;
-    answer.classList.toggle('is-open', expanded);
 };
 const selectFaqTab = index => {
+    if (faqTabs[index].getAttribute('aria-selected') === 'true') return;
     faqQuestions.forEach(question => setFaqExpanded(question, false));
     faqTabs.forEach((tab, i) => {
         tab.setAttribute('aria-selected', String(i === index));

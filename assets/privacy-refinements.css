@@ -1,0 +1,39 @@
+#privacy .privacy-mac-stage {
+    --privacy-glow: rgb(181 218 255 / 13%);
+    --privacy-dot: rgb(210 228 255 / 10%);
+    background-image: radial-gradient(circle, var(--privacy-dot) 0.8px, transparent 1px), radial-gradient(ellipse at center, var(--privacy-glow), var(--mono-page) 72%);
+    background-size: 15px 15px, cover;
+}
+
+[data-theme="light"] #privacy .privacy-mac-stage {
+    --privacy-glow: rgb(50 96 150 / 12%);
+    --privacy-dot: rgb(35 68 108 / 10%);
+}
+
+#privacy .privacy-mac { filter: drop-shadow(0 0 12px var(--privacy-glow)); }
+#privacy .privacy-vault > span { box-shadow: 0 0 10px var(--privacy-glow); }
+
+#privacy:has(#privacy-trigger-0[aria-expanded="true"]) .privacy-memory-item:last-child,
+#privacy:has(#privacy-trigger-1[aria-expanded="true"]) .privacy-vault > span,
+#privacy:has(#privacy-trigger-2[aria-expanded="true"]) .privacy-memory-items,
+#privacy:has(#privacy-trigger-3[aria-expanded="true"]) .privacy-window-bar i {
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+    box-shadow: 0 0 12px var(--privacy-glow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #privacy .privacy-memory-item { animation: privacy-memory-settle 1.6s ease-in-out; }
+    #privacy .privacy-memory-item:nth-child(2) { animation-delay: .35s; }
+    #privacy .privacy-memory-item:nth-child(3) { animation-delay: .7s; }
+    #privacy .privacy-vault > span { animation: privacy-lock-pulse 2s .9s ease-out; }
+    #privacy:has(.privacy-card[aria-expanded="true"]) .privacy-vault > span { animation-delay: 0s; }
+}
+
+@keyframes privacy-memory-settle {
+    50% { transform: translateY(-2px); }
+}
+
+@keyframes privacy-lock-pulse {
+    50% { box-shadow: 0 0 0 5px var(--privacy-glow), 0 0 14px var(--privacy-glow); }
+}

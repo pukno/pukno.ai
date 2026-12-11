@@ -2439,6 +2439,46 @@ img {
 }
 
 .cta-content { max-width: 1080px; }
+.cta-waves {
+    position: absolute;
+    inset: 12% 0 auto;
+    width: 100%;
+    height: 64%;
+    z-index: -1;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--mono-ink);
+    stroke-dasharray: 1 7;
+    stroke-linecap: round;
+    opacity: .14;
+}
+
+/* The observer adds .in; keep the cards readable if it never runs. */
+.cta .pillar.reveal { opacity: 1; transform: none; transition: none; }
+.cta .pillar:nth-child(2) { --entry-delay: 60ms; }
+.cta .pillar:nth-child(3) { --entry-delay: 120ms; }
+.cta .pillar:nth-child(4) { --entry-delay: 180ms; }
+.cta .pillar:nth-child(5) { --entry-delay: 240ms; }
+
+@keyframes closing-entry {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes closing-glow {
+    from { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--mono-ink) 8%, transparent)); }
+    to { filter: drop-shadow(0 0 15px color-mix(in srgb, var(--mono-ink) 20%, transparent)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .cta-content > img { animation: closing-glow 4s ease-in-out infinite alternate; }
+    .cta .pillar.reveal.in { animation: closing-entry .42s ease-out var(--entry-delay, 0ms) backwards; }
+}
+@media (hover: hover) and (pointer: fine) {
+    .cta .pillar:hover { border-color: var(--mono-muted); }
+    .cta .btn.primary:hover { transform: none; box-shadow: 0 0 0 2px var(--mono-muted); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cta .btn.primary { transition: none; transform: none; }
+}
 .cta .display { font-size: clamp(36px, 5.6vw, 72px); line-height: 1.12; letter-spacing: -.055em; margin: 0 auto 30px; }
 .cta .cta-note { margin: 22px 0 0; color: var(--mono-muted); font-size: 13px; letter-spacing: .025em; line-height: 1.6; }
 
@@ -4552,6 +4592,31 @@ footer, [data-theme="light"] footer { background: var(--mono-subtle); color: var
 .future-card .escreen small,
 .future-card .iphone small { display: block; color: #f5f5f7; font-size: 13px; font-weight: 600; line-height: 1.5; letter-spacing: .06em; }
 .future-card-description { max-width: 760px; }
+
+.future-sync-visual .ecosystem :is(.escreen, .iphone) {
+    background-image: radial-gradient(ellipse at 85% 4%, rgba(162, 211, 218, .18), transparent 58%), linear-gradient(145deg, #212729, #101314 72%);
+    background-color: #101314;
+    color: #fff;
+    box-shadow: inset 0 1px 2px #ffffff52, inset 0 -3px 8px #0008, 0 12px 24px #0003;
+}
+.future-sync-visual .sync { position: relative; display: grid; place-items: center; width: 100%; height: 66px; transform: none; color: var(--mono-muted); }
+.future-sync-visual .sync::before, .future-sync-visual .sync::after { content: none; }
+.future-sync-visual .sync-track { position: absolute; width: 100%; height: 6px; border-block: 1px solid var(--mono-border); }
+.future-sync-visual .sync-track::before, .future-sync-visual .sync-track::after {
+    content: ''; position: absolute; left: 18%; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: currentColor;
+}
+.future-sync-visual .sync-track::after { top: auto; bottom: -2px; left: 80%; }
+.future-sync-visual .sync i { position: relative; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--mono-border); border-radius: 50%; background: var(--mono-card); }
+.future-sync-visual .sync-caption { position: absolute; top: calc(50% + 18px); line-height: 1.3; }
+@media (max-width: 980px) {
+    .future-sync-visual .sync-track { width: 66px; transform: rotate(90deg); }
+    .future-sync-visual .sync-caption { top: 50%; left: calc(50% + 20px); transform: translateY(-50%); text-align: left; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .future-sync-visual .sync-track::before, .future-sync-visual .sync-track::after { animation: roadmap-sync-particle 2.8s linear infinite; }
+    .future-sync-visual .sync-track::after { animation-direction: reverse; }
+}
+@keyframes roadmap-sync-particle { from { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } to { left: calc(100% - 4px); opacity: 0; } }
 .future-agent-window { width: 100%; max-width: 760px; margin: 28px auto; padding: 32px; background: var(--mono-subtle); border: 1px solid var(--mono-border); border-radius: 16px; }
 .future-agent-bar { display: flex; justify-content: space-between; gap: 12px; color: var(--mono-muted); font-size: 11px; letter-spacing: .05em; }
 .future-agent-prompt { margin: 18px 0; padding: 12px 14px; background: var(--mono-card); border: 1px solid var(--mono-border); border-radius: 12px 12px 3px 12px; font-size: 16px; line-height: 1.5; }

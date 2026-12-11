@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#ffffff">
     <script src="assets/theme-init.js"></script>
     <meta name="description"
         content="PUKNO is a private personal AI memory assistant. It remembers the knowledge, ideas and moments of your life — a photo, a song, an email, a note. Just ask.">
@@ -35,8 +35,10 @@
         content="PUKNO's timeline showing recorded activity and event context">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="assets/privacy-refinements.css">
     <link rel="stylesheet" href="assets/site.css">
     <link rel="stylesheet" href="assets/platform-hero.css">
+    <link rel="stylesheet" href="assets/hero-refinements.css">
 </head>
 
 <body>
@@ -112,25 +114,32 @@
                         <path d="M-30 365 C260 322, 690 150, 1030 324"/>
                     </g>
                     <g class="spokes">
-                        <path d="M500 185 L190 88.80000000000001"/>
-                        <path d="M500 185 L810 88.80000000000001"/>
-                        <path d="M500 185 L150 281.2"/>
-                        <path d="M500 185 L850 281.2"/>
-                        <path d="M500 185 L500 336.7"/>
+                        <path pathLength="100" id="hero-memory" d="M500 185 L190 88.80000000000001"/>
+                        <path pathLength="100" id="hero-context" d="M500 185 L810 88.80000000000001"/>
+                        <path pathLength="100" id="hero-intelligence" d="M500 185 L150 281.2"/>
+                        <path pathLength="100" id="hero-agents" d="M500 185 L850 281.2"/>
+                        <path pathLength="100" id="hero-compute" d="M500 185 L500 336.7"/>
                         <ellipse cx="500" cy="185" rx="260" ry="125"/>
+                    </g>
+                    <g class="hero-particles">
+                        <use href="#hero-memory"/>
+                        <use href="#hero-context"/>
+                        <use href="#hero-intelligence"/>
+                        <use href="#hero-agents"/>
+                        <use href="#hero-compute"/>
                     </g>
                 </svg>
                 <div class="orbit-core">
                     <img class="orbit-logo" src="assets/pukno-logo-darkmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG" data-light-src="assets/pukno-logo-lightmode.JPG" width="70" height="70" alt="">
                     <span>PUKNO</span>
                 </div>
-                <div class="orbit-node" style="--x:19%;--y:24%">
+                <div class="orbit-node node-memory" style="--x:19%;--y:24%">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 5C8 0 3 4 4 8c-5 3-3 9 1 10 0 5 7 6 7 1m0-14c4-5 9-1 8 3 5 3 3 9-1 10 0 5-7 6-7 1V5M5 8l3 2v4m11-6-3 2v4M5 18l3-2m11 2-3-2"/>
                     </svg>
                     <span>Memory</span>
                 </div>
-                <div class="orbit-node" style="--x:81%;--y:24%">
+                <div class="orbit-node node-context" style="--x:81%;--y:24%">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="5" r="3"/>
                         <circle cx="5" cy="19" r="3"/>
@@ -139,13 +148,13 @@
                     </svg>
                     <span>Context</span>
                 </div>
-                <div class="orbit-node" style="--x:15%;--y:76%">
+                <div class="orbit-node node-intelligence" style="--x:15%;--y:76%">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/>
                     </svg>
                     <span>Intelligence</span>
                 </div>
-                <div class="orbit-node" style="--x:85%;--y:76%">
+                <div class="orbit-node node-agents" style="--x:85%;--y:76%">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="8" y="2" width="8" height="6" rx="1"/>
                         <rect x="2" y="16" width="8" height="6" rx="1"/>
@@ -154,7 +163,7 @@
                     </svg>
                     <span>Agents</span>
                 </div>
-                <div class="orbit-node" style="--x:50%;--y:91%">
+                <div class="orbit-node node-compute" style="--x:50%;--y:91%">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="5" y="5" width="14" height="14" rx="2"/>
                         <rect x="9" y="9" width="6" height="6"/>
@@ -792,7 +801,7 @@
                                 →</span></div>
                         <div class="ebase"></div>
                     </div>
-                    <div class="sync">END-TO-END<br>ENCRYPTED</div>
+                    <div class="sync"><span class="sync-track" aria-hidden="true"></span><i class="fa-solid fa-lock" aria-hidden="true"></i><span class="sync-caption">END-TO-END<br>ENCRYPTED</span></div>
                     <div class="iphone">
                         <div class="island"></div><small>PUKNO on iPhone</small><strong>Blue Door Taverna</strong><span
                             class="reply">12 photos · July 2028</span>
@@ -1005,12 +1014,15 @@
 
 
         <section class="section dark cta" id="early" aria-labelledby="early-title">
-            <div class="container cta-content reveal">
+            <svg class="cta-waves" viewBox="0 0 1000 370" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M-30 95 C260 -20 690 420 1030 90 M-30 110 C260 -1 690 405 1030 103 M-30 125 C260 18 690 390 1030 116 M-30 140 C260 37 690 375 1030 129 M-30 155 C260 56 690 360 1030 142"/>
+            </svg>
+            <div class="container cta-content">
                 <img src="assets/pukno-logo-darkmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG" data-light-src="assets/pukno-logo-lightmode.JPG"
                     alt="PUKNO logo" width="120" height="120" loading="lazy">
                 <h2 class="display section-heading" id="early-title">Intelligence that understands you.</h2>
                 <div class="cta-capabilities">
-                    <article class="pillar">
+                    <article class="pillar reveal">
                         <div class="card-top">
                             <svg
                                 class="icon"
@@ -1034,7 +1046,7 @@
                             experiences.
                         </p>
                     </article>
-                    <article class="pillar">
+                    <article class="pillar reveal">
                         <div class="card-top">
                             <svg
                                 class="icon"
@@ -1058,7 +1070,7 @@
                             relevant information to the task at hand.
                         </p>
                     </article>
-                    <article class="pillar">
+                    <article class="pillar reveal">
                         <div class="card-top">
                             <svg
                                 class="icon"
@@ -1081,7 +1093,7 @@
                             your knowledge and relevant evidence.
                         </p>
                     </article>
-                    <article class="pillar">
+                    <article class="pillar reveal">
                         <div class="card-top">
                             <svg
                                 class="icon"
@@ -1123,7 +1135,7 @@
                             information and work towards shared objectives.
                         </p>
                     </article>
-                    <article class="pillar">
+                    <article class="pillar reveal">
                         <div class="card-top">
                             <svg
                                 class="icon"
