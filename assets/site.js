@@ -84,9 +84,13 @@ const applyTheme = theme => {
         img.src = theme === 'light' ? img.dataset.lightSrc : img.dataset.darkSrc;
     });
 };
-applyTheme(document.documentElement.dataset.theme);
+applyTheme(resolveTheme());
+systemThemeQuery?.addEventListener('change', () => {
+    if (!preferredTheme) applyTheme(resolveTheme());
+});
 themeToggle.addEventListener('click', () => {
     const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    preferredTheme = theme;
     applyTheme(theme);
     try { localStorage.setItem('pukno-theme', theme); } catch (_) { /* The toggle still works without storage. */ }
 });
