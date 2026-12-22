@@ -29,6 +29,7 @@ const faqQuestions = [...document.querySelectorAll('.faq-question')];
 const setFaqExpanded = (question, expanded) => {
     question.setAttribute('aria-expanded', String(expanded));
     const answer = document.getElementById(question.getAttribute('aria-controls'));
+    answer.classList.toggle('is-open', expanded);
     answer.inert = !expanded;
 };
 const selectFaqTab = index => {
