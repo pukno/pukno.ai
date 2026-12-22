@@ -1,0 +1,75 @@
+body { max-width:1240px; padding:0 clamp(16px,5vw,64px); overflow-wrap:anywhere }
+body > nav a:first-child { display:flex; align-items:center; gap:10px; margin-right:auto; flex:none }
+body > nav img { border-radius:10px }
+@media(max-width:380px) {
+    body > nav img { width:32px; height:32px; border-radius:8px }
+    body > nav b { font-size:18px }
+    body > nav a { font-size:12px }
+}
+.kb-sidebar {
+    --mono-ink:var(--ink);
+    --mono-muted:var(--muted);
+    --mono-border:var(--line);
+    --mono-subtle:var(--soft);
+}
+body > nav {
+    position:fixed;
+    inset:0 0 auto;
+    z-index:50;
+    height:var(--nav-height);
+    padding-inline:calc((100% - var(--kb-width)) / 2);
+    background:color-mix(in srgb,var(--page) 90%,transparent);
+    backdrop-filter:blur(18px);
+    gap:26px;
+}
+body:not(:has(> .kb-sidebar)) { padding-top:var(--nav-height) }
+@media(max-width:600px) { body > nav { gap:10px } }
+html { scroll-padding-top:var(--nav-height) }
+main { min-width:0 }
+#appearance { font-size:21px; width:40px; height:40px; border-radius:50%; background:var(--soft) }
+header { text-align:center; padding:var(--kb-intro) 0 24px }
+header h1 { max-width:24ch; margin:14px auto 18px; font-size:clamp(34px,5vw,62px); text-wrap:balance }
+header > p { max-width:610px; margin:auto; text-wrap:pretty; font-size:17px }
+.learning-modes { display:flex; background:var(--soft); border:1px solid var(--line); padding:4px; border-radius:28px; width:fit-content; margin:0 auto 24px; scroll-margin-top:16px }
+.learning-modes a { text-decoration:none; padding:11px clamp(10px,2vw,24px); border-radius:24px; font-size:14px; font-weight:600; scroll-margin-top:24px }
+.learning-modes [aria-current] { background:var(--ink); color:var(--page) }
+.learning-modes a:hover { text-decoration:underline }
+#demo { margin:0; border:1px solid var(--line); border-radius:24px; padding:clamp(14px,2.4vw,30px); box-shadow:0 12px 40px #00000008 }
+#demo > .controls:first-child { margin-top:0 }
+#demo > .controls:last-child { margin-bottom:0 }
+#count { font-size:12px; font-weight:650; letter-spacing:.09em; text-transform:uppercase; color:var(--muted) }
+#step-progress { height:4px; display:block; width:100%; border:0; background:var(--soft); border-radius:8px; overflow:hidden; appearance:none; accent-color:var(--ink) }
+#step-progress::-webkit-progress-bar { background:var(--soft) }
+#step-progress::-webkit-progress-value { background:var(--ink) }
+#step-progress::-moz-progress-bar { background:var(--ink) }
+#instruction { font-weight:600; font-size:clamp(19px,2vw,24px); line-height:1.3 }
+#hint { margin:6px 0 20px; min-height:0 }
+#window { overflow-wrap:normal; box-shadow:none }
+#watch iframe { width:100%; display:block; aspect-ratio:16/9; border:0; border-radius:18px; background:black }
+#watch > a { display:block; text-align:right; font-size:14px; margin-top:12px }
+.guide-copy { max-width:740px; margin:36px auto 80px; line-height:1.7 }
+.guide-copy .reading { margin:32px 0; max-width:none }
+.guide-copy h2 { font-size:clamp(24px,3vw,30px); text-wrap:balance }
+.guide-copy p { max-width:none }
+.guide-copy li { margin:12px 0; padding-left:6px }
+.guide-copy ol > li::marker { font-weight:650; color:var(--muted) }
+.guide-copy details { border-bottom:1px solid var(--line); padding:14px 0 }
+.guide-copy summary { cursor:pointer; font-weight:550 }
+.guide-copy .needs { padding:18px 22px }
+.related ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:12px; padding:0; list-style:none }
+.related ul li { margin:0; padding:0 }
+.related a { display:block; height:100%; border:1px solid var(--line); border-radius:16px; padding:18px; text-decoration:none; font-weight:550; line-height:1.4 }
+.related a:hover { background:var(--soft) }
+.related a::after { content:' →' }
+@media(max-width:600px) {
+    nav { gap:8px; font-size:13px }
+    .learning-modes a { font-size:13px; padding:10px 9px }
+    #demo { margin-inline:-8px; padding:12px; border-radius:16px }
+    #demo .controls button { padding:8px 10px }
+    #demo [data-mode] { margin-bottom:4px }
+    #demo .screen { overflow:auto }
+}
+.requirements { list-style:none; margin:10px 0; padding:0 }
+.guide-copy .requirements li { position:relative; padding-left:26px; margin:5px 0 }
+.requirements li::before { content:'✓'; position:absolute; left:0; color:var(--muted) }
+.setup-link { display:inline-block; margin-top:10px; font-size:14px }

@@ -1,0 +1,75 @@
+.desktop {
+    container-type:inline-size;
+    display:grid;
+    grid-template-rows:30px 1fr 54px;
+    place-items:center;
+    height:clamp(430px,62vh,660px);
+    overflow:hidden;
+    border-radius:16px;
+    background:radial-gradient(ellipse at 120% 90%,#ffb685 5%,transparent 55%),linear-gradient(145deg,#083677,#6463d9 48%,#ed78a2);
+    font:13px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;
+    user-select:none;
+}
+.menubar { width:100%; align-self:stretch; padding:5px 14px; background:#14162540; color:white }
+.menubar span { float:right }
+.dock { background:#ffffff47; border:1px solid #fff6; border-radius:16px; padding:4px 12px; font-size:21px }
+.mac-window { width:min(92%,660px); border-radius:14px; box-shadow:0 20px 55px #12112e70; background:var(--page); overflow:hidden }
+.toolbar { display:flex; align-items:center; gap:6px; height:38px; padding:0 14px; background:var(--soft); border-bottom:1px solid var(--line) }
+.toolbar i { width:11px; height:11px; border-radius:50%; background:#ff6058 }
+.toolbar i+i { background:#ffbd44 }
+.toolbar i:last-of-type { background:#28c840 }
+.toolbar b { flex:1; text-align:center; padding-right:45px }
+.scene { min-height:270px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:16px; padding:24px; text-align:center }
+.scene img { width:64px; display:block; margin-inline:auto }
+.scene strong { font-size:clamp(18px,4cqw,26px); letter-spacing:-.04em }
+.scene .pill { display:inline-block; padding:8px 20px; color:white; background:#076bd8; border-radius:10px }
+.browser .pill { background:var(--ink); color:var(--page); border-radius:24px }
+.finder { align-items:stretch; flex-direction:row; padding:0; text-align:left; min-height:300px; gap:0 }
+.folders { background:var(--soft); padding:20px 14px; line-height:2.2; width:30%; max-width:165px }
+.folders b { display:block; background:var(--line); border-radius:6px; padding-left:6px }
+.files,.apps { padding:24px; flex:1 }
+.files hr { border:0; border-top:1px solid var(--line); margin-bottom:22px }
+#disk { background:#146bda; color:white; padding:8px }
+.apps { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; place-items:center }
+.file { text-align:center; font-size:13px; padding:5px; border-radius:10px }
+.apps .file:not(#installed) { font-size:40px }
+.file small { display:block; font-size:13px }
+.mac-window:has(.image:not([hidden])) { width:min(94%,calc((clamp(430px,62vh,660px) - 145px) * 1.3333)) }
+.image { background:#f2f3f5 url(installer-background.png) center/cover no-repeat; aspect-ratio:4/3; min-height:0; padding:0; display:block; position:relative; color:#25262a; container-type:inline-size }
+.image .file { width:24%; position:absolute; top:42%; font-size:clamp(10px,2.7cqw,15px); padding:1% 0 }
+#package { left:10%; touch-action:none; cursor:grab; z-index:2 }
+#package:active { cursor:grabbing }
+#package img,.folder { width:16cqw; height:16cqw; pointer-events:none }
+#destination { right:10% }
+#destination.over { background:#1685fc88; outline:2px solid #76caff }
+.folder { margin:auto; display:grid; place-items:center; color:#0878ae; font:bold 7cqw/1 system-ui; background:linear-gradient(#98e6ff,#31abf2); clip-path:polygon(0 10%,38% 10%,50% 20%,100% 20%,100% 90%,0 90%); border-radius:18% }
+.mac-window:has(:is(.confirmation,.copying):not([hidden])) { max-width:350px }
+#copy-bar { width:88%; background:var(--line); height:7px; border-radius:10px }
+#copy-bar::before { content:''; display:block; height:100%; background:#1885ff; border-radius:inherit; animation:copy-file 2s ease-out }
+@keyframes copy-file { from { width:0 } to { width:100% } }
+#dock-icon { width:32px; height:32px; vertical-align:middle; margin-left:12px }
+#tray-icon { width:18px; height:18px; vertical-align:middle; margin-right:6px }
+.mac-window:has(.launch:not([hidden])) > .toolbar { display:none }
+#window .launch {
+    display:flex;
+    align-items:stretch;
+    padding:0;
+    min-height:0;
+    height:clamp(320px,calc(62vh - 106px),510px);
+    user-select:none;
+}
+#window .launch .pd-window { margin:0 }
+#window .launch .target { cursor:default }
+#continue-setup { display:block; text-align:center; font-weight:600; padding:14px }
+@container (max-width:470px) {
+    .folders { display:none }
+    .files,.apps { padding:18px }
+    .dock { font-size:16px }
+    .menubar { font-size:11px }
+    .scene:not(.image) { gap:12px; padding:14px }
+}
+@media (prefers-reduced-motion:reduce) { #copy-bar::before { animation-duration:1ms } }
+#window #package { position:absolute; z-index:2; cursor:grab }
+#window #package:active { cursor:grabbing }
+
+[hidden] { display:none!important }

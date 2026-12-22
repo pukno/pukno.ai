@@ -109,7 +109,8 @@ const icons = {
     const t = (en, gr) => el ? gr : en;
     // Inline paths also work when the landing page is opened via file://.
     const icon = name => `<svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">${icons[name]}</svg>`;
-    const mark = '<img class="pd-mark" src="assets/product-mark.svg" alt="">';
+    const markURL = new URL('product-mark.svg', document.currentScript.src);
+    const mark = `<img class="pd-mark" src="${markURL}" alt="">`;
     const control = (id, name, label) => `<button type="button" data-action="${id}" title="${label}" aria-label="${label}">${icon(name)}</button>`;
     const newChat = t('New chat', 'Νέα συνομιλία');
     // Order and labels follow screens/chat/starters.rs. Replies are local examples, not model output.
@@ -244,6 +245,12 @@ const icons = {
         <div class="pd-caption"><span>${t('Interactive preview · Pick a starter to see a sample reply. No questions are sent.', 'Διαδραστική προεπισκόπηση · Διάλεξε μια ερώτηση για να δεις ένα δείγμα απάντησης. Δεν αποστέλλονται ερωτήσεις.')}</span></div>`;
 
     const find = selector => root.querySelector(selector);
+    // Guides share the window but advance a fixed sequence instead of accepting input.
+    if (root.hasAttribute('data-walkthrough')) {
+        root.replaceChildren(find('.pd-window'));
+        createGuideWalkthrough(root, createProductSettings(root, find('.pd-settings'), t, icon));
+        return;
+    }
     const input = find('textarea');
     const answer = find('.pd-answer');
     const start = find('.pd-start');

@@ -37,63 +37,12 @@ button:disabled { opacity:.4; cursor:default }
 #instruction { font-size:20px; letter-spacing:-.02em; margin:20px 0 4px }
 #hint { min-height:3.1em; max-width:none }
 #demo { margin-top:32px; border-top:1px solid var(--line); padding-top:24px }
-#window { --accent:#1effe2; --edge:#38383d; --sub:#aaaab1; border-radius:16px; background:#0c0c0e; color:#e1e1e1; overflow:hidden; font-size:14px; line-height:1.3; border:1px solid var(--edge); box-shadow:0 16px 42px #0002 }
-.chrome { display:flex; gap:8px; padding:14px 18px; border-bottom:1px solid var(--edge) }
-.chrome i { height:12px; width:12px; border-radius:50%; background:#ff6058 }
-.chrome i+i { background:#ffbd44 }
-.chrome i:last-child { background:#28c840 }
-.screen { display:flex; height:clamp(430px,60vh,650px) }
-.side { width:210px; flex:none; background:#151518; border-right:1px solid var(--edge); padding:14px; overflow:auto; font-size:13px }
-.side strong { display:block; font-size:20px; font-weight:500; margin:0 10px 12px }
-.side small { display:block; font-size:11px; color:var(--sub); margin:16px 10px 5px }
-.item,.input { display:flex; gap:10px; align-items:center; padding:0 10px; min-height:34px; border-radius:6px }
-.input { border:1px solid var(--edge); color:var(--sub); background:#101013 }
-.active { background:#1effe21b; color:var(--accent) }
-.workspace { flex:1; min-width:0; display:flex; flex-direction:column }
-.pane { padding:22px 28px; overflow:auto; flex:1 }
-.pane>div { max-width:784px; margin:auto }
-.title { font-size:26px }
-#window small,.note { color:var(--sub) }
-.note { font-size:13px; margin:4px 0 22px }
-.tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px }
-.tile,.group,.composer,#model { background:#18181c; border:1px solid var(--edge); border-radius:8px }
-.tile { display:flex; flex-direction:column; padding:10px 12px 10px 36px; position:relative; min-height:108px; text-align:left }
-.tile:before { content:''; width:12px; height:12px; border:1px solid #67676c; border-radius:50%; position:absolute; left:12px; top:12px }
-.selected,.backend { border:1px solid #1effe299; background:#1effe20f }
-.selected:before { border-color:var(--accent); background:radial-gradient(var(--accent) 3px,transparent 3.5px) }
-.tile small,.setting small { display:block; font-size:12px; margin-top:2px }
-.tile em { margin-top:auto; padding-top:5px; font:11px -apple-system,BlinkMacSystemFont,sans-serif; color:var(--sub) }
-.backend { border-radius:8px; padding:12px; margin-top:8px }
-.backend .tiles { grid-template-columns:1fr 1fr }
-.group { margin-top:24px; padding:14px 16px }
-.setting { padding:12px 0; border-top:1px solid var(--edge); margin-top:8px }
-.setting>span { max-width:44%; font-size:13px; text-align:right }
-.bar { border-top:1px solid var(--edge); padding:14px 28px; font-size:13px }
-.action,.minor { display:inline-block; padding:8px 14px; border-radius:7px; background:var(--accent); color:#101619; font-size:13px }
-.minor { background:#303035; color:inherit }
-#window .target { position:relative; outline:2px solid var(--accent); outline-offset:3px; z-index:1; scroll-margin:24px }
-.target:after { content:attr(data-step); position:absolute; right:-10px; top:-14px; background:var(--accent); color:#051917; border-radius:50%; width:24px; line-height:24px; text-align:center; font-size:13px; font-weight:bold; box-shadow:0 0 0 3px #101013 }
-.mainMenu { display:flex; flex-direction:column }
-#gear { margin:auto auto 6px 6px; font-size:22px; padding:4px 10px }
-.chat { padding:24px; gap:20px; overflow:auto }
-#model { padding:14px; max-width:400px; overflow-wrap:anywhere }
-.composer { padding:16px; margin-top:auto }
-#send { border-radius:50%; font-size:18px; padding:7px 13px }
 .reading { max-width:790px; margin:54px auto 80px }
 .reading section { margin-top:36px; border-top:1px solid var(--line) }
 summary { padding:15px 0; cursor:pointer; font-weight:600 }
 details+details { border-top:1px solid var(--line) }
 li { padding:5px 0 }
 [hidden] { display:none!important }
-@media(max-width:1020px) { .tiles { grid-template-columns:1fr 1fr } .pane { padding:20px } }
-@media(max-width:740px) {
- header { padding-top:28px } .screen { height:480px } .side { display:none; width:100% }
- .side:has(.target) { display:flex; flex-direction:column } .side:has(.target)+.workspace { display:none }
- .tile { padding:10px; font-size:13px } .tile:before { position:static; margin-bottom:6px } .backend { padding:8px }
- .setting { flex-direction:column; align-items:start } .setting>span { max-width:none; text-align:left }
- .controls button { padding:8px 12px } .bar { padding:16px } .chat { padding:18px }
-}
-@media(max-width:390px) { .tiles,.backend .tiles { grid-template-columns:1fr } .tile { min-height:90px } }
 .backend .tiles { grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)) }
 .notice { padding:12px; margin:12px 0; border-radius:8px; background:#1effe211; font-size:12px; overflow-wrap:anywhere }
 #window .success { color:#50c8aa }
@@ -105,17 +54,79 @@ li { padding:5px 0 }
 #api h2 { margin-top:12px }
 #demo { scroll-margin:16px }
 </style>
+<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/product-demo.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
+<link rel="stylesheet" href="../../../assets/guide-walkthrough.css">
 </head>
 <body>
-<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a></nav>
+<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
 <main>
 <header>
 <div class="kicker">Models &amp; Providers</div>
 <h1>Connect OpenRouter to PUKNO with an API key</h1>
 <p>OpenRouter lets you use models from different providers with one API key. This guide shows how to connect it to PUKNO and send a test question using a free model.</p>
-<div class="needs"><b>What you need</b><p>PUKNO on your Mac, an internet connection and an OpenRouter account with an API key. You can try the free models without buying credits, subject to OpenRouter’s limits.</p></div>
-<div class="needs"><b>Privacy</b><p>Your question and relevant activity leave your Mac. OpenRouter passes the request to a provider that runs the model. PUKNO never sends Private Mode content. If you want everything to stay on your Mac, <a href="on-this-mac.html">use a local model</a>.</p></div>
 </header>
+<div class="learning-modes" role="group" aria-label="Guide format" hidden>
+<a id="interactive" href="#interactive" aria-controls="demo">Interactive</a>
+<a id="video" href="#video" aria-controls="watch" hidden>▶ Video</a>
+<a id="read" href="#read" aria-controls="written">Read guide</a>
+</div>
+<section id="watch" aria-label="Video walkthrough" hidden></section>
+<section id="demo" hidden aria-label="Interactive walkthrough">
+<div class="controls"><span id="count"></span></div>
+<progress id="step-progress" aria-label="Walkthrough progress"></progress>
+<div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
+<template id="walkthrough-fields">
+<div class="note">Choose where your AI runs and configure its connection.</div>
+<div class="group ps-group">Execution &amp; security
+<div class="setting ps-row"><div>Execution<small>Where the model runs.</small></div><span>The configured API server</span></div>
+<div class="setting ps-row"><div>Requests go to<small>Where chat requests are sent.</small></div><span id="destination"></span></div>
+<div class="setting ps-row"><div>Configuration<small>Provider changes apply when you save; the chat pauses while the provider switches.</small></div><span id="status"></span></div></div>
+<div class="group ps-group" id="connections">Saved connections<small>Each keeps its endpoint, key, model and speech settings. One is active; a switch applies when you save.</small><span class="action">OpenRouter</span></div>
+<div class="group ps-group"><div id="heading"></div>
+<div class="setting ps-row"><div>Provider<small>From the models.dev catalogue, or a server you enter.</small></div><span class="minor" id="choose"></span></div>
+<div id="options"><div class="input">Search 308 providers…</div><small>POPULAR</small>
+<div class="setting ps-row">OpenAI<small>api.openai.com</small></div><div class="setting ps-row">Anthropic<small>api.anthropic.com</small></div>
+<div class="setting ps-row">Google<small>generativelanguage.googleapis.com</small></div><div class="setting ps-row">Mistral<small>api.mistral.ai</small></div>
+<div class="setting ps-row">Groq<small>api.groq.com</small></div><div class="setting ps-row" id="router">OpenRouter<small>openrouter.ai</small></div>
+<div class="setting ps-row">DeepSeek<small>api.deepseek.com</small></div><div class="setting ps-row">SpaceXSI<small>api.x.ai</small></div>
+<div class="minor">＋ Custom server (enter URL)</div></div>
+<div class="setting ps-row"><small>Catalogue: the copy shipped with PUKNO</small><span class="minor">Update from models.dev</span></div>
+<div id="details"><div class="setting ps-row" id="endpoint"><div>Endpoint<small>✓ From the catalogue.</small></div><span>https://openrouter.ai/api/v1</span></div>
+<div class="setting ps-row"><div>Protocol<small>How PUKNO talks to the server.</small></div><span>Chat Completions ✓ recommended</span></div>
+<div class="note">▸ Edit (advanced)</div>
+<div class="setting ps-row"><div>Docs<small>The provider's model documentation.</small></div><span>openrouter.ai ↗</span></div>
+<div class="notice">Your chats include your activity and leave this Mac for OpenRouter.</div></div></div>
+<div id="configured">
+<div class="group ps-group">Authentication
+<div class="notice">🔒 Your API keys stay in the macOS Keychain. Every provider key is stored in your login Keychain under &quot;pukno.llm&quot;, never in PUKNO&#39;s files. macOS asks for your password the first time PUKNO reads a key; choose &quot;Always Allow&quot; to stop being asked.</div>
+<div class="setting ps-row"><div>API key<small id="missing" class="missing">○ No key saved</small><small id="stored" class="success">● Saved in Keychain · account llm.provider.openrouter</small></div>
+<div id="replace"><span class="minor">Replace</span> <span class="minor danger">Remove</span></div><div class="minor" id="check">Check Keychain</div></div>
+<div id="entry"><div class="setting ps-row"><div class="input" id="key"></div><span class="action" id="store">Save</span></div><small>Save stores it in the Keychain now.</small></div>
+<div class="note">▸ Other ways to add the key</div></div>
+<div class="group ps-group">Model
+<div><small>Current model</small><span id="current"></span></div>
+<div class="setting ps-row"><span class="input" id="search"></span><span class="minor" id="refresh">Refresh</span></div>
+<div class="note" id="listing"></div><div id="model">Free Models Router<small>openrouter/free</small></div>
+<div class="setting ps-row"><div>Model ID<small>Not listed? Type the id as the server names it.</small></div><span class="input" id="modelId"></span></div>
+<div class="setting ps-row">Context · Output · Tools<span class="minor">Performance &amp; Limits ›</span></div>
+<div class="setting ps-row"><div>Context and limits<small>Context length, answer length and how the context is divided.</small></div><span class="minor">Performance &amp; Limits ›</span></div></div>
+<div class="group ps-group">▸ Advanced</div></div>
+</template>
+<div id="window" class="product-demo" data-walkthrough="api-provider" data-model="openrouter/free ⌄" aria-hidden="true"></div>
+<div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+</section>
+<div class="guide-copy">
+<div class="needs"><b>Before you start</b>
+<ul class="requirements">
+<li>PUKNO on your Mac and an internet connection</li>
+<li>An OpenRouter account with an API key</li>
+</ul>
+<p>You can try the free models without buying credits, subject to OpenRouter’s limits.</p><a class="setup-link" href="#read" hidden>Read the setup instructions →</a></div>
+<div class="needs"><b>Privacy</b><p>Your question and relevant activity leave your Mac. OpenRouter passes the request to a provider that runs the model. PUKNO never sends Private Mode content. If you want everything to stay on your Mac, <a href="on-this-mac.html">use a local model</a>.</p></div>
+<div id="written">
+
 <section class="reading" id="api">
 <div class="kicker">On the OpenRouter website</div>
 <h2>Create your account and API key</h2>
@@ -134,77 +145,8 @@ li { padding:5px 0 }
 <h2 id="setup">Connect OpenRouter in PUKNO</h2>
 <p>Choose <b>API provider</b> to find OpenRouter in PUKNO’s catalogue. PUKNO fills in the server address for you. Check it before adding your key.</p>
 <p>For the test, choose <a href="https://openrouter.ai/docs/guides/routing/routers/free-router">Free Models Router</a> (<b>openrouter/free</b>). It picks a compatible free model for each request, so the model and provider can change between messages. Use a question without personal details.</p>
-<section id="demo" hidden aria-label="Interactive walkthrough">
-<div class="controls"><div class="kicker">Preview only · paste your key in the Mac app</div><span id="count"></span></div>
-<div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
-<div id="window" aria-hidden="true">
-<div class="chrome"><i></i><i></i><i></i></div>
-<div class="screen">
-<div class="side mainMenu" id="menu">
-<strong>PUKNO</strong><div class="item" id="ask">Ask PUKNO</div><div class="item">Artifacts</div><div class="item">Skills</div><div class="item">Activity</div><div class="item">Timeline</div><div class="item">Search</div><div id="gear" title="Settings">⚙</div>
-</div>
-<div class="side" id="settings">
-<strong>Settings</strong><div class="input">Search settings</div>
-<small>APPLICATION</small><div class="item">General</div><div class="item">Themes</div><div class="item">PUKNO Orb</div>
-<small>INTELLIGENCE</small><div class="item active" id="providers">Models &amp; Providers</div><div class="item">Chat</div><div class="item">Voice</div><div class="item">Agents &amp; Skills</div><div class="item">Memory</div>
-<small>PRIVACY &amp; DATA</small><div class="item">Capture &amp; Privacy</div><div class="item">App Permissions</div><div class="item">Storage</div>
-<small>INTEGRATIONS</small><div class="item">Connections</div><div class="item">Web Search</div><small>ADVANCED</small><div class="item">Performance &amp; Limits</div>
-</div>
-<div class="workspace" id="config">
-<div class="pane"><div>
-<div class="title">Models &amp; Providers</div><div class="note">Choose where your AI runs and configure its connection.</div>
-Provider
-<div class="tiles">
-<div class="tile" id="local">On this Mac<small>Run models on your device.</small><em>Local inference</em></div>
-<div class="tile">Confidential<small>Run AI in secure enclaves.</small><em>Attested infrastructure</em></div>
-<div class="tile">ChatGPT Plan<small>Connect your ChatGPT account Plus/Pro</small><em>Account connection</em></div>
-<div class="tile selected" id="apiTile">API provider<small>Connect your preferred AI service.</small><em>Custom connection</em></div>
-</div>
-<div class="group">Execution &amp; security
-<div class="setting"><div>Execution<small>Where the model runs.</small></div><span>The configured API server</span></div>
-<div class="setting"><div>Requests go to<small>Where chat requests are sent.</small></div><span id="destination"></span></div>
-<div class="setting"><div>Configuration<small>Provider changes apply when you save; the chat pauses while the provider switches.</small></div><span id="status"></span></div></div>
-<div class="group" id="connections">Saved connections<small>Each keeps its endpoint, key, model and speech settings. One is active; a switch applies when you save.</small><span class="action">OpenRouter</span></div>
-<div class="group"><div id="heading"></div>
-<div class="setting"><div>Provider<small>From the models.dev catalogue, or a server you enter.</small></div><span class="minor" id="choose"></span></div>
-<div id="options"><div class="input">Search 308 providers…</div><small>POPULAR</small>
-<div class="setting">OpenAI<small>api.openai.com</small></div><div class="setting">Anthropic<small>api.anthropic.com</small></div>
-<div class="setting">Google<small>generativelanguage.googleapis.com</small></div><div class="setting">Mistral<small>api.mistral.ai</small></div>
-<div class="setting">Groq<small>api.groq.com</small></div><div class="setting" id="router">OpenRouter<small>openrouter.ai</small></div>
-<div class="setting">DeepSeek<small>api.deepseek.com</small></div><div class="setting">SpaceXSI<small>api.x.ai</small></div>
-<div class="minor">＋ Custom server (enter URL)</div></div>
-<div class="setting"><small>Catalogue: the copy shipped with PUKNO</small><span class="minor">Update from models.dev</span></div>
-<div id="details"><div class="setting" id="endpoint"><div>Endpoint<small>✓ From the catalogue.</small></div><span>https://openrouter.ai/api/v1</span></div>
-<div class="setting"><div>Protocol<small>How PUKNO talks to the server.</small></div><span>Chat Completions ✓ recommended</span></div>
-<div class="note">▸ Edit (advanced)</div>
-<div class="setting"><div>Docs<small>The provider's model documentation.</small></div><span>openrouter.ai ↗</span></div>
-<div class="notice">Your chats include your activity and leave this Mac for OpenRouter.</div></div></div>
-<div id="configured">
-<div class="group">Authentication
-<div class="notice">🔒 Your API keys stay in the macOS Keychain. Every provider key is stored in your login Keychain under &quot;pukno.llm&quot;, never in PUKNO&#39;s files. macOS asks for your password the first time PUKNO reads a key; choose &quot;Always Allow&quot; to stop being asked.</div>
-<div class="setting"><div>API key<small id="missing" class="missing">○ No key saved</small><small id="stored" class="success">● Saved in Keychain · account llm.provider.openrouter</small></div>
-<div id="replace"><span class="minor">Replace</span> <span class="minor danger">Remove</span></div><div class="minor" id="check">Check Keychain</div></div>
-<div id="entry"><div class="setting"><div class="input" id="key"></div><span class="action" id="store">Save</span></div><small>Save stores it in the Keychain now.</small></div>
-<div class="note">▸ Other ways to add the key</div></div>
-<div class="group">Model
-<div><small>Current model</small><span id="current"></span></div>
-<div class="setting"><span class="input" id="search"></span><span class="minor" id="refresh">Refresh</span></div>
-<div class="note" id="listing"></div><div id="model">Free Models Router<small>openrouter/free</small></div>
-<div class="setting"><div>Model ID<small>Not listed? Type the id as the server names it.</small></div><span class="input" id="modelId"></span></div>
-<div class="setting">Context · Output · Tools<span class="minor">Performance &amp; Limits ›</span></div>
-<div class="setting"><div>Context and limits<small>Context length, answer length and how the context is divided.</small></div><span class="minor">Performance &amp; Limits ›</span></div></div>
-<div class="group">▸ Advanced</div></div>
-</div></div>
-<div class="bar"><span id="dirty"></span><span id="save" class="action">Save changes</span></div>
-</div>
-<div id="chat" class="workspace chat">
-<div><span class="minor" id="picker">openrouter/free ⌄</span></div>
-<div class="composer"><span id="message"></span><span class="action" id="send" title="Send message">↑</span></div>
-</div>
-</div></div>
-<div class="controls"><button id="prev">← Back</button><button id="next">Next →</button></div>
-</section>
 <div class="reading">
+
 <section><h2>Step-by-step instructions</h2>
 <ol id="steps">
 <li data-target="gear">Click the <b>Settings</b> cog.<p>Look at the bottom of PUKNO’s main sidebar.</p></li>
@@ -223,8 +165,11 @@ Provider
 <li data-target="ask">Click <b>Ask PUKNO</b>.<p>This opens Chat from the main sidebar.</p></li>
 <li data-target="message">Type <b>What is 12 plus 7?</b><p>Use a simple test without personal details.</p></li>
 <li data-target="send">Click the up arrow to send your message.<p>Look for a reply in Chat. The answer should be 19.</p></li>
+<li data-target="reply">Check the reply in Chat.<p>PUKNO should answer 19. You can now try a question of your own in the Mac app.</p></li>
 </ol></section>
 <p>Most settings need <b>Save changes</b>. The key’s own <b>Save</b> and <b>Remove</b> actions apply immediately. PUKNO stores API keys and client secrets in your Mac’s Keychain, never in the settings file.</p>
+</div>
+</div>
 <section><h2>Troubleshooting</h2>
 <details><summary>I can’t find OpenRouter</summary><p>Choose API provider, open the provider list and search for OpenRouter. If it’s missing, close the list, click Update from models.dev and try again.</p></details>
 <details><summary>OpenRouter rejected my key</summary><p>Saved in Keychain confirms storage only. Check that the key is active and hasn’t expired in <a href="https://openrouter.ai/settings/keys">API Keys</a>. If necessary, create a new key, click Replace in PUKNO, paste it and click Save. Disable the old key on OpenRouter.</p></details>
@@ -232,8 +177,11 @@ Provider
 <details><summary>The free model won’t answer</summary><p>Free models have daily limits and can be busy. Try again later. Your privacy settings may also rule out all available providers. You can switch to On this Mac without relaxing those settings.</p></details>
 <details><summary>Why was I charged?</summary><p>Check Current model in PUKNO and compare it with your <a href="https://openrouter.ai/activity">OpenRouter activity</a>. A key isn’t limited to free models just because you used one for the test. Review your key’s spending limit and any automatic top-ups.</p></details>
 </section>
-<section><h2>Next steps</h2><ul><li><a href="phala.html">Use Phala confidential AI in PUKNO</a></li><li><a href="tinfoil.html">Use Tinfoil confidential AI in PUKNO</a></li><li><a href="on-this-mac.html">Run AI on your Mac (no account needed)</a></li></ul></section>
+<section class="related"><h2>Continue learning</h2><ul><li><a href="phala.html">Use Phala confidential AI in PUKNO</a></li><li><a href="tinfoil.html">Use Tinfoil confidential AI in PUKNO</a></li><li><a href="on-this-mac.html">Run AI on your Mac (no account needed)</a></li></ul></section>
 </div></main>
+<script src="../../../assets/product-settings.js"></script>
+<script src="../../../assets/guide-walkthrough.js"></script>
+<script src="../../../assets/product-demo.js"></script>
 <script>
 const byId = id => document.getElementById(id);
 const steps = [...byId("steps").children];
@@ -248,17 +196,6 @@ function render() {
     const saved = reached("ask");
     const listed = reached("search");
     const chosen = reached("save");
-    const chat = id === "gear" || byId("chat").contains(target);
-    byId("demo").hidden = false;
-    byId("count").textContent = `Step ${index + 1} of ${steps.length}`;
-    byId("instruction").replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== "P").map(node => node.cloneNode(true)));
-    byId("hint").textContent = step.querySelector("p").textContent;
-    byId("prev").disabled = index === 0;
-    byId("next").textContent = index === steps.length - 1 ? "Start again" : "Next →";
-    byId("menu").hidden = !chat && id !== "ask";
-    byId("settings").hidden = !byId("menu").hidden;
-    byId("config").hidden = chat;
-    byId("chat").hidden = !chat;
     byId("key").textContent = id === "store" ? "••••••••••••••" : "Paste your API key";
     byId("entry").hidden = byId("check").hidden = byId("missing").hidden = stored;
     byId("replace").hidden = byId("stored").hidden = !stored;
@@ -275,15 +212,7 @@ function render() {
     byId("current").textContent = chosen ? "openrouter/free" : "None chosen";
     byId("modelId").textContent = chosen ? "openrouter/free" : "";
     byId("message").textContent = id === "send" ? "What is 12 plus 7?" : "Ask a question…";
-    document.querySelector(".target")?.classList.remove("target");
-    target.classList.add("target");
-    target.dataset.step = index + 1;
-    const pane = document.querySelector(".pane");
-    pane.scrollTop = id === "save" ? pane.scrollHeight : 0;
-    if (pane.contains(target)) {
-        const offset = target.getBoundingClientRect().top - pane.getBoundingClientRect().top;
-        pane.scrollTop = Math.max(0, offset - pane.clientHeight / 3);
-    }
+    showGuideStep(steps, index, target);
 }
 function move(delta) {
     const count = document.querySelectorAll('#steps li:not([hidden])').length;
@@ -297,5 +226,8 @@ byId('prev').onclick = () => move(-1);
 byId('next').onclick = () => move(1);
 render();
 </script>
+<script src="../../../assets/guide-videos.js"></script>
+<script src="../../../assets/guide-directory.js"></script>
+<script src="../../../assets/guide.js"></script>
 </body>
 </html>
