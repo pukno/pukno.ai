@@ -1,5 +1,6 @@
 #product {
-    padding-top:calc(var(--nav-height) + clamp(12px,2svh,24px));
+    --demo-gap:clamp(12px,2svh,24px);
+    padding-top:calc(var(--nav-height) + var(--demo-gap));
     width:clamp(800px,60%,1720px);
     max-width:94%;
     margin-inline:auto;
@@ -7,6 +8,9 @@
 .product-demo {
     position:relative;
     container:product / inline-size;
+    display:flex;
+    flex-direction:column;
+    min-height:min(1220px,calc(100svh - var(--nav-height) - 2 * var(--demo-gap)));
     --paper:#fff; --ink:#202023; --soft:#f5f5f6; --muted:#727276; --edge:#d4d4d6;
     --line:#e9e9eb; --selected:#b1cbd0; --accent:#92cbd3; --blue:#5864ed; --teal:#308fa1;
     text-align:left;
@@ -50,6 +54,10 @@
     .product-demo .pd-sticker { padding:4px; font-size:8px }
 }
 .pd-window {
+    /* Leave room for the shortcuts and caption, including wrapped translations. */
+    display:flex;
+    flex-direction:column;
+    flex:1 0 490px;
     background:var(--paper); color:var(--ink); font:400 clamp(13px,min(1.12cqw,1.68svh),18px)/1.23 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     letter-spacing:normal; overflow:hidden; border-radius:1em; border:1px solid var(--edge); box-shadow:0 18px 60px #0002;
 }
@@ -61,7 +69,7 @@
 .pd-chrome span { flex:1 }
 .pd-chrome button { padding:.34em .6em }
 .pd-chrome>svg:first-of-type { background:var(--edge); border-radius:.3em; padding:.23em; width:1.5em; height:1.5em }
-.pd-body { display:flex; height:clamp(460px,calc(100svh - var(--nav-height) - 2.08em - 48px),1100px); position:relative }
+.pd-body { display:flex; flex:1; min-height:0; position:relative }
 .pd-side { display:flex; flex-direction:column; width:14.85%; flex:none; padding:0 .45em .65em; border-right:1px solid var(--edge); background:var(--paper) }
 .pd-side>* { padding:.63em; margin-bottom:.28em }
 .pd-side .pd-brand { font-size:1.58em; font-weight:750; gap:.43em; padding:.22em .4em .4em }
