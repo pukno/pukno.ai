@@ -151,11 +151,13 @@ const icons = {
         </div>`;
     const settingsLabel = t('Settings','Ρυθμίσεις');
     root.innerHTML = `
-        <div class="pd-caption"><span>${t('Interactive preview · Pick a starter to see a sample reply. No questions are sent.', 'Διαδραστική προεπισκόπηση · Διάλεξε μια ερώτηση για να δεις ένα δείγμα απάντησης. Δεν αποστέλλονται ερωτήσεις.')}</span>
-        <button type="button" data-action="theme" aria-pressed="false">${icon('moon')}${t('Dark mode', 'Σκούρα εμφάνιση')}</button></div>
-        <div class="pd-samples">${t('Try a reply:', 'Δοκίμασε μια απάντηση:')}${shortcuts}<button type="button" data-action="settings">${icon('gear')}${settingsLabel}</button></div>
+        <button type="button" class="pd-sticker" data-action="browse" title="${browse}">
+            <b>✦ ${t('Try me!', 'Δοκίμασέ με!')}</b>
+            <span>${t('I’m interactive', 'Διαδραστικό demo')}</span>
+            <svg viewBox="0 0 56 34" aria-hidden="true"><path d="M52 3Q45 30 5 24m11-10L4 24l12 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
         <div class="pd-window">
-            <div class="pd-chrome"><i></i><i></i><i></i>${control('sidebar', 'layout-sidebar-inset', t('Toggle sidebar', 'Πλευρική στήλη'))}<span></span>${icon('list')}${icon('view-stacked')}</div>
+            <div class="pd-chrome"><i></i><i></i><i></i>${control('sidebar', 'layout-sidebar-inset', t('Toggle sidebar', 'Πλευρική στήλη'))}<span></span>${control('theme','moon',t('Dark mode','Σκούρα εμφάνιση'))}${icon('list')}${icon('view-stacked')}</div>
             <div class="pd-body">
                 <div class="pd-side">
                     <div class="pd-brand">${mark}<span>pukno</span></div>
@@ -199,7 +201,9 @@ const icons = {
                     </div></div>
                 </div>
             </div>
-        </div>`;
+        </div>
+        <div class="pd-samples">${t('Try a reply:', 'Δοκίμασε μια απάντηση:')}${shortcuts}<button type="button" data-action="settings">${icon('gear')}${settingsLabel}</button></div>
+        <div class="pd-caption"><span>${t('Interactive preview · Pick a starter to see a sample reply. No questions are sent.', 'Διαδραστική προεπισκόπηση · Διάλεξε μια ερώτηση για να δεις ένα δείγμα απάντησης. Δεν αποστέλλονται ερωτήσεις.')}</span></div>`;
 
     const find = selector => root.querySelector(selector);
     const input = find('textarea');
@@ -251,7 +255,8 @@ const icons = {
     }
     fileFilter.oninput = () => { find('.pd-project').open = true; renderFiles(); };
     chatFilter.oninput = () => { find('.pd-yesterday').open = true; renderChats(); };
-    setHistory(true);
+    // A floating drawer would cover the welcome screen on narrow layouts.
+    setHistory(getComputedStyle(history).position !== 'absolute');
     renderFiles();
     renderChats();
     function show(html, chat = -1) {
@@ -260,6 +265,7 @@ const icons = {
         renderChats();
         openFile('');
         dismissOverlay();
+        find('.pd-stage').scrollTop = 0;
         start.hidden = !!html;
         answer.hidden = !html;
         answer.innerHTML = html || '';
@@ -335,6 +341,7 @@ const icons = {
     }
     const library = find('.pd-library');
     const settings = find('.pd-settings');
+    find('[data-action=theme]').setAttribute('aria-pressed', 'false');
     const preferences = createProductSettings(root, settings, t, icon);
     function switchScreen(screen) {
         library.hidden = screen !== 'artifacts';

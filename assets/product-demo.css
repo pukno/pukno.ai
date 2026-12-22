@@ -1,4 +1,11 @@
+#product {
+    padding-top:calc(var(--nav-height) + clamp(12px,2svh,24px));
+    width:clamp(800px,60%,1720px);
+    max-width:94%;
+    margin-inline:auto;
+}
 .product-demo {
+    position:relative;
     container:product / inline-size;
     --paper:#fff; --ink:#202023; --soft:#f5f5f6; --muted:#727276; --edge:#d4d4d6;
     --line:#e9e9eb; --selected:#b1cbd0; --accent:#92cbd3; --blue:#5864ed; --teal:#308fa1;
@@ -18,11 +25,32 @@
 }
 .product-demo button:hover { background:var(--soft); color:var(--ink) }
 .product-demo button:focus-visible { outline:2px solid var(--blue); outline-offset:2px }
-.pd-caption { display:flex; align-items:center; justify-content:space-between; gap:1em; margin-bottom:16px; font-size:14px; line-height:1.45 }
-.pd-caption button { flex:none; border:1px solid currentColor; border-radius:2em }
-.pd-caption button[aria-pressed=true] { background:#37414c; color:white }
+.product-demo>.pd-samples { justify-content:center; margin:1.25em 0 .7em }
+.pd-caption { text-align:center; font-size:14px; line-height:1.45; opacity:.78 }
+.pd-chrome button[aria-pressed=true] { background:var(--selected) }
+.product-demo .pd-sticker {
+    position:absolute; z-index:3; top:10px; left:calc(100% - 6px);
+    flex-direction:column; gap:3px; white-space:nowrap; padding:13px 15px;
+    color:#082b2b; background:#1effe2; border:2px solid #affff4; border-radius:15px;
+    font-size:13px; line-height:1.2; font-weight:550; transform:rotate(7deg);
+    box-shadow:0 6px 16px #0003, inset 0 -3px 0 #00887b26;
+}
+.pd-sticker b { font-size:1.4em; letter-spacing:-.03em }
+.pd-sticker svg { position:absolute; width:52px; height:32px; top:100%; left:4px; color:#12c7b3; filter:drop-shadow(0 1px 1px #0003) }
+.product-demo .pd-sticker:is(:hover,:focus-visible) { background:#66ffeb; color:#082b2b; transform:rotate(3deg) }
+@media (prefers-reduced-motion:no-preference) {
+    .pd-sticker { transition:transform .18s ease; animation:pd-stick .35s ease-out }
+    @keyframes pd-stick { from { opacity:0; transform:translateY(-8px) rotate(12deg) } }
+}
+@media (max-width:1120px) {
+    .product-demo .pd-sticker { top:3px; left:50%; translate:-50% 0; transform:rotate(-2deg); padding:3px 11px; font-size:10px; border-width:1px }
+    .pd-sticker span,.pd-sticker svg { display:none }
+}
+@media (max-width:360px) {
+    .product-demo .pd-sticker { padding:4px; font-size:8px }
+}
 .pd-window {
-    background:var(--paper); color:var(--ink); font:400 clamp(13px,1.14cqw,19px)/1.23 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    background:var(--paper); color:var(--ink); font:400 clamp(13px,min(1.12cqw,1.68svh),18px)/1.23 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     letter-spacing:normal; overflow:hidden; border-radius:1em; border:1px solid var(--edge); box-shadow:0 18px 60px #0002;
 }
 .pd-chrome,.pd-tools,.pd-side>*,.pd-model,.pd-compose,.pd-compose span,.pd-answer strong,.pd-card>small { display:flex; align-items:center; gap:.72em }
@@ -33,7 +61,7 @@
 .pd-chrome span { flex:1 }
 .pd-chrome button { padding:.34em .6em }
 .pd-chrome>svg:first-of-type { background:var(--edge); border-radius:.3em; padding:.23em; width:1.5em; height:1.5em }
-.pd-body { display:flex; min-height:67.7cqw; position:relative }
+.pd-body { display:flex; height:clamp(460px,calc(100svh - var(--nav-height) - 2.08em - 48px),1100px); position:relative }
 .pd-side { display:flex; flex-direction:column; width:14.85%; flex:none; padding:0 .45em .65em; border-right:1px solid var(--edge); background:var(--paper) }
 .pd-side>* { padding:.63em; margin-bottom:.28em }
 .pd-side .pd-brand { font-size:1.58em; font-weight:750; gap:.43em; padding:.22em .4em .4em }
@@ -170,7 +198,6 @@
     .pd-stage { margin:.5em; padding:1.5em .5em }
     .pd-compose { margin:0 .65em; gap:.45em }
     .pd-compose span,.pd-tools>svg { display:none }
-    .pd-caption { flex-wrap:wrap }
 }
 @container product (max-width:490px) {
     .pd-grid,.pd-projects { grid-template-columns:1fr }
@@ -297,4 +324,13 @@
     .ps-nav small { margin-top:.4em }
     .ps-heading { font-size:1.5em }
     .ps-apps>div { font-size:.9em }
+}
+
+/* Keep the title bar and composer visible as the preview content changes. */
+.pd-workspace,.pd-history,.pd-library,.ps-nav,.ps-body,.pa-layout { min-height:0 }
+.pd-stage,.pd-file,.pd-side { overflow:auto }
+.pd-stage { margin:1em 1.4em; padding:1.6em 1.2em }
+@container product (max-width:760px) {
+    .pd-stage { margin:.5em; padding:1em .5em }
+    .ps-menu { max-height:40% }
 }

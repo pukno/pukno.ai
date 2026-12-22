@@ -51,14 +51,14 @@
                     src="assets/pukno-logo-darkmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG" data-light-src="assets/pukno-logo-lightmode.JPG"
                     alt="PUKNO logo">PUKNO</a>
             <nav class="links" aria-label="Primary navigation">
-                <a href="#technology" data-nav-link>Technology</a>
                 <a href="#product" data-nav-link>Product</a>
+                <a href="#technology" data-nav-link>Technology</a>
                 <a href="#privacy" data-nav-link>Privacy</a>
                 <a href="#future" data-nav-link>Roadmap</a>
                 <a href="#faq" data-nav-link>FAQ</a>
                 <a href="knowledge.html">Knowledge Base</a>
             </nav>
-            <a class="pill" href="#notify" aria-haspopup="dialog">Get Early Access</a>
+            <a class="pill" href="#notify" aria-haspopup="dialog">Download</a>
             <a class="language-toggle" href="index-el.html" hreflang="el" aria-label="Switch to Greek" title="Switch to Greek"><span lang="en" class="is-current">EN</span><span aria-hidden="true">/</span><span lang="el">ΕΛ</span></a>
             <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
                 <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
@@ -75,8 +75,8 @@
             </button>
         </div>
         <nav class="mobile-menu" id="mobile-navigation" aria-label="Mobile navigation" hidden>
-            <a href="#technology" data-nav-link>Technology</a>
             <a href="#product" data-nav-link>Product</a>
+            <a href="#technology" data-nav-link>Technology</a>
             <a href="#privacy" data-nav-link>Privacy</a>
             <a href="#future" data-nav-link>Roadmap</a>
             <a href="#faq" data-nav-link>FAQ</a>
@@ -84,6 +84,10 @@
         </nav>
     </header>
     <main id="top">
+        <section id="product" aria-label="Interactive PUKNO demo">
+            <div class="product-demo"></div>
+        </section>
+
         <section class="platform-hero" aria-labelledby="platform-hero-title">
             <div class="eyebrow">
                 Local • Private • Encrypted
@@ -92,8 +96,8 @@
             <p class="hero-tagline">For your eyes only</p>
             <p class="hero-lead">A local-first personal intelligence platform combining persistent memory, contextual reasoning, AI agents and private computing. Designed to understand you, your knowledge and your work.</p>
             <div class="actions">
-                <a class="btn primary" href="#notify" aria-haspopup="dialog">Get early access <span aria-hidden="true">↗</span></a>
-                <a class="btn secondary" href="#product">Explore PUKNO <span aria-hidden="true">↓</span></a>
+                <a class="btn primary" href="#notify" aria-haspopup="dialog">Download <span aria-hidden="true">↗</span></a>
+                <a class="btn secondary" href="#product">Explore PUKNO <span aria-hidden="true">↑</span></a>
             </div>
             <div class="orbit" role="group" aria-label="Five capabilities of PUKNO">
                 <svg class="orbit-lines" viewBox="0 0 1000 370" preserveAspectRatio="none" aria-hidden="true">
@@ -641,16 +645,6 @@
             </section>
         </section>
 
-        <section class="section dark today" id="product" aria-labelledby="today-heading">
-            <div class="container">
-                <div class="today-intro">
-                    <div class="eyebrow numbered-eyebrow reveal">02 / The product</div>
-                    <h2 class="display section-heading reveal" id="today-heading">Your knowledge, connected.</h2>
-                    <p class="lead reveal">From the things you read to the projects you work on, PUKNO turns your everyday activity into a personal memory you can explore, search, and ask questions about.</p>
-                </div>
-                <div class="product-demo"></div>
-            </div>
-        </section>
 
         <!-- Disabled section: Long-term memory timeline. Source retained for future use. -->
         <!--
@@ -943,7 +937,7 @@
                 <div class="compare-close reveal">
                     <p>Personal intelligence isn't only about what you can do next.</p>
                     <h3>It starts with remembering<br><span class="gradient">what made you, you.</span></h3>
-                    <a class="btn primary" href="#notify" aria-haspopup="dialog">Get Early Access</a>
+                    <a class="btn primary" href="#notify" aria-haspopup="dialog">Download</a>
                 </div>
 
 
@@ -974,7 +968,7 @@
                     <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-2-0" aria-expanded="false" aria-controls="faq-answer-2-0">Will my memory sync across devices?<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-2-0" role="region" aria-labelledby="faq-question-2-0" inert><div><p>PUKNO Sync is planned, not available yet. It is designed to connect your memory across devices using end-to-end encryption, so only your authorized devices can read it.</p></div></div></article>
                     <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-2-1" aria-expanded="false" aria-controls="faq-answer-2-1">Can PUKNO take actions for me?<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-2-1" role="region" aria-labelledby="faq-question-2-1" inert><div><p>Not yet. Agents can currently read your local memory and retrieve context, but cannot change data or take actions. Multi-agent coordination and task execution are planned.</p></div></div></article>
                 </div>
-                <div class="faq-cta"><div><h3>Want to try PUKNO?</h3><p>Join the early-access list and help shape what comes next.</p></div><a class="pill" href="#notify" aria-haspopup="dialog">Get Early Access</a></div>
+                <div class="faq-cta"><div><h3>Want to try PUKNO?</h3><p>Get the private beta download link by email.</p></div><a class="pill" href="#notify" aria-haspopup="dialog">Download</a></div>
             </div>
         </section>
 
@@ -1138,7 +1132,7 @@
                 <p class="lead">Personalised intelligence for your eyes only.</p>
                 <a class="btn primary notify-trigger" href="#notify" aria-haspopup="dialog">
                     <i class="fa-brands fa-apple" aria-hidden="true"></i>
-                    Get Early Access
+                    Download
                 </a>
                 <p class="cta-note">Private by design. Built for Mac.</p>
             </div>
@@ -1164,16 +1158,15 @@
             <a class="notify-modal-close" href="#early" aria-label="Close notification form">✕</a>
 
             <div class="notify-modal-head">
-                <h3 id="notify-title" class="notify-modal-title">Get notified</h3>
-                <p id="notify-description" class="notify-modal-sub">Drop your email and we’ll let you know when it’s
-                    ready.</p>
+                <h3 id="notify-title" class="notify-modal-title">Download PUKNO for Mac</h3>
+                <p id="notify-description" class="notify-modal-sub">PUKNO is in private beta. Enter your email address below and we’ll send you a download link.</p>
             </div>
 
             <div class="notify-modal-body">
                 <iframe
                     data-tally-src="https://tally.so/embed/vGekoA?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
                     loading="lazy" width="100%" height="170" frameborder="0" marginheight="0" marginwidth="0"
-                    title="PUKNO early access notification form"></iframe>
+                    title="PUKNO private beta download request"></iframe>
             </div>
         </div>
     </div>
