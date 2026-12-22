@@ -334,6 +334,44 @@
     .ps-apps>div { font-size:.9em }
 }
 
+/* Skills catalogue */
+.pd-skills { flex:1; min-width:0; display:flex; flex-direction:column; container:skills / inline-size; font-size:.9em; line-height:1.45; overflow-wrap:anywhere }
+.pk-bar,.pk-line,.pk-filters { display:flex; align-items:center; flex-wrap:wrap; gap:.45em }
+.pk-bar { padding:.55em; border-bottom:1px solid var(--edge); gap:.2em; max-height:35%; overflow:auto }
+.pk-bar>span { flex:1 }
+.pd-skills button { padding:.48em .58em; gap:.45em }
+.pd-skills button:disabled { opacity:.4; cursor:default }
+.pd-skills [aria-pressed=true],.product-demo .pk-pick { background:var(--selected) }
+.product-demo .pk-pick { align-self:flex-start; margin:0 1.5em .4em; max-width:90%; overflow-wrap:anywhere }
+.pk-layout { display:flex; flex:1; min-height:0 }
+.pk-list,.pk-detail { overflow:auto; min-width:0; padding:1em }
+.pk-list { width:35%; min-width:min(20em,45%); border-right:1px solid var(--edge) }
+.pk-list[inert] { opacity:.55 }
+.pk-detail { flex:1; padding:1.5em }
+.pd-skills small { font-size:.87em; color:var(--muted) }
+.pk-filters { margin:.6em 0; gap:.2em; font-size:.91em }
+.pk-rows>small { display:block; margin:1.15em 0 .45em }
+.pk-rows button { width:100%; justify-content:space-between }
+.pk-rows button small { text-align:right }
+.pk-list>small { display:block; margin-top:1.5em }
+.pk-line { margin:.85em 0; gap:.8em }
+.pk-line>b { margin-right:auto; font-size:1.1em }
+.pk-line strong { font-size:1.65em }
+.pk-line>small { background:var(--soft); border-radius:.4em; padding:.2em .6em }
+.pk-detail p { font:inherit; color:inherit; margin:.8em 0; overflow-wrap:anywhere }
+.pk-body,.pd-skills input:not([type=checkbox]),.pd-skills textarea { display:block; width:100%; box-sizing:border-box; border:1px solid var(--edge); border-radius:.6em; padding:.65em; color:inherit; background:var(--paper); font:inherit }
+.pk-body { white-space:pre-wrap; padding:1em; line-height:1.75 }
+.pk-body strong { display:block; font-size:1.35em; margin-bottom:.5em }
+.pk-source { font-family:monospace }
+.pk-detail form>label { display:block; margin-top:1em }
+.pk-detail textarea { resize:vertical }
+@container skills (max-width:620px) {
+    .pk-layout { flex-direction:column }
+    .pk-list { width:auto; max-height:38%; border-right:0; border-bottom:1px solid var(--edge) }
+    .pk-detail,.pk-list { padding:.75em }
+    .pk-list[inert] { display:none }
+}
+
 /* Keep the title bar and composer visible as the preview content changes. */
 .pd-workspace,.pd-history,.pd-library,.ps-nav,.ps-body,.pa-layout { min-height:0 }
 .pd-stage,.pd-file,.pd-side { overflow:auto }

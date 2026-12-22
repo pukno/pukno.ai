@@ -22,6 +22,16 @@ SOFTWARE.
 */
 {
 const icons = {
+    "layout-sidebar": "<path d=\"M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm5-1v12h9a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zM4 2H2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2z\"/>",
+    "play": "<path d=\"M10.804 8 5 4.633v6.734zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696z\"/>",
+    "pencil": "<path d=\"M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325\"/>",
+    "copy": "<path fill-rule=\"evenodd\" d=\"M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z\"/>",
+    "toggle-on": "<path d=\"M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8\"/>",
+    "toggle-off": "<path d=\"M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5\"/>",
+    "trash": "<path d=\"M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z\"/>\n  <path d=\"M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z\"/>",
+    "arrow-clockwise": "<path fill-rule=\"evenodd\" d=\"M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z\"/>\n  <path d=\"M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466\"/>",
+    "box-arrow-in-down": "<path fill-rule=\"evenodd\" d=\"M3.5 6a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-8a.5.5 0 0 0-.5-.5h-2a.5.5 0 0 1 0-1h2A1.5 1.5 0 0 1 14 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 14.5v-8A1.5 1.5 0 0 1 3.5 5h2a.5.5 0 0 1 0 1z\"/>\n  <path fill-rule=\"evenodd\" d=\"M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z\"/>",
+    "plus-lg": "<path fill-rule=\"evenodd\" d=\"M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2\"/>",
     "palette": "<path d=\"M8 5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m4 3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M5.5 7a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m.5 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3\"/>\n  <path d=\"M16 8c0 3.15-1.866 2.585-3.567 2.07C11.42 9.763 10.465 9.473 10 10c-.603.683-.475 1.819-.351 2.92C9.826 14.495 9.996 16 8 16a8 8 0 1 1 8-8m-8 7c.611 0 .654-.171.655-.176.078-.146.124-.464.07-1.119-.014-.168-.037-.37-.061-.591-.052-.464-.112-1.005-.118-1.462-.01-.707.083-1.61.704-2.314.369-.417.845-.578 1.272-.618.404-.038.812.026 1.16.104.343.077.702.186 1.025.284l.028.008c.346.105.658.199.953.266.653.148.904.083.991.024C14.717 9.38 15 9.161 15 8a7 7 0 1 0-7 7\"/>",
     "record-circle": "<path d=\"M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16\"/>\n  <path d=\"M11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0\"/>",
     "robot": "<path d=\"M6 12.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5M3 8.062C3 6.76 4.235 5.765 5.53 5.886a26.6 26.6 0 0 0 4.94 0C11.765 5.765 13 6.76 13 8.062v1.157a.93.93 0 0 1-.765.935c-.845.147-2.34.346-4.235.346s-3.39-.2-4.235-.346A.93.93 0 0 1 3 9.219zm4.542-.827a.25.25 0 0 0-.217.068l-.92.9a25 25 0 0 1-1.871-.183.25.25 0 0 0-.068.495c.55.076 1.232.149 2.02.193a.25.25 0 0 0 .189-.071l.754-.736.847 1.71a.25.25 0 0 0 .404.062l.932-.97a25 25 0 0 0 1.922-.188.25.25 0 0 0-.068-.495c-.538.074-1.207.145-1.98.189a.25.25 0 0 0-.166.076l-.754.785-.842-1.7a.25.25 0 0 0-.182-.135\"/>\n  <path d=\"M8.5 1.866a1 1 0 1 0-1 0V3h-2A4.5 4.5 0 0 0 1 7.5V8a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1v-.5A4.5 4.5 0 0 0 10.5 3h-2zM14 7.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5A3.5 3.5 0 0 1 5.5 4h5A3.5 3.5 0 0 1 14 7.5\"/>",
@@ -106,7 +116,8 @@ const icons = {
     ];
     const descriptions = [t("Tell PUKNO what you're working on. It tracks the tasks and decisions.", 'Πες στο PUKNO με τι ασχολείσαι. Παρακολουθεί τις εργασίες και τις αποφάσεις σου.'), t("Look into a topic and keep what's found, to come back to later.", 'Ερεύνησε ένα θέμα και κράτησε τα ευρήματα για αργότερα.')];
     const starter = i => `<button type="button" data-starter="${i}">${icon(starters[i][0])}<span>${starters[i][1]}</span>${i < 2 ? `<small>${descriptions[i]}</small>` : ''}</button>`;
-    const menu = [['stars', 'Skills'], ['activity', t('Activity', 'Δραστηριότητα')], ['clock', t('Timeline', 'Χρονολόγιο')], ['search', t('Search', 'Αναζήτηση')], ['magic', t('Customise PUKNO', 'Προσαρμογή PUKNO')]];
+    const skillsLabel = t('Skills','Δεξιότητες');
+        const menu = [['activity', t('Activity', 'Δραστηριότητα')], ['clock', t('Timeline', 'Χρονολόγιο')], ['search', t('Search', 'Αναζήτηση')], ['magic', t('Customise PUKNO', 'Προσαρμογή PUKNO')]];
     const browse = t('Browse examples', 'Δες παραδείγματα');
     const ask = t('Ask a question…', 'Κάνε μια ερώτηση…');
     const samples = [
@@ -163,10 +174,12 @@ const icons = {
                     <div class="pd-brand">${mark}<span>pukno</span></div>
                     <button type="button" data-action="home" aria-current="page" title="${t('Ask PUKNO', 'Ρώτησε το PUKNO')}">${icon('chat')}<span>${t('Ask PUKNO', 'Ρώτησε το PUKNO')}</span></button>
                     <button type="button" data-action="artifacts" title="Artifacts">${icon('folder')}<span>Artifacts</span></button>
+                    <button type="button" data-action="skills" title="${skillsLabel}">${icon('stars')}<span>${skillsLabel}</span></button>
                     ${menu.map(([key,label]) => `<div title="${label}">${icon(key)}<span>${label}</span></div>`).join('')}
                     <div class="pd-bottom">${control('settings','gear',settingsLabel)}${['info-circle','list-columns-reverse','lock'].map(icon).join('')}</div>
                 </div>
                 <div class="pd-settings" hidden></div>
+                <div class="pd-skills" hidden></div>
                 <div class="pd-library" hidden></div>
                 <div class="pd-main">
                     <div class="pd-tools">${control('history','layout-sidebar-inset',panelLabel)}<span class="pd-model">${icon('cpu')}Gemma 4 E2B Instruct · afq4 <i></i>${icon('chevron-down')}</span>
@@ -196,6 +209,7 @@ const icons = {
                         </div>
                         <div class="pd-answer" hidden aria-live="polite"></div>
                     </div>
+                    <button type="button" class="pk-pick" data-action="unpick" hidden>${icon('stars')}<span></span>${icon('x-lg')}</button>
                     <div class="pd-compose">${icon('paperclip')}${control('browse','book',browse)}<textarea rows="1" maxlength="500" aria-label="${ask}" placeholder="${ask}"></textarea><span>${['sliders','binoculars-fill','lightbulb-fill'].map(icon).join('')}</span>${icon('mic')}${control('send','arrow-up',t('Send message','Αποστολή μηνύματος'))}</div>
                     <div class="pd-help">${t('Enter to send · ⇧Enter new line', 'Enter για αποστολή · ⇧Enter για νέα γραμμή')}</div>
                     </div></div>
@@ -261,6 +275,7 @@ const icons = {
     renderChats();
     function show(html, chat = -1) {
         switchScreen('home');
+        pick.hidden = true;
         activeChat = chat;
         renderChats();
         openFile('');
@@ -341,19 +356,29 @@ const icons = {
     }
     const library = find('.pd-library');
     const settings = find('.pd-settings');
+    const skills = find('.pd-skills'), pick = find('.pk-pick');
     find('[data-action=theme]').setAttribute('aria-pressed', 'false');
     const preferences = createProductSettings(root, settings, t, icon);
     function switchScreen(screen) {
         library.hidden = screen !== 'artifacts';
         settings.hidden = screen !== 'settings';
+        skills.hidden = screen !== 'skills';
         find('.pd-main').hidden = screen !== 'home';
-        for (const action of ['home','artifacts','settings']) {
+        for (const action of ['home','artifacts','skills','settings']) {
             const item = find('.pd-side [data-action="'+action+'"]');
             item.setAttribute('aria-current', action === screen ? 'page' : 'false');
         }
         if (getComputedStyle(find('.pd-side')).position === 'absolute') root.classList.remove('pd-toggle');
         if (!library.hidden && !library.firstElementChild) initLibrary();
         if (!settings.hidden) preferences.open();
+        if (!skills.hidden && !skills.firstElementChild) createProductSkills(skills,t,icon,name => {
+            switchScreen('home');
+            openFile('');
+            dismissOverlay();
+            pick.querySelector('span').textContent = name;
+            pick.hidden = false;
+            input.focus({preventScroll:true});
+        });
     }
 
     function initLibrary() {
@@ -537,7 +562,8 @@ const icons = {
                 break;
             }
             case 'theme': preferences.toggleTheme(); break;
-            case 'settings': case 'artifacts': switchScreen(button.dataset.action); break;
+            case 'unpick': pick.hidden = true; break;
+            case 'skills': case 'settings': case 'artifacts': switchScreen(button.dataset.action); break;
             case 'history': setHistory(history.hidden); break;
             case 'chat': openFile(''); break;
             case 'sidebar': button.setAttribute('aria-pressed', root.classList.toggle('pd-toggle')); break;
