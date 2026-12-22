@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/sidebar.css">
     <link rel="stylesheet" href="assets/knowledge.css">
 </head>
 
@@ -35,13 +36,18 @@
         </div>
     </header>
     <main class="kb">
-        <div class="kb-intro">
-            <div class="eyebrow">Knowledge base</div>
-            <h1>How can we help?</h1>
+        <aside class="kb-sidebar" hidden>
             <label class="kb-search" hidden>
                 <svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M13 13L19 19"/></svg>
                 <input type="search" aria-label="Search the knowledge base" placeholder="Search guides">
             </label>
+            <button type="button" class="kb-menu" aria-expanded="false" aria-controls="kb-links">Browse guides ☰</button>
+            <nav id="kb-links" aria-label="Guide directory"></nav>
+        </aside>
+        <div class="kb-content">
+        <div class="kb-intro">
+            <div class="eyebrow">Knowledge base</div>
+            <h1>How can we help?</h1>
         </div>
         <p role="status" hidden>No matches. Try another term or clear the search to see all topics.</p>
         <section class="kb-group" aria-labelledby="getting-started">
@@ -155,6 +161,7 @@
             </div>
         </section>
         <a class="kb-faq" href="index.html#faq">More frequently asked questions →</a>
+        </div>
     </main>
     <footer>
         <div class="footerin">
@@ -182,6 +189,8 @@
             <div>© 2026 PUKNO</div>
         </div>
     </footer>
+    <script src="assets/guide-videos.js"></script>
+    <script src="assets/guide-directory.js"></script>
     <script src="assets/knowledge.js"></script>
 </body>
 </html>

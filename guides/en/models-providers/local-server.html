@@ -105,35 +105,26 @@ li { padding:5px 0 }
 #api h2 { margin-top:12px }
 #demo { scroll-margin:16px }
 </style>
+<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
 </head>
 <body>
-<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a></nav>
+<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
 <main>
 <header>
 <div class="kicker">Models &amp; Providers</div>
 <h1>Use LM Studio as a local model server in PUKNO</h1>
 <p>LM Studio runs the model on your Mac. Its local server lets PUKNO send questions to that model and show the replies in Chat.</p>
-<div class="needs"><b>What you need</b><p>PUKNO, a Mac with Apple silicon and macOS 14 or later, space for the model and an internet connection for the downloads. LM Studio recommends at least 16 GB of memory. Check <a href="https://lmstudio.ai/docs/app/system-requirements">system requirements</a> against Apple menu → About This Mac.</p></div>
-<div class="needs"><b>Privacy</b><p>With the local address below, your question and relevant activity go to LM Studio on this Mac, not to an online model provider. Leave <b>Serve on Local Network</b> off so other devices can’t use the server. Other apps on your Mac can still reach it. Downloads and web searches use the internet.</p></div>
 </header>
-<section class="reading" id="api">
-<div class="kicker">In LM Studio</div>
-<h2>Install LM Studio and start the server</h2>
-<p>Already running a model in LM Studio’s local server? <a href="#setup">Skip to PUKNO setup ↓</a></p>
-<ol>
-<li>Open <a href="https://lmstudio.ai/download" target="_blank" rel="noopener">LM Studio’s download page</a> and download LM Studio for Mac. Open the downloaded file, follow the installation instructions and open LM Studio from Applications.</li>
-<li>Open <b>Discover</b> (⌘2). Search for <a href="https://lmstudio.ai/models/qwen/qwen3-4b">Qwen3-4B</a>, the chat model used in this example.</li>
-<li>Choose a download that fits your Mac’s memory and available storage. Click <b>Download</b> and wait for it to finish.</li>
-<li>Open <b>Chat</b> in LM Studio. Click the model selector at the top and choose the model you downloaded. Wait for it to load into memory.</li>
-<li>Open the <b>Developer</b> tab. In <b>Server Settings</b>, check the port number. This guide uses <b>1234</b>. Leave <b>Serve on Local Network</b> off.</li>
-<li>Switch on <b>Start server</b> in the Developer tab. Check that the server is running. Leave LM Studio running while you use PUKNO.</li>
-</ol>
-<p>LM Studio’s instructions: <a href="https://lmstudio.ai/docs/app/basics/download-model">Download a model</a> · <a href="https://lmstudio.ai/docs/app/basics">Load a model</a> · <a href="https://lmstudio.ai/docs/developer/core/server">Start the server</a> · <a href="https://lmstudio.ai/docs/developer/core/server/settings">Server settings</a> · <a href="https://lmstudio.ai/docs/developer/core/authentication">Authentication</a> · <a href="https://lmstudio.ai/docs/developer/openai-compat">Server address</a></p>
-</section>
-<h2 id="setup">Connect LM Studio in PUKNO</h2>
-<p>Choose <b>API provider</b> because LM Studio runs the server. The <b>On this Mac</b> tile is for models PUKNO runs itself. In the provider list, look for <b>LMStudio</b> without a space.</p>
+<div class="learning-modes" role="group" aria-label="Guide format" hidden>
+<a id="interactive" href="#interactive" aria-controls="demo">Interactive</a>
+<a id="video" href="#video" aria-controls="watch" hidden>▶ Video</a>
+<a id="read" href="#read" aria-controls="written">Read guide</a>
+</div>
+<section id="watch" aria-label="Video walkthrough" hidden></section>
 <section id="demo" hidden aria-label="Interactive walkthrough">
-<div class="controls"><div class="kicker">Preview only · follow along in the Mac app</div><span id="count"></span></div>
+<div class="controls"><span id="count"></span></div>
+<progress id="step-progress" aria-label="Walkthrough progress"></progress>
 <div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
 <div id="window" aria-hidden="true">
 <div class="chrome"><i></i><i></i><i></i></div>
@@ -200,9 +191,36 @@ Provider
 <div class="composer"><span id="message"></span><span class="action" id="send" title="Send message">↑</span></div>
 </div>
 </div></div>
-<div class="controls"><button id="prev">← Back</button><button id="next">Next →</button></div>
+<div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 </section>
+<div class="guide-copy">
+<div class="needs"><b>Before you start</b>
+<ul class="requirements">
+<li>PUKNO on a Mac with Apple silicon and macOS 14 or later</li>
+<li>Space for the model and an internet connection for downloads</li>
+</ul>
+<p>LM Studio recommends at least 16 GB of memory. Check <a href="https://lmstudio.ai/docs/app/system-requirements">system requirements</a> against Apple menu → About This Mac.</p><a class="setup-link" href="#read" hidden>Read the setup instructions →</a></div>
+<div class="needs"><b>Privacy</b><p>With the local address below, your question and relevant activity go to LM Studio on this Mac, not to an online model provider. Leave <b>Serve on Local Network</b> off so other devices can’t use the server. Other apps on your Mac can still reach it. Downloads and web searches use the internet.</p></div>
+<div id="written">
+
+<section class="reading" id="api">
+<div class="kicker">In LM Studio</div>
+<h2>Install LM Studio and start the server</h2>
+<p>Already running a model in LM Studio’s local server? <a href="#setup">Skip to PUKNO setup ↓</a></p>
+<ol>
+<li>Open <a href="https://lmstudio.ai/download" target="_blank" rel="noopener">LM Studio’s download page</a> and download LM Studio for Mac. Open the downloaded file, follow the installation instructions and open LM Studio from Applications.</li>
+<li>Open <b>Discover</b> (⌘2). Search for <a href="https://lmstudio.ai/models/qwen/qwen3-4b">Qwen3-4B</a>, the chat model used in this example.</li>
+<li>Choose a download that fits your Mac’s memory and available storage. Click <b>Download</b> and wait for it to finish.</li>
+<li>Open <b>Chat</b> in LM Studio. Click the model selector at the top and choose the model you downloaded. Wait for it to load into memory.</li>
+<li>Open the <b>Developer</b> tab. In <b>Server Settings</b>, check the port number. This guide uses <b>1234</b>. Leave <b>Serve on Local Network</b> off.</li>
+<li>Switch on <b>Start server</b> in the Developer tab. Check that the server is running. Leave LM Studio running while you use PUKNO.</li>
+</ol>
+<p>LM Studio’s instructions: <a href="https://lmstudio.ai/docs/app/basics/download-model">Download a model</a> · <a href="https://lmstudio.ai/docs/app/basics">Load a model</a> · <a href="https://lmstudio.ai/docs/developer/core/server">Start the server</a> · <a href="https://lmstudio.ai/docs/developer/core/server/settings">Server settings</a> · <a href="https://lmstudio.ai/docs/developer/core/authentication">Authentication</a> · <a href="https://lmstudio.ai/docs/developer/openai-compat">Server address</a></p>
+</section>
+<h2 id="setup">Connect LM Studio in PUKNO</h2>
+<p>Choose <b>API provider</b> because LM Studio runs the server. The <b>On this Mac</b> tile is for models PUKNO runs itself. In the provider list, look for <b>LMStudio</b> without a space.</p>
 <div class="reading">
+
 <section><h2>Step-by-step instructions</h2>
 <ol id="steps">
 <li data-target="gear">Click the <b>Settings</b> cog.<p>Look at the bottom of PUKNO’s main sidebar.</p></li>
@@ -220,6 +238,8 @@ Provider
 <li data-target="send">Click the up arrow to send your message.<p>Look for a reply in Chat. The answer should be 19.</p></li>
 </ol></section>
 <p>Keep the server running for future chats. If you stop it in LM Studio, start it again before asking PUKNO another question.</p>
+</div>
+</div>
 <section><h2>Troubleshooting</h2>
 <details><summary>My Mac struggles to load the model</summary><p>Quit other apps to free up memory. If the model still won’t load, try a smaller chat model in Discover. Load it in LM Studio, then click Refresh in PUKNO and select it.</p></details>
 <details><summary>I can’t find LMStudio or my port is different</summary><p>Under API provider, choose <b>＋ Custom server (enter URL)</b>. In <b>Base URL</b>, enter <b>http://127.0.0.1:1234/v1</b>, replacing only 1234 with the port shown in LM Studio. Choose <b>Chat Completions</b> under API protocol. Check that Requests go to says <b>Loopback endpoint</b> before clicking Refresh.</p></details>
@@ -227,7 +247,7 @@ Provider
 <details><summary>The server asks for a key</summary><p>LM Studio doesn’t require a key by default. If you’ve enabled authentication, follow <a href="https://lmstudio.ai/docs/developer/core/authentication">LM Studio’s instructions</a> to create a token. Paste it into <b>API key</b> in PUKNO and click <b>Save</b> beside it. This stores it in Keychain. Click Refresh again.</p></details>
 <details><summary>Chat doesn’t reply</summary><p>Try the same question in LM Studio’s Chat. If it works there, check that Current model in PUKNO matches the loaded model and click Save changes. A model can take a little while to load again after a break.</p></details>
 </section>
-<section><h2>Next steps</h2><ul><li><a href="phala.html">Use Phala confidential AI in PUKNO</a></li><li><a href="tinfoil.html">Use Tinfoil confidential AI in PUKNO</a></li><li><a href="on-this-mac.html">Run AI on your Mac (no account needed)</a></li></ul></section>
+<section class="related"><h2>Continue learning</h2><ul><li><a href="phala.html">Use Phala confidential AI in PUKNO</a></li><li><a href="tinfoil.html">Use Tinfoil confidential AI in PUKNO</a></li><li><a href="on-this-mac.html">Run AI on your Mac (no account needed)</a></li></ul></section>
 </div></main>
 <script>
 const byId = id => document.getElementById(id);
@@ -245,6 +265,8 @@ function render() {
     const chat = id === "gear" || byId("chat").contains(target);
     byId("demo").hidden = false;
     byId("count").textContent = `Step ${index + 1} of ${steps.length}`;
+    byId('step-progress').max = steps.length;
+    byId('step-progress').value = index + 1;
     byId("instruction").replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== "P").map(node => node.cloneNode(true)));
     byId("hint").textContent = step.querySelector("p").textContent;
     byId("prev").disabled = index === 0;
@@ -291,5 +313,8 @@ byId('prev').onclick = () => move(-1);
 byId('next').onclick = () => move(1);
 render();
 </script>
+<script src="../../../assets/guide-videos.js"></script>
+<script src="../../../assets/guide-directory.js"></script>
+<script src="../../../assets/guide.js"></script>
 </body>
 </html>

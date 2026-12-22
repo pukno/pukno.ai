@@ -105,37 +105,26 @@ li { padding:5px 0 }
 #api h2 { margin-top:12px }
 #demo { scroll-margin:16px }
 </style>
+<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
 </head>
 <body>
-<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a></nav>
+<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
 <main>
 <header>
 <div class="kicker">Models &amp; Providers</div>
 <h1>Connect OpenRouter to PUKNO with an API key</h1>
 <p>OpenRouter lets you use models from different providers with one API key. This guide shows how to connect it to PUKNO and send a test question using a free model.</p>
-<div class="needs"><b>What you need</b><p>PUKNO on your Mac, an internet connection and an OpenRouter account with an API key. You can try the free models without buying credits, subject to OpenRouter’s limits.</p></div>
-<div class="needs"><b>Privacy</b><p>Your question and relevant activity leave your Mac. OpenRouter passes the request to a provider that runs the model. PUKNO never sends Private Mode content. If you want everything to stay on your Mac, <a href="on-this-mac.html">use a local model</a>.</p></div>
 </header>
-<section class="reading" id="api">
-<div class="kicker">On the OpenRouter website</div>
-<h2>Create your account and API key</h2>
-<p>Already have an OpenRouter key? <a href="#setup">Skip to PUKNO setup ↓</a></p>
-<ol>
-<li>Open <a href="https://openrouter.ai/sign-up" target="_blank" rel="noopener">OpenRouter’s sign-up page</a>. If you already have an account, sign in and go to step 3.</li>
-<li>Choose one of the sign-up methods offered. Follow the prompts to confirm your identity and finish creating your account.</li>
-<li>Review <a href="https://openrouter.ai/settings/privacy" target="_blank" rel="noopener">Settings → Privacy</a>. OpenRouter has separate controls for free and paid models. Check whether providers may use your messages for training and how long they may keep them.</li>
-<li>For this free test, go straight to step 5. For a paid model, check its <a href="https://openrouter.ai/models">input and output prices</a>. Open <a href="https://openrouter.ai/settings/credits">Settings → Credits</a>, click <b>Add Credits</b> and review the amount and fees before paying. OpenRouter deducts the cost of each paid request from your balance.</li>
-<li>Open <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">API Keys</a> and choose the option to create a key.</li>
-<li>Name the key <b>PUKNO</b> so you can recognise it later. Set a spending limit and an expiry date to reduce the risk if someone else gets the key.</li>
-<li>Create the key and copy it when it appears. Keep it private. Paste it only into PUKNO’s API key field, never into a chat message or this page.</li>
-</ol>
-<p>OpenRouter’s instructions: <a href="https://openrouter.ai/docs/quickstart">Getting started</a> · <a href="https://openrouter.ai/docs/faq">Credits and free limits</a> · <a href="https://openrouter.ai/docs/guides/overview/auth/security-settings">Key security</a> · <a href="https://openrouter.ai/docs/guides/privacy/provider-logging">Provider privacy policies</a></p>
-</section>
-<h2 id="setup">Connect OpenRouter in PUKNO</h2>
-<p>Choose <b>API provider</b> to find OpenRouter in PUKNO’s catalogue. PUKNO fills in the server address for you. Check it before adding your key.</p>
-<p>For the test, choose <a href="https://openrouter.ai/docs/guides/routing/routers/free-router">Free Models Router</a> (<b>openrouter/free</b>). It picks a compatible free model for each request, so the model and provider can change between messages. Use a question without personal details.</p>
+<div class="learning-modes" role="group" aria-label="Guide format" hidden>
+<a id="interactive" href="#interactive" aria-controls="demo">Interactive</a>
+<a id="video" href="#video" aria-controls="watch" hidden>▶ Video</a>
+<a id="read" href="#read" aria-controls="written">Read guide</a>
+</div>
+<section id="watch" aria-label="Video walkthrough" hidden></section>
 <section id="demo" hidden aria-label="Interactive walkthrough">
-<div class="controls"><div class="kicker">Preview only · paste your key in the Mac app</div><span id="count"></span></div>
+<div class="controls"><span id="count"></span></div>
+<progress id="step-progress" aria-label="Walkthrough progress"></progress>
 <div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
 <div id="window" aria-hidden="true">
 <div class="chrome"><i></i><i></i><i></i></div>
@@ -202,9 +191,38 @@ Provider
 <div class="composer"><span id="message"></span><span class="action" id="send" title="Send message">↑</span></div>
 </div>
 </div></div>
-<div class="controls"><button id="prev">← Back</button><button id="next">Next →</button></div>
+<div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 </section>
+<div class="guide-copy">
+<div class="needs"><b>Before you start</b>
+<ul class="requirements">
+<li>PUKNO on your Mac and an internet connection</li>
+<li>An OpenRouter account with an API key</li>
+</ul>
+<p>You can try the free models without buying credits, subject to OpenRouter’s limits.</p><a class="setup-link" href="#read" hidden>Read the setup instructions →</a></div>
+<div class="needs"><b>Privacy</b><p>Your question and relevant activity leave your Mac. OpenRouter passes the request to a provider that runs the model. PUKNO never sends Private Mode content. If you want everything to stay on your Mac, <a href="on-this-mac.html">use a local model</a>.</p></div>
+<div id="written">
+
+<section class="reading" id="api">
+<div class="kicker">On the OpenRouter website</div>
+<h2>Create your account and API key</h2>
+<p>Already have an OpenRouter key? <a href="#setup">Skip to PUKNO setup ↓</a></p>
+<ol>
+<li>Open <a href="https://openrouter.ai/sign-up" target="_blank" rel="noopener">OpenRouter’s sign-up page</a>. If you already have an account, sign in and go to step 3.</li>
+<li>Choose one of the sign-up methods offered. Follow the prompts to confirm your identity and finish creating your account.</li>
+<li>Review <a href="https://openrouter.ai/settings/privacy" target="_blank" rel="noopener">Settings → Privacy</a>. OpenRouter has separate controls for free and paid models. Check whether providers may use your messages for training and how long they may keep them.</li>
+<li>For this free test, go straight to step 5. For a paid model, check its <a href="https://openrouter.ai/models">input and output prices</a>. Open <a href="https://openrouter.ai/settings/credits">Settings → Credits</a>, click <b>Add Credits</b> and review the amount and fees before paying. OpenRouter deducts the cost of each paid request from your balance.</li>
+<li>Open <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">API Keys</a> and choose the option to create a key.</li>
+<li>Name the key <b>PUKNO</b> so you can recognise it later. Set a spending limit and an expiry date to reduce the risk if someone else gets the key.</li>
+<li>Create the key and copy it when it appears. Keep it private. Paste it only into PUKNO’s API key field, never into a chat message or this page.</li>
+</ol>
+<p>OpenRouter’s instructions: <a href="https://openrouter.ai/docs/quickstart">Getting started</a> · <a href="https://openrouter.ai/docs/faq">Credits and free limits</a> · <a href="https://openrouter.ai/docs/guides/overview/auth/security-settings">Key security</a> · <a href="https://openrouter.ai/docs/guides/privacy/provider-logging">Provider privacy policies</a></p>
+</section>
+<h2 id="setup">Connect OpenRouter in PUKNO</h2>
+<p>Choose <b>API provider</b> to find OpenRouter in PUKNO’s catalogue. PUKNO fills in the server address for you. Check it before adding your key.</p>
+<p>For the test, choose <a href="https://openrouter.ai/docs/guides/routing/routers/free-router">Free Models Router</a> (<b>openrouter/free</b>). It picks a compatible free model for each request, so the model and provider can change between messages. Use a question without personal details.</p>
 <div class="reading">
+
 <section><h2>Step-by-step instructions</h2>
 <ol id="steps">
 <li data-target="gear">Click the <b>Settings</b> cog.<p>Look at the bottom of PUKNO’s main sidebar.</p></li>
@@ -225,6 +243,8 @@ Provider
 <li data-target="send">Click the up arrow to send your message.<p>Look for a reply in Chat. The answer should be 19.</p></li>
 </ol></section>
 <p>Most settings need <b>Save changes</b>. The key’s own <b>Save</b> and <b>Remove</b> actions apply immediately. PUKNO stores API keys and client secrets in your Mac’s Keychain, never in the settings file.</p>
+</div>
+</div>
 <section><h2>Troubleshooting</h2>
 <details><summary>I can’t find OpenRouter</summary><p>Choose API provider, open the provider list and search for OpenRouter. If it’s missing, close the list, click Update from models.dev and try again.</p></details>
 <details><summary>OpenRouter rejected my key</summary><p>Saved in Keychain confirms storage only. Check that the key is active and hasn’t expired in <a href="https://openrouter.ai/settings/keys">API Keys</a>. If necessary, create a new key, click Replace in PUKNO, paste it and click Save. Disable the old key on OpenRouter.</p></details>
@@ -232,7 +252,7 @@ Provider
 <details><summary>The free model won’t answer</summary><p>Free models have daily limits and can be busy. Try again later. Your privacy settings may also rule out all available providers. You can switch to On this Mac without relaxing those settings.</p></details>
 <details><summary>Why was I charged?</summary><p>Check Current model in PUKNO and compare it with your <a href="https://openrouter.ai/activity">OpenRouter activity</a>. A key isn’t limited to free models just because you used one for the test. Review your key’s spending limit and any automatic top-ups.</p></details>
 </section>
-<section><h2>Next steps</h2><ul><li><a href="phala.html">Use Phala confidential AI in PUKNO</a></li><li><a href="tinfoil.html">Use Tinfoil confidential AI in PUKNO</a></li><li><a href="on-this-mac.html">Run AI on your Mac (no account needed)</a></li></ul></section>
+<section class="related"><h2>Continue learning</h2><ul><li><a href="phala.html">Use Phala confidential AI in PUKNO</a></li><li><a href="tinfoil.html">Use Tinfoil confidential AI in PUKNO</a></li><li><a href="on-this-mac.html">Run AI on your Mac (no account needed)</a></li></ul></section>
 </div></main>
 <script>
 const byId = id => document.getElementById(id);
@@ -251,6 +271,8 @@ function render() {
     const chat = id === "gear" || byId("chat").contains(target);
     byId("demo").hidden = false;
     byId("count").textContent = `Step ${index + 1} of ${steps.length}`;
+    byId('step-progress').max = steps.length;
+    byId('step-progress').value = index + 1;
     byId("instruction").replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== "P").map(node => node.cloneNode(true)));
     byId("hint").textContent = step.querySelector("p").textContent;
     byId("prev").disabled = index === 0;
@@ -297,5 +319,8 @@ byId('prev').onclick = () => move(-1);
 byId('next').onclick = () => move(1);
 render();
 </script>
+<script src="../../../assets/guide-videos.js"></script>
+<script src="../../../assets/guide-directory.js"></script>
+<script src="../../../assets/guide.js"></script>
 </body>
 </html>

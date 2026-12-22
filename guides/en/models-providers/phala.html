@@ -9,7 +9,9 @@
 try { document.documentElement.dataset.theme = localStorage.getItem('pukno-theme') || ''; } catch {}
 </script>
 <style>
-* { box-sizing:border</head></title></script>-box }
+* { box-sizing:border<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
+</head></title></script>-box }
 :root { color-scheme:light dark; --page:light-dark(white,#090909); --ink:light-dark(#111,#fafafa); --muted:light-dark(#606065,#aaa); --line:light-dark(#dedee1,#343438); --soft:light-dark(#f6f6f7,#171719) }
 [data-theme=dark] { color-scheme:dark }
 [data-theme=light] { color-scheme:light }
@@ -105,38 +107,26 @@ li { padding:5px 0 }
 #api h2 { margin-top:12px }
 #demo { scroll-margin:16px }
 </style>
+<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
 </head>
 <body>
-<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a></nav>
+<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
 <main>
 <header>
 <div class="kicker">Models &amp; Providers</div>
 <h1>Use Phala confidential AI in PUKNO</h1>
 <p>Use a remote chat model through Phala’s confidential gateway. Your question and relevant context leave your Mac, but PUKNO never sends Private Mode content.</p>
-<div class="needs"><b>What you need</b><p>PUKNO on your Mac, an internet connection, a funded Phala Cloud workspace and a Private AI API key. The steps below cover account setup and getting your key.</p></div>
-<div class="needs"><b>Chat only</b><p>PUKNO can’t transcribe your voice or read answers aloud with Phala. For voice, <a href="tinfoil.html">use Tinfoil</a> or another provider that supports it.</p></div>
 </header>
-<section class="reading" id="api">
-<div class="kicker">On Phala’s website</div>
-<h2>Create your account and API key</h2>
-<p>Already have a Private AI key and a paid balance? <a href="#setup">Skip to PUKNO setup ↓</a></p>
-<ol>
-<li>Open <a href="https://cloud.phala.com/register" target="_blank" rel="noopener">Phala Cloud registration</a>.</li>
-<li>Sign up with GitHub, Google or an email address and password.</li>
-<li>Follow the prompts to set up your workspace.</li>
-<li>Top up your workspace’s <b>Balance</b> if it has no paid funds. Private AI charges for usage. Gifted credits don’t count, and there’s no separate Private AI top-up.</li>
-<li>Open <b>Private AI</b> in the <a href="https://cloud.phala.com/" target="_blank" rel="noopener">Phala Cloud dashboard</a>.</li>
-<li>Choose <b>API Keys</b>.</li>
-<li>Create a new Private AI API key.</li>
-<li>Click the key to copy it. Keep it private: someone with the key could spend your workspace’s balance.</li>
-</ol>
-<p>Phala’s instructions: <a href="https://docs.phala.com/phala-cloud/getting-started/sign-up-for-cloud-account">Account setup</a> · <a href="https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/confidential-ai-api">API keys and billing</a> · <a href="https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/api-reference/models">Models and pricing</a></p>
-</section>
-<h2 id="setup">Connect Phala in PUKNO</h2>
-<p>Before sending a message, PUKNO checks hardware evidence to confirm the gateway runs a version that PUKNO has reviewed. This check is called attestation, and if it fails, PUKNO won’t send your message.</p>
-<p>The gateway checks the servers that run the model. PUKNO checks a signed receipt for each answer.</p>
+<div class="learning-modes" role="group" aria-label="Guide format" hidden>
+<a id="interactive" href="#interactive" aria-controls="demo">Interactive</a>
+<a id="video" href="#video" aria-controls="watch" hidden>▶ Video</a>
+<a id="read" href="#read" aria-controls="written">Read guide</a>
+</div>
+<section id="watch" aria-label="Video walkthrough" hidden></section>
 <section id="demo" hidden aria-label="Interactive walkthrough">
-<div class="controls"><div class="kicker">Preview only · paste your key in the Mac app</div><span id="count"></span></div>
+<div class="controls"><span id="count"></span></div>
+<progress id="step-progress" aria-label="Walkthrough progress"></progress>
 <div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
 <div id="window" aria-hidden="true">
 <div class="chrome"><i></i><i></i><i></i></div>
@@ -198,9 +188,40 @@ Provider
 <div class="composer"><span id="message"></span><span class="action" id="send" title="Send message">↑</span></div>
 </div>
 </div></div>
-<div class="controls"><button id="prev">← Back</button><button id="next">Next →</button></div>
+<div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 </section>
+<div class="guide-copy">
+<div class="needs"><b>Before you start</b>
+<ul class="requirements">
+<li>PUKNO on your Mac and an internet connection</li>
+<li>A funded Phala Cloud workspace</li>
+<li>A Private AI API key</li>
+</ul>
+<a class="setup-link" href="#read" hidden>Read the setup instructions →</a></div>
+<div class="needs"><b>Chat only</b><p>PUKNO can’t transcribe your voice or read answers aloud with Phala. For voice, <a href="tinfoil.html">use Tinfoil</a> or another provider that supports it.</p></div>
+<div id="written">
+
+<section class="reading" id="api">
+<div class="kicker">On Phala’s website</div>
+<h2>Create your account and API key</h2>
+<p>Already have a Private AI key and a paid balance? <a href="#setup">Skip to PUKNO setup ↓</a></p>
+<ol>
+<li>Open <a href="https://cloud.phala.com/register" target="_blank" rel="noopener">Phala Cloud registration</a>.</li>
+<li>Sign up with GitHub, Google or an email address and password.</li>
+<li>Follow the prompts to set up your workspace.</li>
+<li>Top up your workspace’s <b>Balance</b> if it has no paid funds. Private AI charges for usage. Gifted credits don’t count, and there’s no separate Private AI top-up.</li>
+<li>Open <b>Private AI</b> in the <a href="https://cloud.phala.com/" target="_blank" rel="noopener">Phala Cloud dashboard</a>.</li>
+<li>Choose <b>API Keys</b>.</li>
+<li>Create a new Private AI API key.</li>
+<li>Click the key to copy it. Keep it private: someone with the key could spend your workspace’s balance.</li>
+</ol>
+<p>Phala’s instructions: <a href="https://docs.phala.com/phala-cloud/getting-started/sign-up-for-cloud-account">Account setup</a> · <a href="https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/confidential-ai-api">API keys and billing</a> · <a href="https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/api-reference/models">Models and pricing</a></p>
+</section>
+<h2 id="setup">Connect Phala in PUKNO</h2>
+<p>Before sending a message, PUKNO checks hardware evidence to confirm the gateway runs a version that PUKNO has reviewed. This check is called attestation, and if it fails, PUKNO won’t send your message.</p>
+<p>The gateway checks the servers that run the model. PUKNO checks a signed receipt for each answer.</p>
 <div class="reading">
+
 <section><h2>Step-by-step instructions</h2>
 <ol id="steps">
 <li data-target="gear">Click the <b>Settings</b> cog.<p>Look at the bottom of PUKNO’s main sidebar.</p></li>
@@ -219,6 +240,8 @@ Provider
 <li data-target="send">Click the up arrow to send your message.<p>Look for a reply in Chat. The answer should be 19.</p></li>
 </ol></section>
 <p>Most settings need <b>Save changes</b>. The key’s own <b>Save</b> and <b>Remove</b> actions apply immediately. PUKNO stores API keys and client secrets in your Mac’s Keychain, never in the settings file.</p>
+</div>
+</div>
 <section><h2>Troubleshooting</h2>
 <details><summary>Phala rejected my key</summary><p>Copy your key from Private AI → API Keys in the correct workspace. In PUKNO, click Replace, paste the key and click Save. A saved key means it’s in Keychain, not that Phala accepted it.</p></details>
 <details><summary>I have credits but chat won’t work</summary><p>Check the paid Balance in the workspace that issued your key. Gifted credits cannot pay for Private AI.</p></details>
@@ -226,7 +249,7 @@ Provider
 <details><summary>No models appear</summary><p>Check the key and click Refresh. If the list is still empty, copy a chat model ID from <a href="https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/api-reference/models">Phala’s model catalogue</a> into Model ID. Click Save changes. A model ID cannot fix failed verification.</p></details>
 <details><summary>Voice controls are unavailable</summary><p>Phala supports chat only in PUKNO. Switch to Tinfoil for speech to text and reading aloud.</p></details>
 </section>
-<section><h2>Next steps</h2><ul><li><a href="tinfoil.html">Use Tinfoil confidential AI in PUKNO</a></li><li><a href="on-this-mac.html">Run AI on your Mac (no account needed)</a></li></ul></section>
+<section class="related"><h2>Continue learning</h2><ul><li><a href="tinfoil.html">Use Tinfoil confidential AI in PUKNO</a></li><li><a href="on-this-mac.html">Run AI on your Mac (no account needed)</a></li></ul></section>
 </div></main>
 <script>
 const byId = id => document.getElementById(id);
@@ -242,6 +265,8 @@ function render() {
     const chat = id === "gear" || byId("chat").contains(target);
     byId("demo").hidden = false;
     byId("count").textContent = `Step ${index + 1} of ${steps.length}`;
+    byId('step-progress').max = steps.length;
+    byId('step-progress').value = index + 1;
     byId("instruction").replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== "P").map(node => node.cloneNode(true)));
     byId("hint").textContent = step.querySelector("p").textContent;
     byId("prev").disabled = index === 0;
@@ -282,5 +307,8 @@ byId('prev').onclick = () => move(-1);
 byId('next').onclick = () => move(1);
 render();
 </script>
+<script src="../../../assets/guide-videos.js"></script>
+<script src="../../../assets/guide-directory.js"></script>
+<script src="../../../assets/guide.js"></script>
 </body>
 </html>

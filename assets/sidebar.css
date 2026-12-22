@@ -1,0 +1,33 @@
+:root { --kb-width:min(1320px,92%); --nav-height:76px; --kb-offset:32px; --kb-intro:32px }
+@media(max-width:980px) { :root { --nav-height:66px } }
+:is(.kb, body:has(> .kb-sidebar)) {
+    width:var(--kb-width);
+    max-width:none;
+    margin:auto;
+    padding:calc(var(--nav-height) + var(--kb-offset)) 0 0;
+    display:grid;
+    grid-template-columns:238px minmax(0,1fr);
+    column-gap:clamp(24px,4vw,64px);
+    align-items:start;
+}
+.kb-sidebar { font:400 14px/1.5 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif; width:238px; position:sticky; top:calc(var(--nav-height) + 24px); max-height:calc(100dvh - var(--nav-height) - 48px); overflow:auto; padding:4px 18px 16px 4px; border-right:1px solid var(--mono-border) }
+.kb-search { display:flex; align-items:center; gap:8px; padding:12px; border:1px solid var(--mono-border); border-radius:14px; color:var(--mono-muted) }
+.kb-search:focus-within { outline:2px solid var(--mono-ink) }
+.kb-search input { background:none; color:var(--mono-ink); min-width:0; flex:1; border:none; outline:none; font-size:16px }
+.kb-menu { display:none }
+#kb-links { display:block; height:auto; border:0; margin-top:16px; font-size:14px }
+.kb-search input { font:inherit; font-size:16px; padding:0 }
+#kb-links a { text-decoration:none }
+#kb-links strong { display:block; margin:24px 10px 6px; color:var(--mono-muted); font-size:11px; text-transform:uppercase; letter-spacing:.08em }
+#kb-links a, #kb-links button, .kb-menu { border:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:9px 10px; border-radius:10px; text-align:left }
+#kb-links :is(a,button) { display:block; width:100% }
+#kb-links :is(a,button):hover { background:var(--mono-subtle) }
+@media(max-width:900px) {
+    :root { --kb-offset:16px; --kb-intro:24px }
+    :is(.kb, body:has(> .kb-sidebar)) { display:block }
+    .kb-sidebar { width:auto; position:static; border:0; padding:4px; max-height:none }
+    .kb-menu { display:block; margin-top:8px; width:100%; background:var(--mono-subtle) }
+    .kb-menu[aria-expanded=false] + #kb-links { display:none }
+}
+#kb-links [hidden] { display:none!important }
+#kb-links [aria-current=page] { font-weight:700 }

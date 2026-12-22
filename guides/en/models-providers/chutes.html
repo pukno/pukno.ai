@@ -105,39 +105,26 @@ li { padding:5px 0 }
 #api h2 { margin-top:12px }
 #demo { scroll-margin:16px }
 </style>
+<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
 </head>
 <body>
-<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a></nav>
+<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
 <main>
 <header>
 <div class="kicker">Models &amp; Providers</div>
 <h1>Use Chutes (end-to-end encrypted) in PUKNO</h1>
 <p>Chat with a model running on a remote computer. PUKNO encrypts your question and relevant context on your Mac. The verified computer decrypts them to answer you. PUKNO never sends Private Mode content.</p>
-<div class="needs"><b>What you need</b><p>PUKNO on your Mac, an internet connection, a Chutes account with prepaid credits and an API key. You’ll also need to allow hardware checks with NVIDIA.</p></div>
-<div class="needs"><b>Chat only</b><p>Voice is unavailable with Chutes. For dictation and reading answers aloud, <a href="tinfoil.html">use Tinfoil</a>.</p></div>
 </header>
-<section class="reading" id="api">
-<div class="kicker">On the Chutes website</div>
-<h2>Create your account and API key</h2>
-<p>Already have credits and a key with permission to run models? <a href="#setup">Skip to PUKNO setup ↓</a></p>
-<ol>
-<li>Open <a href="https://chutes.ai/create-account/" target="_blank" rel="noopener">Create your account</a>. If you already have an account, <a href="https://chutes.ai/sign-in/">sign in</a> and go to step 4.</li>
-<li>For email registration, enter your email address and follow the prompts to choose a username and a unique password of at least 12 characters.</li>
-<li>Check your inbox for the verification email. Open the link within an hour, then sign in. If the email hasn’t arrived, check your junk folder.</li>
-<li>Check <a href="https://chutes.ai/pricing/">model prices</a>. Chutes charges for the text you send and the answer you receive, measured in small units called tokens.</li>
-<li>Open <a href="https://chutes.ai/account/billing/" target="_blank" rel="noopener">Billing</a>, add prepaid credits and check your balance before sending your first message.</li>
-<li>Go to <a href="https://chutes.ai/account/access/" target="_blank" rel="noopener">Account → Access</a> and create an API key for PUKNO.</li>
-<li>Choose <b>invocation</b> permission. This lets the key run models. You don’t need an admin key.</li>
-<li>Copy the key when it appears. Keep it private: anyone with it could spend your credits. Paste it only in the Mac app, not on this page.</li>
-</ol>
-<p>Chutes’ instructions: <a href="https://chutes.ai/docs/getting-started/first-api-request/">Quickstart</a> · <a href="https://chutes.ai/docs/getting-started/authentication/">API keys and permissions</a> · <a href="https://chutes.ai/docs/api-reference/e2e-encryption/">Encrypted requests</a></p>
-</section>
-<h2 id="setup">Connect Chutes in PUKNO</h2>
-<p>An instance is a computer running your chosen model. PUKNO checks its hardware and encryption key. It relies on Chutes for the list of approved software and how keys are handled. It can’t prove that you’re the only person using the graphics processor.</p>
-<p>NVIDIA receives reports and certificates identifying the graphics hardware, not your question, answer or API key. If you don’t want to share that evidence, leave sharing off and <a href="on-this-mac.html">run a model on your Mac</a> instead.</p>
-<p>The Settings line ending in “no chat requests” describes the setup checks. Sending a message in Chat does send encrypted content off your Mac.</p>
+<div class="learning-modes" role="group" aria-label="Guide format" hidden>
+<a id="interactive" href="#interactive" aria-controls="demo">Interactive</a>
+<a id="video" href="#video" aria-controls="watch" hidden>▶ Video</a>
+<a id="read" href="#read" aria-controls="written">Read guide</a>
+</div>
+<section id="watch" aria-label="Video walkthrough" hidden></section>
 <section id="demo" hidden aria-label="Interactive walkthrough">
-<div class="controls"><div class="kicker">Preview only · paste your key in the Mac app</div><span id="count"></span></div>
+<div class="controls"><span id="count"></span></div>
+<progress id="step-progress" aria-label="Walkthrough progress"></progress>
 <div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
 <div id="window" aria-hidden="true">
 <div class="chrome"><i></i><i></i><i></i></div>
@@ -203,9 +190,41 @@ Provider
 <div class="composer"><span id="message"></span><span class="action" id="send" title="Send message">↑</span></div>
 </div>
 </div></div>
-<div class="controls"><button id="prev">← Back</button><button id="next">Next →</button></div>
+<div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 </section>
+<div class="guide-copy">
+<div class="needs"><b>Before you start</b>
+<ul class="requirements">
+<li>PUKNO on your Mac and an internet connection</li>
+<li>A Chutes account with prepaid credits and an API key</li>
+<li>Permission to run hardware checks with NVIDIA</li>
+</ul>
+<a class="setup-link" href="#read" hidden>Read the setup instructions →</a></div>
+<div class="needs"><b>Chat only</b><p>Voice is unavailable with Chutes. For dictation and reading answers aloud, <a href="tinfoil.html">use Tinfoil</a>.</p></div>
+<div id="written">
+
+<section class="reading" id="api">
+<div class="kicker">On the Chutes website</div>
+<h2>Create your account and API key</h2>
+<p>Already have credits and a key with permission to run models? <a href="#setup">Skip to PUKNO setup ↓</a></p>
+<ol>
+<li>Open <a href="https://chutes.ai/create-account/" target="_blank" rel="noopener">Create your account</a>. If you already have an account, <a href="https://chutes.ai/sign-in/">sign in</a> and go to step 4.</li>
+<li>For email registration, enter your email address and follow the prompts to choose a username and a unique password of at least 12 characters.</li>
+<li>Check your inbox for the verification email. Open the link within an hour, then sign in. If the email hasn’t arrived, check your junk folder.</li>
+<li>Check <a href="https://chutes.ai/pricing/">model prices</a>. Chutes charges for the text you send and the answer you receive, measured in small units called tokens.</li>
+<li>Open <a href="https://chutes.ai/account/billing/" target="_blank" rel="noopener">Billing</a>, add prepaid credits and check your balance before sending your first message.</li>
+<li>Go to <a href="https://chutes.ai/account/access/" target="_blank" rel="noopener">Account → Access</a> and create an API key for PUKNO.</li>
+<li>Choose <b>invocation</b> permission. This lets the key run models. You don’t need an admin key.</li>
+<li>Copy the key when it appears. Keep it private: anyone with it could spend your credits. Paste it only in the Mac app, not on this page.</li>
+</ol>
+<p>Chutes’ instructions: <a href="https://chutes.ai/docs/getting-started/first-api-request/">Quickstart</a> · <a href="https://chutes.ai/docs/getting-started/authentication/">API keys and permissions</a> · <a href="https://chutes.ai/docs/api-reference/e2e-encryption/">Encrypted requests</a></p>
+</section>
+<h2 id="setup">Connect Chutes in PUKNO</h2>
+<p>An instance is a computer running your chosen model. PUKNO checks its hardware and encryption key. It relies on Chutes for the list of approved software and how keys are handled. It can’t prove that you’re the only person using the graphics processor.</p>
+<p>NVIDIA receives reports and certificates identifying the graphics hardware, not your question, answer or API key. If you don’t want to share that evidence, leave sharing off and <a href="on-this-mac.html">run a model on your Mac</a> instead.</p>
+<p>The Settings line ending in “no chat requests” describes the setup checks. Sending a message in Chat does send encrypted content off your Mac.</p>
 <div class="reading">
+
 <section><h2>Step-by-step instructions</h2>
 <ol id="steps">
 <li data-target="gear">Click the <b>Settings</b> cog.<p>Look at the bottom of PUKNO’s main sidebar.</p></li>
@@ -227,6 +246,8 @@ Provider
 <li data-target="send">Click the up arrow to send your message.<p>Look for a reply in Chat. The answer should be 19.</p></li>
 </ol></section>
 <p>Most settings need <b>Save changes</b>. The key’s own <b>Save</b> and <b>Remove</b> actions apply immediately. PUKNO stores API keys and client secrets in your Mac’s Keychain, never in the settings file.</p>
+</div>
+</div>
 <section><h2>Troubleshooting</h2>
 <details><summary>Chutes rejected my key</summary><p>Check that your key has invocation permission for the chosen model in <a href="https://chutes.ai/account/access/">Account → Access</a>. In PUKNO, choose Replace, paste the correct key and click Save. A saved key only confirms Keychain storage.</p></details>
 <details><summary>I can’t send a message</summary><p>Check your prepaid balance in <a href="https://chutes.ai/account/billing/">Billing</a>. Check that Share hardware evidence with NVIDIA is on and click Save changes. A successful hardware check doesn’t confirm your balance.</p></details>
@@ -234,7 +255,7 @@ Provider
 <details><summary>I can’t see Verify instances</summary><p>Select a model and click Save changes. Go back up to Instance preflight.</p></details>
 <details><summary>No instances found or verification failed</summary><p>Try Verify instances again later or choose another model and save. Strict verification can leave no suitable computer available. PUKNO won’t turn it off automatically. Turning it off allows older software that can’t prove which workload is running or verify the links between graphics processors.</p></details>
 </section>
-<section><h2>Next steps</h2><ul><li><a href="phala.html">Use Phala confidential AI in PUKNO</a></li><li><a href="tinfoil.html">Use Tinfoil confidential AI in PUKNO</a></li><li><a href="on-this-mac.html">Run AI on your Mac (no account needed)</a></li></ul></section>
+<section class="related"><h2>Continue learning</h2><ul><li><a href="phala.html">Use Phala confidential AI in PUKNO</a></li><li><a href="tinfoil.html">Use Tinfoil confidential AI in PUKNO</a></li><li><a href="on-this-mac.html">Run AI on your Mac (no account needed)</a></li></ul></section>
 </div></main>
 <script>
 const byId = id => document.getElementById(id);
@@ -254,6 +275,8 @@ function render() {
     const chat = id === "gear" || byId("chat").contains(target);
     byId("demo").hidden = false;
     byId("count").textContent = `Step ${index + 1} of ${steps.length}`;
+    byId('step-progress').max = steps.length;
+    byId('step-progress').value = index + 1;
     byId("instruction").replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== "P").map(node => node.cloneNode(true)));
     byId("hint").textContent = step.querySelector("p").textContent;
     byId("prev").disabled = index === 0;
@@ -304,5 +327,8 @@ byId('prev').onclick = () => move(-1);
 byId('next').onclick = () => move(1);
 render();
 </script>
+<script src="../../../assets/guide-videos.js"></script>
+<script src="../../../assets/guide-directory.js"></script>
+<script src="../../../assets/guide.js"></script>
 </body>
 </html>

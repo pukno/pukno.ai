@@ -103,37 +103,26 @@ li { padding:5px 0 }
 #api h2 { margin-top:12px }
 #demo { scroll-margin:16px }
 </style>
+<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
 </head>
 <body>
-<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a></nav>
+<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
 <main>
 <header>
 <div class="kicker">Connectors</div>
 <h1>Connect Google (Drive, Gmail, Calendar) with your own Google app</h1>
 <p>In PUKNO, choose <b>Use my own Google app</b>. This is the option supported in the current build. You’ll register an app in your own Google Cloud project so Google can ask what PUKNO may access. You don’t need to write code or install another app.</p>
-<div class="needs"><b>What you need</b><p>PUKNO on your Mac, an internet connection and a Google Account that can create a Google Cloud project. You can use your existing Google Account. A work or school account may need permission from an administrator.</p></div>
-<div class="needs"><b>Privacy</b><p>PUKNO connects directly to Google and keeps the client secret and sign-in tokens in your Mac’s Keychain. This guide uses read-only access. Choose only the services you need. Never paste your Google password, client secret or sign-in link into Chat or this page.</p></div>
 </header>
-<section class="reading" id="api">
-<div class="kicker">In Google Cloud</div>
-<h2>Create your own Google app</h2>
-<p>Already have a Desktop app client ID and secret, with your account added as a test user? <a href="#setup">Skip to PUKNO setup ↓</a></p>
-<ol>
-<li>Open <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Create a Project</a> and sign in. If this is your first visit to Google Cloud, follow the prompts to set up access. Give the project a name such as <b>PUKNO Personal</b>, choose a location if asked and click <b>Create</b>. Select that project at the top of the console. Keep it selected throughout.</li>
-<li>Open <a href="https://console.cloud.google.com/apis/library/browse?filter=category:gsuite" target="_blank" rel="noopener">APIs &amp; Services → Library</a>. Search for <b>Google Drive API</b>, open it and click <b>Enable</b>. Repeat for <b>Gmail API</b> and <b>Google Calendar API</b>. Skip any service you don’t want to connect.</li>
-<li>Go to <b>Google Auth platform → Branding</b>. Click <b>Get Started</b> if prompted. Enter an app name you’ll recognise when you sign in, such as <b>PUKNO Personal</b>, and choose your support email.</li>
-<li>For a personal Google Account, choose <b>External</b> under Audience. Enter your contact email, review the policy and finish creating the app. Leave it in <b>Testing</b>. You don’t need to publish it for this walkthrough.</li>
-<li>Open <b>Audience → Test users → Add users</b>. Enter the exact Google email address you’ll connect in PUKNO and click <b>Save</b>. This matters even if you created the project yourself.</li>
-<li>Under <b>Data Access → Add or Remove Scopes</b>, choose the permissions for the services you enabled. For this read-only setup, look for the endings <b>drive.readonly</b>, <b>gmail.readonly</b> and <b>calendar.readonly</b>. Click <b>Update</b>, then <b>Save</b>.</li>
-<li>Go to <b>Google Auth platform → Clients → Create Client</b>. For <b>Application type</b>, choose <b>Desktop app</b>, not Web application. Name the client <b>PUKNO Mac</b> and click <b>Create</b>.</li>
-<li>Keep the confirmation open. You’ll need the <b>Client ID</b> and <b>Client secret</b> from this same client. Copy the secret to a secure place such as a password manager before closing the window. Google may only show it once.</li>
-</ol>
-<p>Google’s instructions: <a href="https://developers.google.com/workspace/guides/create-project">Create a project</a> · <a href="https://developers.google.com/workspace/guides/enable-apis">Enable APIs</a> · <a href="https://developers.google.com/workspace/guides/configure-oauth-consent">Consent and test users</a> · <a href="https://developers.google.com/workspace/guides/create-credentials#desktop-app">Desktop app credentials</a> · <a href="https://support.google.com/cloud/answer/15549257?hl=en">Manage clients</a></p>
-</section>
-<h2 id="setup">Connect Google in PUKNO</h2>
-<p>Click <b>Connect</b> beside Google to reveal two options. The first, <b>Use PUKNO’s Google app (not available in this build)</b>, isn’t available yet. The second, <b>Use my own Google app</b>, is already selected. Leave it selected and scroll down inside the card to see the fields and permissions.</p>
+<div class="learning-modes" role="group" aria-label="Guide format" hidden>
+<a id="interactive" href="#interactive" aria-controls="demo">Interactive</a>
+<a id="video" href="#video" aria-controls="watch" hidden>▶ Video</a>
+<a id="read" href="#read" aria-controls="written">Read guide</a>
+</div>
+<section id="watch" aria-label="Video walkthrough" hidden></section>
 <section id="demo" hidden aria-label="Interactive walkthrough">
-<div class="controls"><div class="kicker">Preview only · enter your details in the Mac app</div><span id="count"></span></div>
+<div class="controls"><span id="count"></span></div>
+<progress id="step-progress" aria-label="Walkthrough progress"></progress>
 <div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
 <div id="window" aria-hidden="true">
 <div class="chrome"><i></i><i></i><i></i></div>
@@ -182,9 +171,38 @@ li { padding:5px 0 }
 <div class="composer"><span id="message"></span><span class="action" id="send" title="Send message">↑</span></div>
 </div>
 </div></div>
-<div class="controls"><button id="prev">← Back</button><button id="next">Next →</button></div>
+<div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 </section>
+<div class="guide-copy">
+<div class="needs"><b>Before you start</b>
+<ul class="requirements">
+<li>PUKNO on your Mac and an internet connection</li>
+<li>A Google Account that can create a Google Cloud project</li>
+</ul>
+<p>You can use your existing Google Account. A work or school account may need permission from an administrator.</p><a class="setup-link" href="#read" hidden>Read the setup instructions →</a></div>
+<div class="needs"><b>Privacy</b><p>PUKNO connects directly to Google and keeps the client secret and sign-in tokens in your Mac’s Keychain. This guide uses read-only access. Choose only the services you need. Never paste your Google password, client secret or sign-in link into Chat or this page.</p></div>
+<div id="written">
+
+<section class="reading" id="api">
+<div class="kicker">In Google Cloud</div>
+<h2>Create your own Google app</h2>
+<p>Already have a Desktop app client ID and secret, with your account added as a test user? <a href="#setup">Skip to PUKNO setup ↓</a></p>
+<ol>
+<li>Open <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Create a Project</a> and sign in. If this is your first visit to Google Cloud, follow the prompts to set up access. Give the project a name such as <b>PUKNO Personal</b>, choose a location if asked and click <b>Create</b>. Select that project at the top of the console. Keep it selected throughout.</li>
+<li>Open <a href="https://console.cloud.google.com/apis/library/browse?filter=category:gsuite" target="_blank" rel="noopener">APIs &amp; Services → Library</a>. Search for <b>Google Drive API</b>, open it and click <b>Enable</b>. Repeat for <b>Gmail API</b> and <b>Google Calendar API</b>. Skip any service you don’t want to connect.</li>
+<li>Go to <b>Google Auth platform → Branding</b>. Click <b>Get Started</b> if prompted. Enter an app name you’ll recognise when you sign in, such as <b>PUKNO Personal</b>, and choose your support email.</li>
+<li>For a personal Google Account, choose <b>External</b> under Audience. Enter your contact email, review the policy and finish creating the app. Leave it in <b>Testing</b>. You don’t need to publish it for this walkthrough.</li>
+<li>Open <b>Audience → Test users → Add users</b>. Enter the exact Google email address you’ll connect in PUKNO and click <b>Save</b>. This matters even if you created the project yourself.</li>
+<li>Under <b>Data Access → Add or Remove Scopes</b>, choose the permissions for the services you enabled. For this read-only setup, look for the endings <b>drive.readonly</b>, <b>gmail.readonly</b> and <b>calendar.readonly</b>. Click <b>Update</b>, then <b>Save</b>.</li>
+<li>Go to <b>Google Auth platform → Clients → Create Client</b>. For <b>Application type</b>, choose <b>Desktop app</b>, not Web application. Name the client <b>PUKNO Mac</b> and click <b>Create</b>.</li>
+<li>Keep the confirmation open. You’ll need the <b>Client ID</b> and <b>Client secret</b> from this same client. Copy the secret to a secure place such as a password manager before closing the window. Google may only show it once.</li>
+</ol>
+<p>Google’s instructions: <a href="https://developers.google.com/workspace/guides/create-project">Create a project</a> · <a href="https://developers.google.com/workspace/guides/enable-apis">Enable APIs</a> · <a href="https://developers.google.com/workspace/guides/configure-oauth-consent">Consent and test users</a> · <a href="https://developers.google.com/workspace/guides/create-credentials#desktop-app">Desktop app credentials</a> · <a href="https://support.google.com/cloud/answer/15549257?hl=en">Manage clients</a></p>
+</section>
+<h2 id="setup">Connect Google in PUKNO</h2>
+<p>Click <b>Connect</b> beside Google to reveal two options. The first, <b>Use PUKNO’s Google app (not available in this build)</b>, isn’t available yet. The second, <b>Use my own Google app</b>, is already selected. Leave it selected and scroll down inside the card to see the fields and permissions.</p>
 <div class="reading">
+
 <section><h2>Step-by-step instructions</h2>
 <ol id="steps">
 <li data-target="gear">Click the <b>Settings</b> cog.<p>Look at the bottom of PUKNO’s main sidebar.</p></li>
@@ -201,6 +219,8 @@ li { padding:5px 0 }
 <li data-target="account">Return to PUKNO and check <b>● Connected</b>.<p>Under Connected accounts, check your email address and the services Google granted. Changes apply immediately. You don’t need to click Save changes.</p></li>
 </ol></section>
 <p>To try the connection, open <b>Ask PUKNO</b> and ask about a service you connected. For example, “What’s on my Google Calendar tomorrow?”</p>
+</div>
+</div>
 <section><h2>Troubleshooting</h2>
 <details><summary>I can’t see the client ID or secret fields</summary><p>Click Connect beside Google. Check that the second option, Use my own Google app, is selected. Scroll inside Settings, below the two options. If you haven’t created the credentials yet, <a href="#api">start with Google Cloud</a>.</p></details>
 <details><summary>Google blocks access or says the app isn’t verified</summary><p>Check that you’re signing in with the address listed under Audience → Test users in the same project as the Desktop app. An unverified app warning can appear during testing. If you don’t recognise the app, stop. If your organisation blocks access, ask your administrator.</p></details>
@@ -209,7 +229,7 @@ li { padding:5px 0 }
 <details><summary>A service is missing or stopped working after a week</summary><p>Check that the API is enabled and that Google granted the permission. External apps in Testing normally need <a href="https://developers.google.com/identity/protocols/oauth2#expiration">fresh authorisation after seven days</a> for these services. Expand your account in Connections and click <b>Sign in again</b>. Leave Client secret empty to keep the saved one.</p></details>
 <details><summary>How do I stop access?</summary><p>Turn off the switch beside your account to pause access. To remove it, expand the account, click <b>Disconnect…</b> and confirm <b>Disconnect</b>. If PUKNO couldn’t revoke access at Google, check <a href="https://myaccount.google.com/connections">your Google Account connections</a>.</p></details>
 </section>
-<section><h2>Next steps</h2><ul><li><a href="../models-providers/on-this-mac.html">Run AI on your Mac (no account needed)</a></li><li><a href="../web-search/search-providers.html">Set up web search (Brave Search, Tavily or Exa)</a></li><li><a href="../../../knowledge.html">Browse the Knowledge Base</a></li></ul></section>
+<section class="related"><h2>Continue learning</h2><ul><li><a href="../models-providers/on-this-mac.html">Run AI on your Mac (no account needed)</a></li><li><a href="../web-search/search-providers.html">Set up web search (Brave Search, Tavily or Exa)</a></li><li><a href="../../../knowledge.html">Browse the Knowledge Base</a></li></ul></section>
 </div></main>
 <script>
 const byId = id => document.getElementById(id);
@@ -226,6 +246,8 @@ function render() {
     const open = reached("own") && !connected;
     byId("demo").hidden = false;
     byId("count").textContent = `Step ${index + 1} of ${steps.length}`;
+    byId('step-progress').max = steps.length;
+    byId('step-progress').value = index + 1;
     byId("instruction").replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== "P").map(node => node.cloneNode(true)));
     byId("hint").textContent = step.querySelector("p").textContent;
     byId("prev").disabled = index === 0;
@@ -271,5 +293,8 @@ byId('prev').onclick = () => move(-1);
 byId('next').onclick = () => move(1);
 render();
 </script>
+<script src="../../../assets/guide-videos.js"></script>
+<script src="../../../assets/guide-directory.js"></script>
+<script src="../../../assets/guide.js"></script>
 </body>
 </html>

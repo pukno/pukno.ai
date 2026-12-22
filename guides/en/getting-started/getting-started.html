@@ -36,7 +36,7 @@ button { cursor:pointer; border:0; background:none; padding:0 }
 button:disabled { opacity:.4; cursor:default }
 #instruction { font-size:20px; letter-spacing:-.02em; margin:20px 0 4px }
 #hint { min-height:3.1em; max-width:none }
-#demo { margin-top:32px; border-top:1px solid var(--line); padding-top:24px }
+
 #window { --accent:#1effe2; --edge:#38383d; --sub:#aaaab1; border-radius:16px; background:#0c0c0e; color:#e1e1e1; overflow:hidden; font-size:14px; line-height:1.3; border:1px solid var(--edge); box-shadow:0 16px 42px #0002 }
 .chrome { display:flex; gap:8px; padding:14px 18px; border-bottom:1px solid var(--edge) }
 .chrome i { height:12px; width:12px; border-radius:50%; background:#ff6058 }
@@ -116,29 +116,26 @@ li { padding:5px 0 }
 .page .group { margin:0 }
 .page .tiles { margin:0 }
 </style>
+<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
 </head>
 <body>
-<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a></nav>
+<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
 <main>
 <header>
 <div class="kicker">Getting started</div>
 <h1>Getting started with PUKNO</h1>
 <p>Install PUKNO, protect what it remembers with a password and ask your first question. We’ll use a model that runs on your Mac, so you won’t need an AI account.</p>
-<div class="needs"><b>What you need</b><p>A compatible Mac, the PUKNO DMG file, an internet connection and free space for the models. Have a safe place away from this Mac ready for your recovery file, such as a secure removable drive.</p></div>
 </header>
-<h2>Install PUKNO on your Mac</h2>
-<ol>
-<li>Download the PUKNO DMG file.</li>
-<li>Open <b>Downloads</b> in Finder and double-click the <b>.dmg</b> file.</li>
-<li>Drag PUKNO onto the <b>Applications</b> folder in the window that opens. Wait for the copy to finish.</li>
-<li>Open <b>Applications</b> and double-click <b>PUKNO</b>.</li>
-</ol>
-<h2>Set up PUKNO for the first time</h2>
-<p><b>Privacy:</b> PUKNO keeps its encrypted memory on this Mac. When you finish setup, it starts reading window titles and taking occasional screenshots of the active window. It doesn’t record video. You can turn off Memory or pause screenshots from the menu bar.</p>
-<p>The preview uses made-up examples. Enter your password only in the PUKNO app. Never share your recovery key.</p>
+<div class="learning-modes" role="group" aria-label="Guide format" hidden>
+<a id="interactive" href="#interactive" aria-controls="demo">Interactive</a>
+<a id="video" href="#video" aria-controls="watch" hidden>▶ Video</a>
+<a id="read" href="#read" aria-controls="written">Read guide</a>
+</div>
+<section id="watch" aria-label="Video walkthrough" hidden></section>
 <section id="demo" hidden aria-label="Interactive walkthrough">
-<div class="kicker">Interactive preview · does not change your settings</div>
 <div class="controls"><span id="count"></span></div>
+<progress id="step-progress" aria-label="Walkthrough progress"></progress>
 <div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
 <div id="window" aria-hidden="true">
 <div class="chrome"><i></i><i></i><i></i></div>
@@ -193,9 +190,30 @@ li { padding:5px 0 }
 </div>
 </div>
 </div></div>
-<div class="controls"><button id="prev">← Back</button><button id="next">Next →</button></div>
+<div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 </section>
+<div class="guide-copy">
+<div class="needs"><b>Before you start</b>
+<ul class="requirements">
+<li>A compatible Mac and the PUKNO DMG file</li>
+<li>An internet connection and space for the models</li>
+<li>A safe place away from this Mac for your recovery file, such as a secure removable drive</li>
+</ul>
+<a class="setup-link" href="#read" hidden>Read the setup instructions →</a></div>
+<p><b>Keep your recovery key private.</b> Only enter your password in the PUKNO app.</p>
+<div id="written">
+
+<h2>Install PUKNO on your Mac</h2>
+<ol>
+<li>Download the PUKNO DMG file.</li>
+<li>Open <b>Downloads</b> in Finder and double-click the <b>.dmg</b> file.</li>
+<li>Drag PUKNO onto the <b>Applications</b> folder in the window that opens. Wait for the copy to finish.</li>
+<li>Open <b>Applications</b> and double-click <b>PUKNO</b>.</li>
+</ol>
+<h2>Set up PUKNO for the first time</h2>
+<p><b>Privacy:</b> PUKNO keeps its encrypted memory on this Mac. When you finish setup, it starts reading window titles and taking occasional screenshots of the active window. It doesn’t record video. You can turn off Memory or pause screenshots from the menu bar.</p>
 <div class="reading">
+
 <section><h2>Step-by-step instructions</h2>
 <ol id="steps">
 <li data-target="password">Enter a new <b>Password</b> in PUKNO.<p>Use at least eight characters, including upper and lower case letters, a number and a symbol. Choose something you can remember.</p></li>
@@ -220,6 +238,8 @@ li { padding:5px 0 }
 <p>Click <b>Ask PUKNO</b> in the sidebar. Type <b>What is 12 plus 7?</b> and click the up arrow. Look for an answer of 19. You don’t need any saved memories to try this.</p></section>
 <section><h2>Revisit your setup</h2>
 <p>In <b>About</b>, find <b>Setup guide</b> and click <b>Open guide</b>. You can review <b>Your vault</b>, <b>Permissions</b> and <b>Personalize</b>. To change your choices, open Settings.</p></section>
+</div>
+</div>
 <section><h2>Troubleshooting</h2>
 <details><summary>PUKNO won’t open</summary><p>Check that the copy finished and that you’re opening PUKNO from Applications, not the DMG. If macOS displays a warning, note the exact message rather than bypassing it.</p></details>
 <details><summary>Create password is unavailable</summary><p>Check which requirement still has an empty circle. If Passwords match is unticked, type the same password in both boxes.</p></details>
@@ -228,7 +248,7 @@ li { padding:5px 0 }
 <details><summary>The download has stopped or preparation failed</summary><p>Check your internet connection and free disk space. If you see Failed, read the message and click Retry. If only Semantic search failed and PUKNO offers Finish without semantic search, you can continue without searching by meaning.</p></details>
 <details><summary>I closed PUKNO during setup</summary><p>Open it again. If you see <b>Let’s finish setup</b>, enter the password you created and click <b>Unlock and continue</b>.</p></details>
 </section>
-<section><h2>Next steps</h2><ul>
+<section class="related"><h2>Continue learning</h2><ul>
 <li><a href="../models-providers/on-this-mac.html">Run AI on your Mac</a></li>
 <li><a href="../models-providers/local-server.html">Use LM Studio as a local model server in PUKNO</a></li>
 <li><a href="../models-providers/chatgpt-plan.html">Use your ChatGPT Plus/Pro plan in PUKNO</a></li>
@@ -247,6 +267,8 @@ function render() {
     document.querySelectorAll('.page').forEach(page => page.hidden = !page.contains(target));
     byId('demo').hidden = false;
     byId('count').textContent = `Step ${index + 1} of ${steps.length}`;
+    byId('step-progress').max = steps.length;
+    byId('step-progress').value = index + 1;
     byId('instruction').replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== 'P').map(node => node.cloneNode(true)));
     byId('hint').textContent = step.querySelector('p').textContent;
     byId('prev').disabled = index === 0;
@@ -295,5 +317,8 @@ byId('prev').onclick = () => move(-1);
 byId('next').onclick = () => move(1);
 render();
 </script>
+<script src="../../../assets/guide-videos.js"></script>
+<script src="../../../assets/guide-directory.js"></script>
+<script src="../../../assets/guide.js"></script>
 </body>
 </html>

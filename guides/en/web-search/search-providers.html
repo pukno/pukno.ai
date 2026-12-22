@@ -101,34 +101,26 @@ li { padding:5px 0 }
 #api h2 { margin-top:12px }
 #demo { scroll-margin:16px }
 </style>
+<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
 </head>
 <body>
-<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a></nav>
+<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
 <main>
 <header>
 <div class="kicker">Web Search</div>
 <h1>Set up web search (Brave Search, Tavily or Exa)</h1>
 <p>PUKNO’s research agent can search the web without an account. If public searches are slow or return no results, you can give PUKNO a key for a search service you choose.</p>
-<div class="needs"><b>What you need</b><p>PUKNO on your Mac and an internet connection. For this walkthrough, choose one provider and get its API key. This is a private code for searches, separate from your chat model’s key. Check the provider’s charges and usage limits before you start.</p></div>
-<div class="needs"><b>Privacy</b><p>Even with a local chat model, web searches send the query or page address to a search service. PUKNO doesn’t send your whole memory, but a query can include personal details from your question. If the provider fails, the query can also go to a public SearXNG server.</p></div>
 </header>
-<section class="reading" id="api">
-<div class="kicker">On the provider’s website</div>
-<h2>Get a search API key</h2>
-<p>Choose just one of the three services below. Already have a key? <a href="#setup">Skip to PUKNO setup ↓</a></p>
-<ol>
-<li><b>Brave Search:</b> Open <a href="https://brave.com/search/api/" target="_blank" rel="noopener">Brave Search API</a> and sign in or create an account. Verify your email if asked. Review the current pricing and complete any payment steps shown in your dashboard. Under <b>API Keys</b>, click <b>Add API Key</b>, name it PUKNO and copy the key. See <a href="https://api-dashboard.search.brave.com/documentation/quickstart">Brave’s quickstart</a>.</li>
-<li><b>Tavily:</b> Sign in or create an account at the <a href="https://app.tavily.com" target="_blank" rel="noopener">Tavily dashboard</a>. Create an API key for PUKNO and copy it. See <a href="https://docs.tavily.com/documentation/best-practices/api-key-management">Tavily’s key management guide</a>.</li>
-<li><b>Exa:</b> Open <a href="https://dashboard.exa.ai/api-keys" target="_blank" rel="noopener">Exa’s API Keys page</a>. Sign in or create an account, create a key in the dashboard and copy it. See <a href="https://exa.ai/docs/get-started/quickstart">Exa’s quickstart</a>.</li>
-</ol>
-<p>Keep the key private. Paste it only into the Web Search settings in the Mac app, never into Chat or this page.</p>
-</section>
-<h2 id="setup">Connect your search provider in PUKNO</h2>
-<p><b>Auto</b> uses the selected provider when its key is saved and SearXNG otherwise. This walkthrough chooses <b>Search API</b> to try your provider first. Both can fall back to SearXNG if the provider fails.</p>
-<p>Prefer not to use a key? Choose <b>SearXNG</b> under Search source, leave <b>Server URL</b> empty for public servers or enter your own server’s address, then go to step 8.</p>
+<div class="learning-modes" role="group" aria-label="Guide format" hidden>
+<a id="interactive" href="#interactive" aria-controls="demo">Interactive</a>
+<a id="video" href="#video" aria-controls="watch" hidden>▶ Video</a>
+<a id="read" href="#read" aria-controls="written">Read guide</a>
+</div>
+<section id="watch" aria-label="Video walkthrough" hidden></section>
 <section id="demo" hidden aria-label="Interactive walkthrough">
-<div class="kicker">Preview only · choose your provider</div>
 <div class="controls"><div><button data-mode="brave">Brave Search</button> <button data-mode="tavily">Tavily</button> <button data-mode="exa">Exa</button></div><span id="count"></span></div>
+<progress id="step-progress" aria-label="Walkthrough progress"></progress>
 <div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
 <div id="window" aria-hidden="true">
 <div class="chrome"><i></i><i></i><i></i></div>
@@ -169,9 +161,34 @@ li { padding:5px 0 }
 <div class="composer"><span id="message"></span><span class="action" id="send" title="Send message">↑</span></div>
 </div>
 </div></div>
-<div class="controls"><button id="prev">← Back</button><button id="next">Next →</button></div>
+<div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 </section>
+<div class="guide-copy">
+<div class="needs"><b>Before you start</b>
+<ul class="requirements">
+<li>PUKNO on your Mac and an internet connection</li>
+<li>An API key from one search provider, separate from your chat model’s key</li>
+</ul>
+<p>This is a private code for searches, separate from your chat model’s key. Check the provider’s charges and usage limits before you start.</p><a class="setup-link" href="#read" hidden>Read the setup instructions →</a></div>
+<div class="needs"><b>Privacy</b><p>Even with a local chat model, web searches send the query or page address to a search service. PUKNO doesn’t send your whole memory, but a query can include personal details from your question. If the provider fails, the query can also go to a public SearXNG server.</p></div>
+<div id="written">
+
+<section class="reading" id="api">
+<div class="kicker">On the provider’s website</div>
+<h2>Get a search API key</h2>
+<p>Choose just one of the three services below. Already have a key? <a href="#setup">Skip to PUKNO setup ↓</a></p>
+<ol>
+<li><b>Brave Search:</b> Open <a href="https://brave.com/search/api/" target="_blank" rel="noopener">Brave Search API</a> and sign in or create an account. Verify your email if asked. Review the current pricing and complete any payment steps shown in your dashboard. Under <b>API Keys</b>, click <b>Add API Key</b>, name it PUKNO and copy the key. See <a href="https://api-dashboard.search.brave.com/documentation/quickstart">Brave’s quickstart</a>.</li>
+<li><b>Tavily:</b> Sign in or create an account at the <a href="https://app.tavily.com" target="_blank" rel="noopener">Tavily dashboard</a>. Create an API key for PUKNO and copy it. See <a href="https://docs.tavily.com/documentation/best-practices/api-key-management">Tavily’s key management guide</a>.</li>
+<li><b>Exa:</b> Open <a href="https://dashboard.exa.ai/api-keys" target="_blank" rel="noopener">Exa’s API Keys page</a>. Sign in or create an account, create a key in the dashboard and copy it. See <a href="https://exa.ai/docs/get-started/quickstart">Exa’s quickstart</a>.</li>
+</ol>
+<p>Keep the key private. Paste it only into the Web Search settings in the Mac app, never into Chat or this page.</p>
+</section>
+<h2 id="setup">Connect your search provider in PUKNO</h2>
+<p><b>Auto</b> uses the selected provider when its key is saved and SearXNG otherwise. This walkthrough chooses <b>Search API</b> to try your provider first. Both can fall back to SearXNG if the provider fails.</p>
+<p>Prefer not to use a key? Choose <b>SearXNG</b> under Search source, leave <b>Server URL</b> empty for public servers or enter your own server’s address, then go to step 8.</p>
 <div class="reading">
+
 <section><h2>Step-by-step instructions</h2>
 <ol id="steps">
 <li data-target="gear">Click the <b>Settings</b> cog.<p>Look at the bottom of PUKNO’s main sidebar.</p></li>
@@ -185,13 +202,15 @@ li { padding:5px 0 }
 <li data-target="result">Check the name after <b>✓ Answered by</b>.<p>Wait for Searching… to finish. Look for your provider’s name, not just the tick. If you chose SearXNG only, expect SearXNG instead. The number of results can vary.</p></li>
 <li data-target="save">Click <b>Save changes</b>.<p>This saves your search source, provider and server address. If you see No unsaved changes, you’re already set.</p></li>
 </ol></section>
+</div>
+</div>
 <section><h2>Troubleshooting</h2>
 <details><summary>The test says SearXNG instead of my provider</summary><p>SearXNG answered the search. That doesn’t confirm your key works. Check the search source and provider, click <b>Check</b> beside API key and review your provider’s remaining credits. Run Test search again after making changes.</p></details>
 <details><summary>I see “Not checked yet”</summary><p>Click <b>Check</b> to see whether Keychain has a key for this provider. Each provider has its own entry. If there’s no key, paste the matching one and click Save key.</p></details>
 <details><summary>Test search failed or public searches are slow</summary><p>Check your internet connection. If you entered a Server URL, check it for typing mistakes. Many public SearXNG servers refuse automated searches. Try again later or use a search provider with a valid key.</p></details>
 <details><summary>How do I replace or remove a key?</summary><p>Select the provider and click Check. Paste a new key and click Save key to replace the old one, or click <b>Remove</b> to delete it from Keychain immediately. Removing a key from your Mac doesn’t cancel it on the provider’s website. Revoke it there too if you no longer need it.</p></details>
 </section>
-<section><h2>Next steps</h2><ul><li><a href="../models-providers/on-this-mac.html">Run AI on your Mac (no account needed)</a></li><li><a href="../models-providers/local-server.html">Use LM Studio as a local model server in PUKNO</a></li><li><a href="../../../knowledge.html">Browse the Knowledge Base</a></li></ul></section>
+<section class="related"><h2>Continue learning</h2><ul><li><a href="../models-providers/on-this-mac.html">Run AI on your Mac (no account needed)</a></li><li><a href="../models-providers/local-server.html">Use LM Studio as a local model server in PUKNO</a></li><li><a href="../../../knowledge.html">Browse the Knowledge Base</a></li></ul></section>
 </div></main>
 <script>
 const byId = id => document.getElementById(id);
@@ -213,6 +232,8 @@ function render() {
     });
     byId("demo").hidden = false;
     byId("count").textContent = `Step ${index + 1} of ${steps.length}`;
+    byId('step-progress').max = steps.length;
+    byId('step-progress').value = index + 1;
     byId("instruction").replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== "P").map(node => node.cloneNode(true)));
     byId("hint").textContent = step.querySelector("p").textContent;
     byId("prev").disabled = index === 0;
@@ -260,5 +281,8 @@ byId('prev').onclick = () => move(-1);
 byId('next').onclick = () => move(1);
 render();
 </script>
+<script src="../../../assets/guide-videos.js"></script>
+<script src="../../../assets/guide-directory.js"></script>
+<script src="../../../assets/guide.js"></script>
 </body>
 </html>

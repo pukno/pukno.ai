@@ -105,36 +105,26 @@ li { padding:5px 0 }
 #account h2 { margin-top:12px }
 #demo { scroll-margin:16px }
 </style>
+<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
 </head>
 <body>
-<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a></nav>
+<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
 <main>
 <header>
 <div class="kicker">Models &amp; Providers</div>
 <h1>Use your ChatGPT Plus/Pro plan in PUKNO</h1>
 <p>Use your ChatGPT allowance to ask questions in PUKNO. You sign in through your browser. You don’t need an OpenAI API key or a separate API balance.</p>
-<div class="needs"><b>What you need</b><p>PUKNO on your Mac, an internet connection and the ChatGPT account you use for Plus or Pro. You’ll need permission to let PUKNO use your plan.</p></div>
-<div class="needs"><b>Privacy</b><p>Your question and the context needed to answer it leave your Mac for OpenAI. PUKNO never sends Private Mode content. Connecting your plan doesn’t give PUKNO access to your ChatGPT conversations or memories.</p></div>
 </header>
-<section class="reading" id="account">
-<div class="kicker">On the ChatGPT website</div>
-<h2>Set up your ChatGPT account</h2>
-<p>Already have Plus or Pro? <a href="#setup">Skip to PUKNO setup ↓</a></p>
-<ol>
-<li>Open <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> and choose <b>Sign up</b>. If you already have an account, sign in and go to step 4.</li>
-<li>Enter your email address or choose a sign-in method such as <b>Continue with Apple</b>. Use the same method when you connect PUKNO.</li>
-<li>Complete any verification OpenAI asks for. If you’re sent a code, enter it on OpenAI’s page only.</li>
-<li>Compare the <a href="https://chatgpt.com/pricing/">current plans and prices</a>. PUKNO names Plus and Pro. OpenAI also supports other plans in some apps, so check what your account offers before subscribing.</li>
-<li>For Plus, select your profile icon, then <b>Upgrade Plan</b> → <b>Get Plus</b>. For Pro, select a Pro plan on the pricing page while signed in.</li>
-<li>Review the price and renewal terms before confirming payment. Return to PUKNO with the same account.</li>
-</ol>
-<p>OpenAI’s instructions: <a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">ChatGPT Plus</a> · <a href="https://help.openai.com/en/articles/9793128-what-is-chatgpt-pro">ChatGPT Pro</a> · <a href="https://help.openai.com/articles/20001542">Using your plan in other apps</a></p>
-</section>
-<h2 id="setup">Connect ChatGPT in PUKNO</h2>
-<p>Signing in and allowing PUKNO to use your plan are separate choices. Review the account details OpenAI will share, then allow plan usage if you agree. PUKNO stores the connection in your Mac’s Keychain.</p>
-<p>Requests count towards your plan limits. On a personal plan, apps can use available ChatGPT credits after you reach your limit only if you’ve allowed it. Check your limits in <a href="https://chatgpt.com/settings/usage">Settings → Usage</a>.</p>
+<div class="learning-modes" role="group" aria-label="Guide format" hidden>
+<a id="interactive" href="#interactive" aria-controls="demo">Interactive</a>
+<a id="video" href="#video" aria-controls="watch" hidden>▶ Video</a>
+<a id="read" href="#read" aria-controls="written">Read guide</a>
+</div>
+<section id="watch" aria-label="Video walkthrough" hidden></section>
 <section id="demo" hidden aria-label="Interactive walkthrough">
-<div class="controls"><div class="kicker">Preview only · start sign-in in the Mac app</div><span id="count"></span></div>
+<div class="controls"><span id="count"></span></div>
+<progress id="step-progress" aria-label="Walkthrough progress"></progress>
 <div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
 <div id="window" aria-hidden="true">
 <div class="chrome"><i></i><i></i><i></i></div>
@@ -188,9 +178,38 @@ Provider
 <div class="composer"><span id="message"></span><span class="action" id="send" title="Send message">↑</span></div>
 </div>
 </div></div>
-<div class="controls"><button id="prev">← Back</button><button id="next">Next →</button></div>
+<div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 </section>
+<div class="guide-copy">
+<div class="needs"><b>Before you start</b>
+<ul class="requirements">
+<li>PUKNO on your Mac and an internet connection</li>
+<li>Your ChatGPT Plus or Pro account</li>
+<li>Permission to let PUKNO use your plan</li>
+</ul>
+<a class="setup-link" href="#read" hidden>Read the setup instructions →</a></div>
+<div class="needs"><b>Privacy</b><p>Your question and the context needed to answer it leave your Mac for OpenAI. PUKNO never sends Private Mode content. Connecting your plan doesn’t give PUKNO access to your ChatGPT conversations or memories.</p></div>
+<div id="written">
+
+<section class="reading" id="account">
+<div class="kicker">On the ChatGPT website</div>
+<h2>Set up your ChatGPT account</h2>
+<p>Already have Plus or Pro? <a href="#setup">Skip to PUKNO setup ↓</a></p>
+<ol>
+<li>Open <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> and choose <b>Sign up</b>. If you already have an account, sign in and go to step 4.</li>
+<li>Enter your email address or choose a sign-in method such as <b>Continue with Apple</b>. Use the same method when you connect PUKNO.</li>
+<li>Complete any verification OpenAI asks for. If you’re sent a code, enter it on OpenAI’s page only.</li>
+<li>Compare the <a href="https://chatgpt.com/pricing/">current plans and prices</a>. PUKNO names Plus and Pro. OpenAI also supports other plans in some apps, so check what your account offers before subscribing.</li>
+<li>For Plus, select your profile icon, then <b>Upgrade Plan</b> → <b>Get Plus</b>. For Pro, select a Pro plan on the pricing page while signed in.</li>
+<li>Review the price and renewal terms before confirming payment. Return to PUKNO with the same account.</li>
+</ol>
+<p>OpenAI’s instructions: <a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">ChatGPT Plus</a> · <a href="https://help.openai.com/en/articles/9793128-what-is-chatgpt-pro">ChatGPT Pro</a> · <a href="https://help.openai.com/articles/20001542">Using your plan in other apps</a></p>
+</section>
+<h2 id="setup">Connect ChatGPT in PUKNO</h2>
+<p>Signing in and allowing PUKNO to use your plan are separate choices. Review the account details OpenAI will share, then allow plan usage if you agree. PUKNO stores the connection in your Mac’s Keychain.</p>
+<p>Requests count towards your plan limits. On a personal plan, apps can use available ChatGPT credits after you reach your limit only if you’ve allowed it. Check your limits in <a href="https://chatgpt.com/settings/usage">Settings → Usage</a>.</p>
 <div class="reading">
+
 <section><h2>Step-by-step instructions</h2>
 <ol id="steps">
 <li data-target="gear">Click the <b>Settings</b> cog.<p>Look at the bottom of PUKNO’s main sidebar.</p></li>
@@ -206,6 +225,8 @@ Provider
 <li data-target="send">Click the up arrow to send your message.<p>Look for a reply in Chat. The answer should be 19.</p></li>
 </ol></section>
 <p>To review your allowance, return to <b>ChatGPT plan</b> and click <b>Manage usage</b>. “Included in plan” means PUKNO doesn’t show a price per request. It doesn’t mean unlimited use.</p>
+</div>
+</div>
 <section><h2>Troubleshooting</h2>
 <details><summary>The browser page didn’t open</summary><p>Click Open the page again while PUKNO is waiting. If the wait has ended, click Sign in with ChatGPT again. Leaving Settings cancels a sign-in in progress.</p></details>
 <details><summary>My subscription isn’t showing</summary><p>Check which account you used to subscribe. If you chose Continue with Apple, use the same Apple account, even if you hid your email address. See <a href="https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt">OpenAI’s sign-in help</a>.</p></details>
@@ -214,7 +235,7 @@ Provider
 <details><summary>I’ve reached a usage limit</summary><p>Click Manage usage to check your plan and app limits. Wait for your allowance to reset or switch to On this Mac.</p></details>
 <details><summary>How do I disconnect?</summary><p>Click Sign out under ChatGPT plan. If OpenAI doesn’t confirm it, review Login connections in ChatGPT settings and disconnect PUKNO there. Signing out doesn’t cancel your subscription.</p></details>
 </section>
-<section><h2>Next steps</h2><ul><li><a href="phala.html">Use Phala confidential AI in PUKNO</a></li><li><a href="tinfoil.html">Use Tinfoil confidential AI in PUKNO</a></li><li><a href="on-this-mac.html">Run AI on your Mac (no account needed)</a></li></ul></section>
+<section class="related"><h2>Continue learning</h2><ul><li><a href="phala.html">Use Phala confidential AI in PUKNO</a></li><li><a href="tinfoil.html">Use Tinfoil confidential AI in PUKNO</a></li><li><a href="on-this-mac.html">Run AI on your Mac (no account needed)</a></li></ul></section>
 </div></main>
 <script>
 const byId = id => document.getElementById(id);
@@ -233,6 +254,8 @@ function render() {
     const chat = id === "gear" || byId("chat").contains(target);
     byId("demo").hidden = false;
     byId("count").textContent = `Step ${index + 1} of ${steps.length}`;
+    byId('step-progress').max = steps.length;
+    byId('step-progress').value = index + 1;
     byId("instruction").replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== "P").map(node => node.cloneNode(true)));
     byId("hint").textContent = step.querySelector("p").textContent;
     byId("prev").disabled = index === 0;
@@ -274,5 +297,8 @@ byId('prev').onclick = () => move(-1);
 byId('next').onclick = () => move(1);
 render();
 </script>
+<script src="../../../assets/guide-videos.js"></script>
+<script src="../../../assets/guide-directory.js"></script>
+<script src="../../../assets/guide.js"></script>
 </body>
 </html>

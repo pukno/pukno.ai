@@ -9,7 +9,9 @@
 try { document.documentElement.dataset.theme = localStorage.getItem('pukno-theme') || ''; } catch {}
 </script>
 <style>
-* { box-sizing:border</head></title></script>-box }
+* { box-sizing:border<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
+</head></title></script>-box }
 :root { color-scheme:light dark; --page:light-dark(white,#090909); --ink:light-dark(#111,#fafafa); --muted:light-dark(#606065,#aaa); --line:light-dark(#dedee1,#343438); --soft:light-dark(#f6f6f7,#171719) }
 [data-theme=dark] { color-scheme:dark }
 [data-theme=light] { color-scheme:light }
@@ -95,22 +97,26 @@ li { padding:5px 0 }
 }
 @media(max-width:390px) { .tiles,.backend .tiles { grid-template-columns:1fr } .tile { min-height:90px } }
 </style>
+<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
 </head>
 <body>
-<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a></nav>
+<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
 <main>
 <header>
 <div class="kicker">Models &amp; Providers</div>
 <h1>Run AI on your Mac<br><span>(no account needed)</span></h1>
 <p>Ask a question without sending it to a cloud AI service. With <b>On this Mac</b>, the model runs locally. Your prompts and answers stay on your Mac when you use local chat without connected tools.</p>
-<div class="needs"><b>What you need</b><p>A Mac with PUKNO installed, an internet connection for the first download and free disk space for the model. No account or API key is needed.</p></div>
 </header>
-<h2>Choose how to run your model</h2>
-<p><b>Embedded</b> is the simplest option and the default. The model runs inside PUKNO.</p>
-<p>Choose <b>Managed server</b> to run the model in a separate process. PUKNO starts the chat and configured voice models together. You don’t need to install a server.</p>
+<div class="learning-modes" role="group" aria-label="Guide format" hidden>
+<a id="interactive" href="#interactive" aria-controls="demo">Interactive</a>
+<a id="video" href="#video" aria-controls="watch" hidden>▶ Video</a>
+<a id="read" href="#read" aria-controls="written">Read guide</a>
+</div>
+<section id="watch" aria-label="Video walkthrough" hidden></section>
 <section id="demo" hidden aria-label="Interactive walkthrough">
-<div class="kicker">Interactive preview · does not change your settings</div>
 <div class="controls"><div><button data-mode="embedded">Embedded</button> <button data-mode="managed">Managed server</button></div><span id="count"></span></div>
+<progress id="step-progress" aria-label="Walkthrough progress"></progress>
 <div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
 <div id="window" aria-hidden="true">
 <div class="chrome"><i></i><i></i><i></i></div>
@@ -161,9 +167,23 @@ Provider
 <div class="composer"><span id="message"></span><span class="action" id="send" title="Send message">↑</span></div>
 </div>
 </div></div>
-<div class="controls"><button id="prev">← Back</button><button id="next">Next →</button></div>
+<div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 </section>
+<div class="guide-copy">
+<div class="needs"><b>Before you start</b>
+<ul class="requirements">
+<li>PUKNO installed on your Mac</li>
+<li>An internet connection for the first download</li>
+<li>Free disk space for the model. No account or API key is needed.</li>
+</ul>
+<a class="setup-link" href="#read" hidden>Read the setup instructions →</a></div>
+<div id="written">
+
+<h2>Choose how to run your model</h2>
+<p><b>Embedded</b> is the simplest option and the default. The model runs inside PUKNO.</p>
+<p>Choose <b>Managed server</b> to run the model in a separate process. PUKNO starts the chat and configured voice models together. You don’t need to install a server.</p>
 <div class="reading">
+
 <section><h2>Step-by-step instructions</h2>
 <ol id="steps">
 <li data-target="gear">Click the <b>Settings</b> cog.<p>Look at the bottom of PUKNO’s main sidebar.</p></li>
@@ -179,13 +199,15 @@ Provider
 <li data-target="send">Click the up arrow to send your message.<p>Look for a reply in Chat. The answer should be 19. Once downloaded, the local model can answer without an internet connection.</p></li>
 </ol></section>
 <p>Most settings take effect after <b>Save changes</b>. For services that need credentials, <b>Save key</b> and <b>Remove</b> apply immediately. PUKNO keeps API keys and client secrets in your Mac’s Keychain, never in the settings file.</p>
+</div>
+</div>
 <section><h2>Troubleshooting</h2>
 <details><summary>The first answer is slow</summary><p>Check your internet connection and let the download finish. The first load can take longer than later replies.</p></details>
 <details><summary>My Mac is running out of memory</summary><p>Close other apps that use a lot of memory. Choose a smaller model in Chat and try again.</p></details>
 <details><summary>The port is already in use</summary><p>Under Managed server → Server configuration, change Port to an unused local port. Click Save changes and start the server again in Chat.</p></details>
 <details><summary>The server times out</summary><p>Increase Startup timeout under Server configuration. Click Save changes and try starting the server again. Large models may need more time on their first run.</p></details>
 </section>
-<section><h2>Next steps</h2><ul><li>Use your own local model server (Ollama, LM Studio…)</li><li>Use Tinfoil confidential AI in PUKNO</li></ul></section>
+<section class="related"><h2>Continue learning</h2><ul><li><a href="local-server.html">Use LM Studio as a local model server</a></li><li><a href="tinfoil.html">Use Tinfoil confidential AI in PUKNO</a></li></ul></section>
 </div></main>
 <script>
 const byId = id => document.getElementById(id);
@@ -204,6 +226,8 @@ function render() {
     modes.forEach(button => button.setAttribute('aria-pressed', button.dataset.mode === mode));
     byId('demo').hidden = false;
     byId('count').textContent = `Step ${index + 1} of ${steps.length}`;
+    byId('step-progress').max = steps.length;
+    byId('step-progress').value = index + 1;
     byId('instruction').replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== 'P').map(node => node.cloneNode(true)));
     byId('hint').textContent = step.querySelector('p').textContent;
     byId('prev').disabled = index === 0;
@@ -254,5 +278,8 @@ byId('prev').onclick = () => move(-1);
 byId('next').onclick = () => move(1);
 render();
 </script>
+<script src="../../../assets/guide-videos.js"></script>
+<script src="../../../assets/guide-directory.js"></script>
+<script src="../../../assets/guide.js"></script>
 </body>
 </html>

@@ -9,7 +9,9 @@
 try { document.documentElement.dataset.theme = localStorage.getItem('pukno-theme') || ''; } catch {}
 </script>
 <style>
-* { box-sizing:border</head></title></script>-box }
+* { box-sizing:border<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
+</head></title></script>-box }
 :root { color-scheme:light dark; --page:light-dark(white,#090909); --ink:light-dark(#111,#fafafa); --muted:light-dark(#606065,#aaa); --line:light-dark(#dedee1,#343438); --soft:light-dark(#f6f6f7,#171719) }
 [data-theme=dark] { color-scheme:dark }
 [data-theme=light] { color-scheme:light }
@@ -105,37 +107,26 @@ li { padding:5px 0 }
 #api h2 { margin-top:12px }
 #demo { scroll-margin:16px }
 </style>
+<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
 </head>
 <body>
-<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a></nav>
+<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
 <main>
 <header>
 <div class="kicker">Models &amp; Providers</div>
 <h1>Use Tinfoil confidential AI in PUKNO</h1>
 <p>Tinfoil runs models on remote hardware, not on your Mac. Your question and the context needed to answer it go to a protected area called an enclave. PUKNO never sends Private Mode content.</p>
-<div class="needs"><b>What you need</b><p>PUKNO on your Mac, an internet connection and a Tinfoil Inference API key. You can create one below. Tinfoil charges for API usage separately from its Chat subscription.</p></div>
 </header>
-<section class="reading" id="api">
-<div class="kicker">On Tinfoil’s website</div>
-<h2>Get your API key</h2>
-<p>Already have an inference key? <a href="#setup">Skip to PUKNO setup ↓</a></p>
-<ol>
-<li>Open <a href="https://tinfoil.sh/" target="_blank" rel="noopener">tinfoil.sh</a>.</li>
-<li>Click <b>Get an API key</b> under <b>Inference</b>.</li>
-<li>Create an account with your email or a social sign-in option. Existing users can choose <b>Sign in</b>.</li>
-<li>Open <a href="https://dash.tinfoil.sh?tab=api-keys" target="_blank" rel="noopener">Dashboard</a> if it hasn’t opened automatically.</li>
-<li>Choose <b>Inference API</b> under <b>Products</b>. If you have no keys, Tinfoil creates a <b>Default API key</b>.</li>
-<li>Click the copy icon in <b>You’re all set!</b> or hover over an existing key to find its copy icon. Use an inference key, not an admin key.</li>
-</ol>
-<details><summary>Prefer a separate key just for PUKNO?</summary>
-<ol><li>Click <b>View API keys</b> if the welcome dialogue is open.</li><li>Click <b>Create API key</b>.</li><li>Enter <b>PUKNO</b> as the name.</li><li>Optionally set an expiry date or spending limit. A key’s limit counts its lifetime usage and doesn’t reset each month.</li><li>Click <b>Create API key</b> to confirm.</li><li>Hover over your new key and click the copy icon.</li></ol></details>
-<p>You don’t need a payment method to get started. Check <b>Billing → Credits and limits</b> for your balance before testing. Keep your key private: anyone with it could use your credits.</p>
-<p><a href="https://docs.tinfoil.sh/get-api-key">Tinfoil’s API key instructions</a> · <a href="https://docs.tinfoil.sh/pricing">Pricing and billing</a></p>
-</section>
-<h2 id="setup">Connect Tinfoil in PUKNO</h2>
-<p>Attestation is a check PUKNO makes to confirm that the protected hardware is genuine and running the expected signed code. If the check fails, PUKNO won’t send your message.</p>
+<div class="learning-modes" role="group" aria-label="Guide format" hidden>
+<a id="interactive" href="#interactive" aria-controls="demo">Interactive</a>
+<a id="video" href="#video" aria-controls="watch" hidden>▶ Video</a>
+<a id="read" href="#read" aria-controls="written">Read guide</a>
+</div>
+<section id="watch" aria-label="Video walkthrough" hidden></section>
 <section id="demo" hidden aria-label="Interactive walkthrough">
-<div class="controls"><div class="kicker">Preview only · paste your key in the Mac app</div><span id="count"></span></div>
+<div class="controls"><span id="count"></span></div>
+<progress id="step-progress" aria-label="Walkthrough progress"></progress>
 <div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
 <div id="window" aria-hidden="true">
 <div class="chrome"><i></i><i></i><i></i></div>
@@ -195,9 +186,38 @@ Provider
 <div class="composer"><span id="message"></span><span class="action" id="send" title="Send message">↑</span></div>
 </div>
 </div></div>
-<div class="controls"><button id="prev">← Back</button><button id="next">Next →</button></div>
+<div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 </section>
+<div class="guide-copy">
+<div class="needs"><b>Before you start</b>
+<ul class="requirements">
+<li>PUKNO on your Mac and an internet connection</li>
+<li>A Tinfoil Inference API key</li>
+</ul>
+<p>Tinfoil charges for API usage separately from its Chat subscription.</p><a class="setup-link" href="#read" hidden>Read the setup instructions →</a></div>
+<div id="written">
+
+<section class="reading" id="api">
+<div class="kicker">On Tinfoil’s website</div>
+<h2>Get your API key</h2>
+<p>Already have an inference key? <a href="#setup">Skip to PUKNO setup ↓</a></p>
+<ol>
+<li>Open <a href="https://tinfoil.sh/" target="_blank" rel="noopener">tinfoil.sh</a>.</li>
+<li>Click <b>Get an API key</b> under <b>Inference</b>.</li>
+<li>Create an account with your email or a social sign-in option. Existing users can choose <b>Sign in</b>.</li>
+<li>Open <a href="https://dash.tinfoil.sh?tab=api-keys" target="_blank" rel="noopener">Dashboard</a> if it hasn’t opened automatically.</li>
+<li>Choose <b>Inference API</b> under <b>Products</b>. If you have no keys, Tinfoil creates a <b>Default API key</b>.</li>
+<li>Click the copy icon in <b>You’re all set!</b> or hover over an existing key to find its copy icon. Use an inference key, not an admin key.</li>
+</ol>
+<details><summary>Prefer a separate key just for PUKNO?</summary>
+<ol><li>Click <b>View API keys</b> if the welcome dialogue is open.</li><li>Click <b>Create API key</b>.</li><li>Enter <b>PUKNO</b> as the name.</li><li>Optionally set an expiry date or spending limit. A key’s limit counts its lifetime usage and doesn’t reset each month.</li><li>Click <b>Create API key</b> to confirm.</li><li>Hover over your new key and click the copy icon.</li></ol></details>
+<p>You don’t need a payment method to get started. Check <b>Billing → Credits and limits</b> for your balance before testing. Keep your key private: anyone with it could use your credits.</p>
+<p><a href="https://docs.tinfoil.sh/get-api-key">Tinfoil’s API key instructions</a> · <a href="https://docs.tinfoil.sh/pricing">Pricing and billing</a></p>
+</section>
+<h2 id="setup">Connect Tinfoil in PUKNO</h2>
+<p>Attestation is a check PUKNO makes to confirm that the protected hardware is genuine and running the expected signed code. If the check fails, PUKNO won’t send your message.</p>
 <div class="reading">
+
 <section><h2>Step-by-step instructions</h2>
 <ol id="steps">
 <li data-target="gear">Click the <b>Settings</b> cog.<p>Look at the bottom of PUKNO’s main sidebar.</p></li>
@@ -217,12 +237,14 @@ Provider
 </ol></section>
 <p>Most settings need <b>Save changes</b>. The key’s own <b>Save</b> and <b>Remove</b> actions apply immediately. PUKNO stores API keys and client secrets in your Mac’s Keychain, never in the settings file.</p>
 <p>Tinfoil also supports speech to text and reading aloud. Configure these separately in <b>Settings → Voice</b>. Voice requests use Tinfoil’s service and may incur charges.</p>
+</div>
+</div>
 <section><h2>Troubleshooting</h2>
 <details><summary>Tinfoil rejected my key</summary><p>Copy an active inference key from Tinfoil. In Authentication, click Replace, paste the key and click Save. If access is paused, check your key’s expiry and limits, then Billing → Credits and limits.</p></details>
 <details><summary>Attestation failed</summary><p>PUKNO stopped the request. Check your internet connection. With Tinfoil saved, click Verify again in Security &amp; verification. If the check keeps failing, use On this Mac until verification succeeds.</p></details>
 <details><summary>No models appear</summary><p>Check that the key is saved and click Refresh. If the list is still empty, check the <a href="https://docs.tinfoil.sh/quickstart">official quickstart</a> for a current model ID. Enter it in Model ID and click Save changes. A model ID cannot fix failed verification.</p></details>
 </section>
-<section><h2>Next steps</h2><ul><li><a href="on-this-mac.html">Run AI on your Mac (no account needed)</a></li><li>Use Phala confidential AI in PUKNO</li></ul></section>
+<section class="related"><h2>Continue learning</h2><ul><li><a href="on-this-mac.html">Run AI on your Mac (no account needed)</a></li><li><a href="phala.html">Use Phala confidential AI in PUKNO</a></li></ul></section>
 </div></main>
 <script>
 const byId = id => document.getElementById(id);
@@ -238,6 +260,8 @@ function render() {
     const chat = id === "gear" || byId("chat").contains(target);
     byId("demo").hidden = false;
     byId("count").textContent = `Step ${index + 1} of ${steps.length}`;
+    byId('step-progress').max = steps.length;
+    byId('step-progress').value = index + 1;
     byId("instruction").replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== "P").map(node => node.cloneNode(true)));
     byId("hint").textContent = step.querySelector("p").textContent;
     byId("prev").disabled = index === 0;
@@ -278,5 +302,8 @@ byId('prev').onclick = () => move(-1);
 byId('next').onclick = () => move(1);
 render();
 </script>
+<script src="../../../assets/guide-videos.js"></script>
+<script src="../../../assets/guide-directory.js"></script>
+<script src="../../../assets/guide.js"></script>
 </body>
 </html>

@@ -1,81 +1,33 @@
-.kb-home {
-    margin-left: auto;
-    font-size: 14px;
+.kb-home { margin-left:auto; font-size:14px }
+.nav .navin { width:var(--kb-width); max-width:none; padding:0 }
+.kb-content { padding-bottom:80px }
+.kb [hidden] { display:none!important }
+.kb-content { flex:1; min-width:0 }
+.kb-intro { text-align:center; padding:var(--kb-intro) 0 52px }
+.kb-intro .eyebrow { line-height:1.55; font-size:12px; margin:0 }
+.kb h1 { font-size:clamp(36px,5vw,68px); letter-spacing:-.055em; line-height:1.08; margin:14px 0 0 }
+.kb h2,.kb h3 { font-size:21px; letter-spacing:-.03em; margin:0 0 14px; line-height:1.2 }
+.kb-group + .kb-group { margin-top:40px }
+.kb-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:16px }
+.kb article { display:flex; flex-direction:column; padding:20px; border-radius:var(--r); border:1px solid var(--mono-border); background:var(--mono-card); gap:18px }
+.kb article:hover { border-color:var(--mono-muted) }
+.kb-guide { display:flex; flex:1; flex-direction:column; align-items:start; gap:20px; justify-content:space-between }
+.kb-guide p { color:var(--mono-muted); line-height:1.55; margin:0 }
+.kb-guide span,.kb-video span { border-radius:24px; padding:10px 16px; font-size:14px; font-weight:600; background:var(--mono-button); color:var(--mono-button-ink) }
+.kb-video,.kb-icon { position:relative; border-radius:14px; overflow:hidden; background:var(--mono-subtle); display:grid; place-items:center; aspect-ratio:16/9; width:100% }
+.kb-icon { font-size:36px; color:var(--mono-muted) }
+.kb-video img { width:100%; height:auto }
+.kb-video span { position:absolute; bottom:12px; left:12px; background:#000d; color:white }
+.kb-video:hover span,.kb-guide:hover h3,.kb-home:hover,.kb-faq:hover { text-decoration:underline }
+.kb-faq { display:block; text-align:center; margin-top:40px }
+@media(min-width:1050px) {
+    .kb article.kb-feature { flex-direction:row; align-items:center; gap:26px }
+    .kb-feature > :first-child { width:38% }
 }
-
-.kb {
-    width: min(1080px, 90%);
-    margin: auto;
-    padding: calc(var(--nav-height) + 5vw) 0 80px;
+@media(max-width:900px) {
+    .kb-intro { padding-bottom:36px }
 }
-
-.kb-intro { text-align: center; margin-bottom: 60px; }
-.kb h1 {
-    font-size: clamp(38px, 6vw, 76px);
-    letter-spacing: -.055em;
-    line-height: 1.06;
-    margin: 18px 0 32px;
-}
-
-.kb-search:not([hidden]) {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    max-width: 580px;
-    margin: auto;
-    padding: 0 22px;
-    background: var(--mono-subtle);
-    border: 1px solid var(--mono-border);
-    border-radius: 32px;
-    color: var(--mono-muted);
-}
-
-.kb-search:focus-within { outline: 2px solid var(--mono-ink); }
-.kb-search input {
-    flex: 1;
-    min-width: 0;
-    padding: 18px 0;
-    color: var(--mono-ink);
-    background: transparent;
-    border: 0;
-    outline: none;
-}
-.kb-search input::placeholder { color: var(--mono-muted); }
-.kb h2, .kb h3 { font-size: 21px; letter-spacing: -.03em; margin: 0 0 18px; }
-.kb-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
-    align-items: start;
-    gap: 16px;
-}
-.kb article {
-    background: var(--mono-card);
-    border: 1px solid var(--mono-border);
-    border-radius: var(--r);
-}
-.kb-guide {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 28px;
-}
-.kb-group + .kb-group { margin-top: 40px; }
-.kb-guide h3 { margin: 0 0 10px; }
-.kb-guide p { margin: 0; color: var(--mono-muted); line-height: 1.5; }
-.kb-guide span {
-    background: var(--mono-button);
-    color: var(--mono-button-ink);
-    padding: 12px 20px;
-    border-radius: 30px;
-    font-size: 14px;
-    font-weight: 600;
-}
-.kb-guide:hover h3 { text-decoration: underline; }
-.kb-faq { display: block; text-align: center; margin-top: 40px; }
-.kb-faq:hover, .kb-home:hover { text-decoration: underline; }
-@media (max-width: 480px) {
-    .nav .navin { gap: 10px; padding: 0 14px; }
-    .kb-home { font-size: 12px; }
+@media(max-width:480px) {
+    .nav .navin { gap:10px }
+    .kb-home { font-size:12px }
 }
