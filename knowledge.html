@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <script src="assets/theme-init.js"></script>
+    <title>Knowledge Base — PUKNO</title>
+    <meta name="description" content="Step-by-step guides to setting up PUKNO on your Mac.">
+    <link rel="icon" type="image/png" href="assets/pukno-logo.png">
+    <link rel="apple-touch-icon" href="assets/pukno-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/knowledge.css">
+</head>
+
+<body>
+    <div class="noise"></div>
+    <header class="nav">
+        <div class="navin"><a class="brand" href="index.html"><img
+                    src="assets/pukno-logo-darkmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG" data-light-src="assets/pukno-logo-lightmode.JPG"
+                    alt="">PUKNO</a>
+            <a class="kb-home" href="index.html">Back to site ↗</a>
+            <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+                <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                </svg>
+                <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.5 13.2A8.7 8.7 0 0 1 10.8 3.5 8.8 8.8 0 1 0 20.5 13.2Z" />
+                </svg>
+            </button>
+        </div>
+    </header>
+    <main class="kb">
+        <div class="kb-intro">
+            <div class="eyebrow">Knowledge base</div>
+            <h1>How can we help?</h1>
+            <label class="kb-search" hidden>
+                <svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M13 13L19 19"/></svg>
+                <input type="search" aria-label="Search the knowledge base" placeholder="Search guides">
+            </label>
+        </div>
+        <p role="status" hidden>No matches. Try another term or clear the search to see all topics.</p>
+        <section class="kb-group" aria-labelledby="models-providers">
+            <h2 id="models-providers">Models &amp; Providers</h2>
+            <div class="kb-grid">
+                <article>
+                    <a class="kb-guide" href="guides/en/models-providers/on-this-mac.html">
+                        <div>
+                            <h3>Run AI on your Mac (no account needed)</h3>
+                            <p>Choose Embedded or Managed server, download a local model and send your first message.</p>
+                        </div>
+                        <span>Start guide →</span>
+                    </a>
+                </article>
+                <article>
+                    <a class="kb-guide" href="guides/en/models-providers/tinfoil.html">
+                        <div>
+                            <h3>Use Tinfoil confidential AI in PUKNO</h3>
+                            <p>Create a Tinfoil account, save your API key in Keychain and test a verified connection.</p>
+                        </div>
+                        <span>Start guide →</span>
+                    </a>
+                </article>
+                <article>
+                    <a class="kb-guide" href="guides/en/models-providers/phala.html">
+                        <div>
+                            <h3>Use Phala confidential AI in PUKNO</h3>
+                            <p>Set up a Phala Cloud account, create a Private AI API key and verify the gateway for chat.</p>
+                        </div>
+                        <span>Start guide →</span>
+                    </a>
+                </article>
+                <article>
+                    <a class="kb-guide" href="guides/en/models-providers/chutes.html">
+                        <div>
+                            <h3>Use Chutes (end-to-end encrypted) in PUKNO</h3>
+                            <p>Add prepaid credits, save your Chutes API key and verify the computer running your chat model.</p>
+                        </div>
+                        <span>Start guide →</span>
+                    </a>
+                </article>
+                <article>
+                    <a class="kb-guide" href="guides/en/models-providers/chatgpt-plan.html">
+                        <div>
+                            <h3>Use your ChatGPT Plus/Pro plan in PUKNO</h3>
+                            <p>Sign in with ChatGPT, choose a model and use your plan allowance without an API key.</p>
+                        </div>
+                        <span>Start guide →</span>
+                    </a>
+                </article>
+                <article>
+                    <a class="kb-guide" href="guides/en/models-providers/api-provider.html">
+                        <div>
+                            <h3>Connect OpenRouter to PUKNO with an API key</h3>
+                            <p>Choose OpenRouter under API provider, save your key in Keychain and try a free model.</p>
+                        </div>
+                        <span>Start guide →</span>
+                    </a>
+                </article>
+                <article>
+                    <a class="kb-guide" href="guides/en/models-providers/local-server.html">
+                        <div>
+                            <h3>Use LM Studio as a local model server in PUKNO</h3>
+                            <p>Download a model, start LM Studio’s server on your Mac and test it in PUKNO Chat.</p>
+                        </div>
+                        <span>Start guide →</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+        <section class="kb-group" aria-labelledby="web-search">
+            <h2 id="web-search">Web Search</h2>
+            <div class="kb-grid">
+                <article>
+                    <a class="kb-guide" href="guides/en/web-search/search-providers.html">
+                        <div>
+                            <h3>Set up web search (Brave Search, Tavily or Exa)</h3>
+                            <p>Choose a search provider, save your key in Keychain and check which service answered your test search.</p>
+                        </div>
+                        <span>Start guide →</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+        <section class="kb-group" aria-labelledby="connectors">
+            <h2 id="connectors">Connectors</h2>
+            <div class="kb-grid">
+                <article>
+                    <a class="kb-guide" href="guides/en/connections/google.html">
+                        <div>
+                            <h3>Connect Google (Drive, Gmail, Calendar) with your own Google app</h3>
+                            <p>Create your own Google Cloud project, choose what PUKNO may use and sign in with Google.</p>
+                        </div>
+                        <span>Start guide →</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+        <a class="kb-faq" href="index.html#faq">More frequently asked questions →</a>
+    </main>
+    <footer>
+        <div class="footerin">
+            <div class="footbrand"><img
+                    src="assets/pukno-logo-darkmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG" data-light-src="assets/pukno-logo-lightmode.JPG"
+                    alt="">PUKNO</div>
+            <div>Private. Personal. Always yours.</div>
+            <div class="footer-social" aria-label="Follow PUKNO">
+                <a class="github-button" href="https://github.com/pukno"
+                    data-color-scheme="no-preference: dark; light: light; dark: dark;" data-size="large"
+                    aria-label="Follow @pukno on GitHub">
+                    Follow @pukno
+                </a>
+                <a class="social-btn" href="https://x.com/pukno_ai" target="_blank" rel="noopener noreferrer"
+                    aria-label="Follow PUKNO on X">
+                    <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                    <span>Follow</span>
+                </a>
+                <a class="social-btn" href="https://www.instagram.com/pukno.ai" target="_blank"
+                    rel="noopener noreferrer" aria-label="Follow PUKNO on Instagram">
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    <span>Follow</span>
+                </a>
+            </div>
+            <div>© 2026 PUKNO</div>
+        </div>
+    </footer>
+    <script src="assets/knowledge.js"></script>
+</body>
+</html>

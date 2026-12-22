@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Google (Drive, Gmail, Calendar) with your own Google app — PUKNO</title>
+<meta name="description" content="Create your own Google Cloud project, choose what PUKNO may use and sign in with Google.">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem('pukno-theme') || ''; } catch {}
+</script>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:light dark; --page:light-dark(white,#090909); --ink:light-dark(#111,#fafafa); --muted:light-dark(#606065,#aaa); --line:light-dark(#dedee1,#343438); --soft:light-dark(#f6f6f7,#171719) }
+[data-theme=dark] { color-scheme:dark }
+[data-theme=light] { color-scheme:light }
+body { margin:auto; padding:0 5%; max-width:1370px; background:var(--page); color:var(--ink); font:16px/1.55 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif }
+a,button { color:inherit; font:inherit }
+a { text-underline-offset:4px }
+nav,.controls,.bar,.setting,.composer { display:flex; align-items:center; justify-content:space-between; gap:12px }
+nav { height:76px; border-bottom:1px solid var(--line); font-size:14px }
+nav a { text-decoration:none }
+nav b { font-size:22px; letter-spacing:-1px }
+header { padding:48px 0 24px }
+.kicker { font-size:12px; text-transform:uppercase; letter-spacing:.12em; font-weight:650; color:var(--muted) }
+h1,h2 { letter-spacing:-.045em; line-height:1.1 }
+h1 { font-size:clamp(36px,5vw,68px); margin:14px 0 24px }
+h1 span { color:var(--muted); font-weight:450 }
+h2 { font-size:30px; margin:34px 0 18px }
+p { max-width:75ch; color:var(--muted); margin:10px 0 }
+.needs { background:var(--soft); border-radius:16px; padding:18px 24px; margin-top:24px }
+.needs p { max-width:none; margin:3px 0 }
+button { cursor:pointer; border:0; background:none; padding:0 }
+.controls { margin:20px 0 16px; flex-wrap:wrap }
+.controls button { font-size:14px; padding:9px 18px; border-radius:24px; border:1px solid var(--line) }
+.controls [aria-pressed=true],#next { background:var(--ink); color:var(--page) }
+button:disabled { opacity:.4; cursor:default }
+#instruction { font-size:20px; letter-spacing:-.02em; margin:20px 0 4px }
+#hint { min-height:3.1em; max-width:none }
+#demo { margin-top:32px; border-top:1px solid var(--line); padding-top:24px }
+#window { --accent:#1effe2; --edge:#38383d; --sub:#aaaab1; border-radius:16px; background:#0c0c0e; color:#e1e1e1; overflow:hidden; font-size:14px; line-height:1.3; border:1px solid var(--edge); box-shadow:0 16px 42px #0002 }
+.chrome { display:flex; gap:8px; padding:14px 18px; border-bottom:1px solid var(--edge) }
+.chrome i { height:12px; width:12px; border-radius:50%; background:#ff6058 }
+.chrome i+i { background:#ffbd44 }
+.chrome i:last-child { background:#28c840 }
+.screen { display:flex; height:clamp(430px,60vh,650px) }
+.side { width:210px; flex:none; background:#151518; border-right:1px solid var(--edge); padding:14px; overflow:auto; font-size:13px }
+.side strong { display:block; font-size:20px; font-weight:500; margin:0 10px 12px }
+.side small { display:block; font-size:11px; color:var(--sub); margin:16px 10px 5px }
+.item,.input { display:flex; gap:10px; align-items:center; padding:0 10px; min-height:34px; border-radius:6px }
+.input { border:1px solid var(--edge); color:var(--sub); background:#101013 }
+.active { background:#1effe21b; color:var(--accent) }
+.workspace { flex:1; min-width:0; display:flex; flex-direction:column }
+.pane { padding:22px 28px; overflow:auto; flex:1 }
+.pane>div { max-width:784px; margin:auto }
+.title { font-size:26px }
+#window small,.note { color:var(--sub) }
+.note { font-size:13px; margin:4px 0 22px }
+.group,.composer,#card { background:#18181c; border:1px solid var(--edge); border-radius:8px }
+.group { margin-top:24px; padding:14px 16px }
+.setting { padding:12px 0; border-top:1px solid var(--edge); margin-top:8px }
+.setting>span { max-width:44%; font-size:13px; text-align:right }
+.bar { border-top:1px solid var(--edge); padding:14px 28px; font-size:13px }
+.action,.minor { display:inline-block; padding:8px 14px; border-radius:7px; background:var(--accent); color:#101619; font-size:13px }
+.minor { background:#303035; color:inherit }
+#window .target { position:relative; outline:2px solid var(--accent); outline-offset:3px; z-index:1; scroll-margin:24px }
+.target:after { content:attr(data-step); position:absolute; right:-10px; top:-14px; background:var(--accent); color:#051917; border-radius:50%; width:24px; line-height:24px; text-align:center; font-size:13px; font-weight:bold; box-shadow:0 0 0 3px #101013 }
+.mainMenu { display:flex; flex-direction:column }
+#gear { margin:auto auto 6px 6px; font-size:22px; padding:4px 10px }
+.chat { padding:24px; gap:20px; overflow:auto }
+.composer { padding:16px; margin-top:auto }
+#send { border-radius:50%; font-size:18px; padding:7px 13px }
+.reading { max-width:790px; margin:54px auto 80px }
+.reading section { margin-top:36px; border-top:1px solid var(--line) }
+summary { padding:15px 0; cursor:pointer; font-weight:600 }
+details+details { border-top:1px solid var(--line) }
+li { padding:5px 0 }
+[hidden] { display:none!important }
+#window small { display:block; font-size:12px; margin-top:3px }
+#window .success { color:#50c8aa }
+#window .dim { opacity:.5 }
+#window .group { margin:8px 0 16px; padding:8px 12px }
+#window .setting { border:0; margin:0; padding:8px 0 }
+#card { padding:12px; margin:8px 0; font-size:13px }
+#card>div,#card>small { margin-top:10px }
+#own { margin-top:6px; color:var(--accent) }
+#fields { margin-left:24px; max-width:420px }
+#fields .input { margin:6px 0; overflow-wrap:anywhere }
+#window .link { color:var(--accent) }
+.product { display:grid; grid-template-columns:110px 200px 1fr; gap:5px; align-items:center; padding:3px 0 }
+.product span:last-child { color:var(--sub); overflow-wrap:anywhere }
+#actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px }
+#account { overflow-wrap:anywhere }
+.switch { display:inline-block; padding:2px 3px 2px 18px; border-radius:16px; background:var(--accent); color:#101619 }
+@media(max-width:1020px) { .pane { padding:20px } .product { grid-template-columns:1fr 1.5fr } .product span:last-child { grid-column:2 } }
+@media(max-width:740px) {
+ header { padding-top:28px } .screen { height:480px } .side { display:none; width:100% }
+ .side:has(.target) { display:flex; flex-direction:column } .side:has(.target)+.workspace { display:none }
+ .controls button { padding:8px 12px } .bar { padding:16px } .chat { padding:18px }
+ #window .group,#card { padding:8px } #fields { margin-left:0 } .pane { padding:16px }
+ .product { grid-template-columns:1fr } .product span:last-child { grid-column:1 }
+}
+#api { margin:0 auto 36px }
+#api h2 { margin-top:12px }
+#demo { scroll-margin:16px }
+</style>
+</head>
+<body>
+<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a></nav>
+<main>
+<header>
+<div class="kicker">Connectors</div>
+<h1>Connect Google (Drive, Gmail, Calendar) with your own Google app</h1>
+<p>In PUKNO, choose <b>Use my own Google app</b>. This is the option supported in the current build. You’ll register an app in your own Google Cloud project so Google can ask what PUKNO may access. You don’t need to write code or install another app.</p>
+<div class="needs"><b>What you need</b><p>PUKNO on your Mac, an internet connection and a Google Account that can create a Google Cloud project. You can use your existing Google Account. A work or school account may need permission from an administrator.</p></div>
+<div class="needs"><b>Privacy</b><p>PUKNO connects directly to Google and keeps the client secret and sign-in tokens in your Mac’s Keychain. This guide uses read-only access. Choose only the services you need. Never paste your Google password, client secret or sign-in link into Chat or this page.</p></div>
+</header>
+<section class="reading" id="api">
+<div class="kicker">In Google Cloud</div>
+<h2>Create your own Google app</h2>
+<p>Already have a Desktop app client ID and secret, with your account added as a test user? <a href="#setup">Skip to PUKNO setup ↓</a></p>
+<ol>
+<li>Open <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Create a Project</a> and sign in. If this is your first visit to Google Cloud, follow the prompts to set up access. Give the project a name such as <b>PUKNO Personal</b>, choose a location if asked and click <b>Create</b>. Select that project at the top of the console. Keep it selected throughout.</li>
+<li>Open <a href="https://console.cloud.google.com/apis/library/browse?filter=category:gsuite" target="_blank" rel="noopener">APIs &amp; Services → Library</a>. Search for <b>Google Drive API</b>, open it and click <b>Enable</b>. Repeat for <b>Gmail API</b> and <b>Google Calendar API</b>. Skip any service you don’t want to connect.</li>
+<li>Go to <b>Google Auth platform → Branding</b>. Click <b>Get Started</b> if prompted. Enter an app name you’ll recognise when you sign in, such as <b>PUKNO Personal</b>, and choose your support email.</li>
+<li>For a personal Google Account, choose <b>External</b> under Audience. Enter your contact email, review the policy and finish creating the app. Leave it in <b>Testing</b>. You don’t need to publish it for this walkthrough.</li>
+<li>Open <b>Audience → Test users → Add users</b>. Enter the exact Google email address you’ll connect in PUKNO and click <b>Save</b>. This matters even if you created the project yourself.</li>
+<li>Under <b>Data Access → Add or Remove Scopes</b>, choose the permissions for the services you enabled. For this read-only setup, look for the endings <b>drive.readonly</b>, <b>gmail.readonly</b> and <b>calendar.readonly</b>. Click <b>Update</b>, then <b>Save</b>.</li>
+<li>Go to <b>Google Auth platform → Clients → Create Client</b>. For <b>Application type</b>, choose <b>Desktop app</b>, not Web application. Name the client <b>PUKNO Mac</b> and click <b>Create</b>.</li>
+<li>Keep the confirmation open. You’ll need the <b>Client ID</b> and <b>Client secret</b> from this same client. Copy the secret to a secure place such as a password manager before closing the window. Google may only show it once.</li>
+</ol>
+<p>Google’s instructions: <a href="https://developers.google.com/workspace/guides/create-project">Create a project</a> · <a href="https://developers.google.com/workspace/guides/enable-apis">Enable APIs</a> · <a href="https://developers.google.com/workspace/guides/configure-oauth-consent">Consent and test users</a> · <a href="https://developers.google.com/workspace/guides/create-credentials#desktop-app">Desktop app credentials</a> · <a href="https://support.google.com/cloud/answer/15549257?hl=en">Manage clients</a></p>
+</section>
+<h2 id="setup">Connect Google in PUKNO</h2>
+<p>Click <b>Connect</b> beside Google to reveal two options. The first, <b>Use PUKNO’s Google app (not available in this build)</b>, isn’t available yet. The second, <b>Use my own Google app</b>, is already selected. Leave it selected and scroll down inside the card to see the fields and permissions.</p>
+<section id="demo" hidden aria-label="Interactive walkthrough">
+<div class="controls"><div class="kicker">Preview only · enter your details in the Mac app</div><span id="count"></span></div>
+<div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
+<div id="window" aria-hidden="true">
+<div class="chrome"><i></i><i></i><i></i></div>
+<div class="screen">
+<div class="side mainMenu" id="menu">
+<strong>PUKNO</strong><div class="item" id="ask">Ask PUKNO</div><div class="item">Artifacts</div><div class="item">Skills</div><div class="item">Activity</div><div class="item">Timeline</div><div class="item">Search</div><div id="gear" title="Settings">⚙</div>
+</div>
+<div class="side" id="settings">
+<strong>Settings</strong><div class="input">Search settings</div>
+<small>APPLICATION</small><div class="item">General</div><div class="item">Themes</div><div class="item">PUKNO Orb</div>
+<small>INTELLIGENCE</small><div class="item">Models &amp; Providers</div><div class="item">Chat</div><div class="item">Voice</div><div class="item">Agents &amp; Skills</div><div class="item">Memory</div>
+<small>PRIVACY &amp; DATA</small><div class="item">Capture &amp; Privacy</div><div class="item">App Permissions</div><div class="item">Storage</div>
+<small>INTEGRATIONS</small><div class="item active" id="connections">Connections</div><div class="item">Web Search</div><small>ADVANCED</small><div class="item">Performance &amp; Limits</div>
+</div>
+<div class="workspace" id="config">
+<div class="pane"><div>
+<div class="title">Connections</div><div class="note">Manage connected accounts and external services.</div>
+<small>Read-only access when you ask. Credentials stay in your Mac’s Keychain; nothing goes through a PUKNO server. Changes here apply immediately.</small>
+<p class="success" id="notice">✓ Connected as alex@example.com · Drive, Gmail, Calendar　✕</p>
+<div>Connected accounts</div>
+<div class="group"><small id="empty">No accounts connected yet. Choose a service below to get started.</small>
+<div class="setting" id="account"><div>alex@example.com<small>Drive, Gmail, Calendar · own Google app · example-pukn… · never used</small><small class="success">● Connected</small></div><div><i class="switch">●</i> ⌄</div></div></div>
+<div id="heading">Available services</div>
+<div class="group">
+<div class="setting"><div>Google<small>Drive · Gmail · Calendar</small></div><span class="action" id="connect">Connect</span></div>
+<div id="card">Connect Google
+<div>○ Use PUKNO's Google app (not available in this build)<div id="own">◉ Use my own Google app</div></div>
+<div id="fields"><div class="input" id="client"></div><div class="input" id="secret"></div><small>The secret is stored in Keychain.　<span class="link">How to create one ↗</span></small></div>
+<div id="products">What PUKNO may use
+<div class="product" id="drive"><span>☑ Drive</span><span>see and download your files</span><span>drive.readonly</span></div>
+<div id="extras"><div class="product"><span>☐ Drive: can organise</span><span>create folders, move, rename and put files in the bin; asks you first every time unless you always allow it</span><span>drive</span></div>
+<div class="product"><span>☐ Drive: can create files</span><span>create new Docs, Sheets, Slides and text files (only files PUKNO creates); asks you first every time unless you always allow it</span><span>drive.file</span></div></div>
+<div id="read"><div class="product"><span>☑ Gmail</span><span>read your messages</span><span>gmail.readonly</span></div>
+<div class="product"><span>☑ Calendar</span><span>see your events</span><span>calendar.readonly</span></div></div></div>
+<small>Google warns &quot;this app isn't verified&quot; for your own app: that's expected. Continue to sign in.</small>
+<div id="waiting">◌ Waiting for you to finish in your browser… (up to 10 min)　<span class="link">Open again</span>　<span class="link">Copy link</span>
+<small>Opened in your default browser. To use another browser on this Mac, copy the link and paste it there; it works once, while this card waits.</small><small>Stay on this page until you finish: leaving Settings cancels the sign-in.</small></div>
+<div id="actions"><span class="minor">Cancel</span><span class="action" id="signin"></span></div></div>
+<div class="setting"><div>GitHub<small>Repositories · Issues · Pull requests</small></div><span class="action">Connect</span></div></div>
+<small>Coming later: Microsoft (Outlook, OneDrive, Calendar)</small>
+</div></div>
+<div class="bar"><span>No unsaved changes</span><span class="action">Save changes</span></div>
+</div>
+<div id="chat" class="workspace chat">
+<div><span class="minor" id="picker">qwen3-4b ⌄</span></div>
+<div class="composer"><span id="message"></span><span class="action" id="send" title="Send message">↑</span></div>
+</div>
+</div></div>
+<div class="controls"><button id="prev">← Back</button><button id="next">Next →</button></div>
+</section>
+<div class="reading">
+<section><h2>Step-by-step instructions</h2>
+<ol id="steps">
+<li data-target="gear">Click the <b>Settings</b> cog.<p>Look at the bottom of PUKNO’s main sidebar.</p></li>
+<li data-target="connections">Click <b>Connections</b>.<p>Look under INTEGRATIONS in the Settings sidebar.</p></li>
+<li data-target="connect">Click <b>Connect</b> beside Google.<p>Look under Available services, or Connect another account if you’ve already connected a service. The Connect Google card opens below the row.</p></li>
+<li data-target="own">Keep <b>Use my own Google app</b> selected.<p>This is the second option and the one supported in this build. The fields below are for the Desktop app you created in Google Cloud.</p></li>
+<li data-target="client">Paste your <b>Client ID</b> into the first field.<p>Copy it from Google Cloud and press ⌘V in PUKNO. It ends in .apps.googleusercontent.com. Don’t use the project ID or your email address.</p></li>
+<li data-target="secret">Paste the matching <b>Client secret</b>.<p>Use the second field. PUKNO hides the characters and stores the secret in Keychain when you start signing in.</p></li>
+<li data-target="drive">Review <b>Drive</b> under What PUKNO may use.<p>Leave it ticked to let PUKNO see and download your files. Untick it if you don’t want Drive access.</p></li>
+<li data-target="extras">Leave both extra Drive options unticked.<p>Drive: can organise requests full Drive access. Drive: can create files lets PUKNO create new files. Neither is needed for reading. Ticking either also selects Drive.</p></li>
+<li data-target="read">Review <b>Gmail</b> and <b>Calendar</b>.<p>Untick anything you don’t want PUKNO to read. Keep at least one service selected and check that you enabled its API in Google Cloud.</p></li>
+<li data-target="signin">Click <b>Sign in with Google ↗</b>.<p>PUKNO opens your default browser. Leave Settings open on this page or the sign-in will be cancelled.</p></li>
+<li data-target="waiting">Approve access in your browser.<p>Choose the account you added as a test user. Check the app name and permissions. If Google warns that the app isn’t verified, continue only if you recognise your own project and the access you chose.</p></li>
+<li data-target="account">Return to PUKNO and check <b>● Connected</b>.<p>Under Connected accounts, check your email address and the services Google granted. Changes apply immediately. You don’t need to click Save changes.</p></li>
+</ol></section>
+<p>To try the connection, open <b>Ask PUKNO</b> and ask about a service you connected. For example, “What’s on my Google Calendar tomorrow?”</p>
+<section><h2>Troubleshooting</h2>
+<details><summary>I can’t see the client ID or secret fields</summary><p>Click Connect beside Google. Check that the second option, Use my own Google app, is selected. Scroll inside Settings, below the two options. If you haven’t created the credentials yet, <a href="#api">start with Google Cloud</a>.</p></details>
+<details><summary>Google blocks access or says the app isn’t verified</summary><p>Check that you’re signing in with the address listed under Audience → Test users in the same project as the Desktop app. An unverified app warning can appear during testing. If you don’t recognise the app, stop. If your organisation blocks access, ask your administrator.</p></details>
+<details><summary>I’ve lost the secret or Google rejects the client</summary><p>Check the application type is Desktop app and both values belong to the same client. If the secret is no longer visible, follow <a href="https://support.google.com/cloud/answer/15549257?hl=en">Google’s client management instructions</a> to create a replacement. Paste the new details into PUKNO.</p></details>
+<details><summary>The browser didn’t open or the sign-in timed out</summary><p>Click <b>Open again</b> or use <b>Copy link</b> in another browser on this Mac. The link works once while PUKNO waits, for up to 10 minutes. If that time has passed, start the sign-in again.</p></details>
+<details><summary>A service is missing or stopped working after a week</summary><p>Check that the API is enabled and that Google granted the permission. External apps in Testing normally need <a href="https://developers.google.com/identity/protocols/oauth2#expiration">fresh authorisation after seven days</a> for these services. Expand your account in Connections and click <b>Sign in again</b>. Leave Client secret empty to keep the saved one.</p></details>
+<details><summary>How do I stop access?</summary><p>Turn off the switch beside your account to pause access. To remove it, expand the account, click <b>Disconnect…</b> and confirm <b>Disconnect</b>. If PUKNO couldn’t revoke access at Google, check <a href="https://myaccount.google.com/connections">your Google Account connections</a>.</p></details>
+</section>
+<section><h2>Next steps</h2><ul><li><a href="../models-providers/on-this-mac.html">Run AI on your Mac (no account needed)</a></li><li><a href="../web-search/search-providers.html">Set up web search (Brave Search, Tavily or Exa)</a></li><li><a href="../../../knowledge.html">Browse the Knowledge Base</a></li></ul></section>
+</div></main>
+<script>
+const byId = id => document.getElementById(id);
+const steps = [...byId("steps").children];
+let index = 0;
+function render() {
+    const step = steps[index];
+    const id = step.dataset.target;
+    const target = byId(id);
+    const reached = name => index >= steps.findIndex(item => item.dataset.target === name);
+    const chat = id === "gear";
+    const connected = id === "account";
+    const waiting = id === "waiting";
+    const open = reached("own") && !connected;
+    byId("demo").hidden = false;
+    byId("count").textContent = `Step ${index + 1} of ${steps.length}`;
+    byId("instruction").replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== "P").map(node => node.cloneNode(true)));
+    byId("hint").textContent = step.querySelector("p").textContent;
+    byId("prev").disabled = index === 0;
+    byId("next").textContent = index === steps.length - 1 ? "Start again" : "Next →";
+    byId("menu").hidden = !chat;
+    byId("settings").hidden = chat;
+    byId("config").hidden = chat;
+    byId("chat").hidden = !chat;
+    byId("card").hidden = !open;
+    byId("connect").classList.toggle("dim", open);
+    byId("client").textContent = open && reached("secret") ? "example-pukno.apps.googleusercontent.com" : "1234-abc.apps.googleusercontent.com";
+    byId("client").style.color = reached("secret") ? "inherit" : "";
+    byId("secret").textContent = reached("drive") && open && !waiting ? "••••••••••••" : "Client secret";
+    byId("waiting").hidden = !waiting;
+    byId("signin").textContent = waiting ? "Signing in…" : "Sign in with Google ↗";
+    byId("signin").classList.toggle("dim", waiting);
+    byId("empty").hidden = connected;
+    byId("notice").hidden = byId("account").hidden = !connected;
+    byId("heading").textContent = connected ? "Connect another account" : "Available services";
+    document.querySelector(".target")?.classList.remove("target");
+    target.classList.add("target");
+    target.dataset.step = index + 1;
+    const pane = document.querySelector(".pane");
+    const sidebar = byId("settings");
+    pane.scrollTop = sidebar.scrollTop = 0;
+    const container = sidebar.contains(target) ? sidebar : pane;
+    if (container.contains(target)) {
+        const box = target.getBoundingClientRect();
+        const offset = box.top - container.getBoundingClientRect().top;
+        const space = Math.max(20, container.clientHeight - box.height - 20);
+        container.scrollTop = Math.max(0, offset - Math.min(space, container.clientHeight / 3));
+    }
+}
+function move(delta) {
+    const count = document.querySelectorAll('#steps li:not([hidden])').length;
+    index = (index + delta + count) % count;
+    render();
+    if (byId('instruction').getBoundingClientRect().top < 0) {
+        byId('count').scrollIntoView({ block: 'start' });
+    }
+}
+byId('prev').onclick = () => move(-1);
+byId('next').onclick = () => move(1);
+render();
+</script>
+</body>
+</html>
