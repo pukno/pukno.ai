@@ -1,0 +1,81 @@
+.kb-home {
+    margin-left: auto;
+    font-size: 14px;
+}
+
+.kb {
+    width: min(1080px, 90%);
+    margin: auto;
+    padding: calc(var(--nav-height) + 5vw) 0 80px;
+}
+
+.kb-intro { text-align: center; margin-bottom: 60px; }
+.kb h1 {
+    font-size: clamp(38px, 6vw, 76px);
+    letter-spacing: -.055em;
+    line-height: 1.06;
+    margin: 18px 0 32px;
+}
+
+.kb-search:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 580px;
+    margin: auto;
+    padding: 0 22px;
+    background: var(--mono-subtle);
+    border: 1px solid var(--mono-border);
+    border-radius: 32px;
+    color: var(--mono-muted);
+}
+
+.kb-search:focus-within { outline: 2px solid var(--mono-ink); }
+.kb-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 18px 0;
+    color: var(--mono-ink);
+    background: transparent;
+    border: 0;
+    outline: none;
+}
+.kb-search input::placeholder { color: var(--mono-muted); }
+.kb h2, .kb h3 { font-size: 21px; letter-spacing: -.03em; margin: 0 0 18px; }
+.kb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+    align-items: start;
+    gap: 16px;
+}
+.kb article {
+    background: var(--mono-card);
+    border: 1px solid var(--mono-border);
+    border-radius: var(--r);
+}
+.kb-guide {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px;
+}
+.kb-group + .kb-group { margin-top: 40px; }
+.kb-guide h3 { margin: 0 0 10px; }
+.kb-guide p { margin: 0; color: var(--mono-muted); line-height: 1.5; }
+.kb-guide span {
+    background: var(--mono-button);
+    color: var(--mono-button-ink);
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.kb-guide:hover h3 { text-decoration: underline; }
+.kb-faq { display: block; text-align: center; margin-top: 40px; }
+.kb-faq:hover, .kb-home:hover { text-decoration: underline; }
+@media (max-width: 480px) {
+    .nav .navin { gap: 10px; padding: 0 14px; }
+    .kb-home { font-size: 12px; }
+}
