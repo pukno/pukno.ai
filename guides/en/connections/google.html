@@ -37,38 +37,6 @@ button:disabled { opacity:.4; cursor:default }
 #instruction { font-size:20px; letter-spacing:-.02em; margin:20px 0 4px }
 #hint { min-height:3.1em; max-width:none }
 #demo { margin-top:32px; border-top:1px solid var(--line); padding-top:24px }
-#window { --accent:#1effe2; --edge:#38383d; --sub:#aaaab1; border-radius:16px; background:#0c0c0e; color:#e1e1e1; overflow:hidden; font-size:14px; line-height:1.3; border:1px solid var(--edge); box-shadow:0 16px 42px #0002 }
-.chrome { display:flex; gap:8px; padding:14px 18px; border-bottom:1px solid var(--edge) }
-.chrome i { height:12px; width:12px; border-radius:50%; background:#ff6058 }
-.chrome i+i { background:#ffbd44 }
-.chrome i:last-child { background:#28c840 }
-.screen { display:flex; height:clamp(430px,60vh,650px) }
-.side { width:210px; flex:none; background:#151518; border-right:1px solid var(--edge); padding:14px; overflow:auto; font-size:13px }
-.side strong { display:block; font-size:20px; font-weight:500; margin:0 10px 12px }
-.side small { display:block; font-size:11px; color:var(--sub); margin:16px 10px 5px }
-.item,.input { display:flex; gap:10px; align-items:center; padding:0 10px; min-height:34px; border-radius:6px }
-.input { border:1px solid var(--edge); color:var(--sub); background:#101013 }
-.active { background:#1effe21b; color:var(--accent) }
-.workspace { flex:1; min-width:0; display:flex; flex-direction:column }
-.pane { padding:22px 28px; overflow:auto; flex:1 }
-.pane>div { max-width:784px; margin:auto }
-.title { font-size:26px }
-#window small,.note { color:var(--sub) }
-.note { font-size:13px; margin:4px 0 22px }
-.group,.composer,#card { background:#18181c; border:1px solid var(--edge); border-radius:8px }
-.group { margin-top:24px; padding:14px 16px }
-.setting { padding:12px 0; border-top:1px solid var(--edge); margin-top:8px }
-.setting>span { max-width:44%; font-size:13px; text-align:right }
-.bar { border-top:1px solid var(--edge); padding:14px 28px; font-size:13px }
-.action,.minor { display:inline-block; padding:8px 14px; border-radius:7px; background:var(--accent); color:#101619; font-size:13px }
-.minor { background:#303035; color:inherit }
-#window .target { position:relative; outline:2px solid var(--accent); outline-offset:3px; z-index:1; scroll-margin:24px }
-.target:after { content:attr(data-step); position:absolute; right:-10px; top:-14px; background:var(--accent); color:#051917; border-radius:50%; width:24px; line-height:24px; text-align:center; font-size:13px; font-weight:bold; box-shadow:0 0 0 3px #101013 }
-.mainMenu { display:flex; flex-direction:column }
-#gear { margin:auto auto 6px 6px; font-size:22px; padding:4px 10px }
-.chat { padding:24px; gap:20px; overflow:auto }
-.composer { padding:16px; margin-top:auto }
-#send { border-radius:50%; font-size:18px; padding:7px 13px }
 .reading { max-width:790px; margin:54px auto 80px }
 .reading section { margin-top:36px; border-top:1px solid var(--line) }
 summary { padding:15px 0; cursor:pointer; font-weight:600 }
@@ -104,7 +72,9 @@ li { padding:5px 0 }
 #demo { scroll-margin:16px }
 </style>
 <link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/product-demo.css">
 <link rel="stylesheet" href="../../../assets/guide.css">
+<link rel="stylesheet" href="../../../assets/guide-walkthrough.css">
 </head>
 <body>
 <nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
@@ -124,30 +94,16 @@ li { padding:5px 0 }
 <div class="controls"><span id="count"></span></div>
 <progress id="step-progress" aria-label="Walkthrough progress"></progress>
 <div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
-<div id="window" aria-hidden="true">
-<div class="chrome"><i></i><i></i><i></i></div>
-<div class="screen">
-<div class="side mainMenu" id="menu">
-<strong>PUKNO</strong><div class="item" id="ask">Ask PUKNO</div><div class="item">Artifacts</div><div class="item">Skills</div><div class="item">Activity</div><div class="item">Timeline</div><div class="item">Search</div><div id="gear" title="Settings">⚙</div>
-</div>
-<div class="side" id="settings">
-<strong>Settings</strong><div class="input">Search settings</div>
-<small>APPLICATION</small><div class="item">General</div><div class="item">Themes</div><div class="item">PUKNO Orb</div>
-<small>INTELLIGENCE</small><div class="item">Models &amp; Providers</div><div class="item">Chat</div><div class="item">Voice</div><div class="item">Agents &amp; Skills</div><div class="item">Memory</div>
-<small>PRIVACY &amp; DATA</small><div class="item">Capture &amp; Privacy</div><div class="item">App Permissions</div><div class="item">Storage</div>
-<small>INTEGRATIONS</small><div class="item active" id="connections">Connections</div><div class="item">Web Search</div><small>ADVANCED</small><div class="item">Performance &amp; Limits</div>
-</div>
-<div class="workspace" id="config">
-<div class="pane"><div>
-<div class="title">Connections</div><div class="note">Manage connected accounts and external services.</div>
+<template id="walkthrough-fields">
+<div class="note">Manage connected accounts and external services.</div>
 <small>Read-only access when you ask. Credentials stay in your Mac’s Keychain; nothing goes through a PUKNO server. Changes here apply immediately.</small>
 <p class="success" id="notice">✓ Connected as alex@example.com · Drive, Gmail, Calendar　✕</p>
 <div>Connected accounts</div>
-<div class="group"><small id="empty">No accounts connected yet. Choose a service below to get started.</small>
-<div class="setting" id="account"><div>alex@example.com<small>Drive, Gmail, Calendar · own Google app · example-pukn… · never used</small><small class="success">● Connected</small></div><div><i class="switch">●</i> ⌄</div></div></div>
+<div class="group ps-group"><small id="empty">No accounts connected yet. Choose a service below to get started.</small>
+<div class="setting ps-row" id="account"><div>alex@example.com<small>Drive, Gmail, Calendar · own Google app · example-pukn… · never used</small><small class="success">● Connected</small></div><div><i class="switch">●</i> ⌄</div></div></div>
 <div id="heading">Available services</div>
-<div class="group">
-<div class="setting"><div>Google<small>Drive · Gmail · Calendar</small></div><span class="action" id="connect">Connect</span></div>
+<div class="group ps-group">
+<div class="setting ps-row"><div>Google<small>Drive · Gmail · Calendar</small></div><span class="action" id="connect">Connect</span></div>
 <div id="card">Connect Google
 <div>○ Use PUKNO's Google app (not available in this build)<div id="own">◉ Use my own Google app</div></div>
 <div id="fields"><div class="input" id="client"></div><div class="input" id="secret"></div><small>The secret is stored in Keychain.　<span class="link">How to create one ↗</span></small></div>
@@ -155,22 +111,16 @@ li { padding:5px 0 }
 <div class="product" id="drive"><span>☑ Drive</span><span>see and download your files</span><span>drive.readonly</span></div>
 <div id="extras"><div class="product"><span>☐ Drive: can organise</span><span>create folders, move, rename and put files in the bin; asks you first every time unless you always allow it</span><span>drive</span></div>
 <div class="product"><span>☐ Drive: can create files</span><span>create new Docs, Sheets, Slides and text files (only files PUKNO creates); asks you first every time unless you always allow it</span><span>drive.file</span></div></div>
-<div id="read"><div class="product"><span>☑ Gmail</span><span>read your messages</span><span>gmail.readonly</span></div>
+<div id="read-scopes"><div class="product"><span>☑ Gmail</span><span>read your messages</span><span>gmail.readonly</span></div>
 <div class="product"><span>☑ Calendar</span><span>see your events</span><span>calendar.readonly</span></div></div></div>
 <small>Google warns &quot;this app isn't verified&quot; for your own app: that's expected. Continue to sign in.</small>
 <div id="waiting">◌ Waiting for you to finish in your browser… (up to 10 min)　<span class="link">Open again</span>　<span class="link">Copy link</span>
 <small>Opened in your default browser. To use another browser on this Mac, copy the link and paste it there; it works once, while this card waits.</small><small>Stay on this page until you finish: leaving Settings cancels the sign-in.</small></div>
 <div id="actions"><span class="minor">Cancel</span><span class="action" id="signin"></span></div></div>
-<div class="setting"><div>GitHub<small>Repositories · Issues · Pull requests</small></div><span class="action">Connect</span></div></div>
+<div class="setting ps-row"><div>GitHub<small>Repositories · Issues · Pull requests</small></div><span class="action">Connect</span></div></div>
 <small>Coming later: Microsoft (Outlook, OneDrive, Calendar)</small>
-</div></div>
-<div class="bar"><span>No unsaved changes</span><span class="action">Save changes</span></div>
-</div>
-<div id="chat" class="workspace chat">
-<div><span class="minor" id="picker">qwen3-4b ⌄</span></div>
-<div class="composer"><span id="message"></span><span class="action" id="send" title="Send message">↑</span></div>
-</div>
-</div></div>
+</template>
+<div id="window" class="product-demo" data-walkthrough="google" data-model="qwen3-4b ⌄" aria-hidden="true"></div>
 <div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 </section>
 <div class="guide-copy">
@@ -213,7 +163,7 @@ li { padding:5px 0 }
 <li data-target="secret">Paste the matching <b>Client secret</b>.<p>Use the second field. PUKNO hides the characters and stores the secret in Keychain when you start signing in.</p></li>
 <li data-target="drive">Review <b>Drive</b> under What PUKNO may use.<p>Leave it ticked to let PUKNO see and download your files. Untick it if you don’t want Drive access.</p></li>
 <li data-target="extras">Leave both extra Drive options unticked.<p>Drive: can organise requests full Drive access. Drive: can create files lets PUKNO create new files. Neither is needed for reading. Ticking either also selects Drive.</p></li>
-<li data-target="read">Review <b>Gmail</b> and <b>Calendar</b>.<p>Untick anything you don’t want PUKNO to read. Keep at least one service selected and check that you enabled its API in Google Cloud.</p></li>
+<li data-target="read-scopes">Review <b>Gmail</b> and <b>Calendar</b>.<p>Untick anything you don’t want PUKNO to read. Keep at least one service selected and check that you enabled its API in Google Cloud.</p></li>
 <li data-target="signin">Click <b>Sign in with Google ↗</b>.<p>PUKNO opens your default browser. Leave Settings open on this page or the sign-in will be cancelled.</p></li>
 <li data-target="waiting">Approve access in your browser.<p>Choose the account you added as a test user. Check the app name and permissions. If Google warns that the app isn’t verified, continue only if you recognise your own project and the access you chose.</p></li>
 <li data-target="account">Return to PUKNO and check <b>● Connected</b>.<p>Under Connected accounts, check your email address and the services Google granted. Changes apply immediately. You don’t need to click Save changes.</p></li>
@@ -231,6 +181,9 @@ li { padding:5px 0 }
 </section>
 <section class="related"><h2>Continue learning</h2><ul><li><a href="../models-providers/on-this-mac.html">Run AI on your Mac (no account needed)</a></li><li><a href="../web-search/search-providers.html">Set up web search (Brave Search, Tavily or Exa)</a></li><li><a href="../../../knowledge.html">Browse the Knowledge Base</a></li></ul></section>
 </div></main>
+<script src="../../../assets/product-settings.js"></script>
+<script src="../../../assets/guide-walkthrough.js"></script>
+<script src="../../../assets/product-demo.js"></script>
 <script>
 const byId = id => document.getElementById(id);
 const steps = [...byId("steps").children];
@@ -240,22 +193,9 @@ function render() {
     const id = step.dataset.target;
     const target = byId(id);
     const reached = name => index >= steps.findIndex(item => item.dataset.target === name);
-    const chat = id === "gear";
     const connected = id === "account";
     const waiting = id === "waiting";
     const open = reached("own") && !connected;
-    byId("demo").hidden = false;
-    byId("count").textContent = `Step ${index + 1} of ${steps.length}`;
-    byId('step-progress').max = steps.length;
-    byId('step-progress').value = index + 1;
-    byId("instruction").replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== "P").map(node => node.cloneNode(true)));
-    byId("hint").textContent = step.querySelector("p").textContent;
-    byId("prev").disabled = index === 0;
-    byId("next").textContent = index === steps.length - 1 ? "Start again" : "Next →";
-    byId("menu").hidden = !chat;
-    byId("settings").hidden = chat;
-    byId("config").hidden = chat;
-    byId("chat").hidden = !chat;
     byId("card").hidden = !open;
     byId("connect").classList.toggle("dim", open);
     byId("client").textContent = open && reached("secret") ? "example-pukno.apps.googleusercontent.com" : "1234-abc.apps.googleusercontent.com";
@@ -267,19 +207,7 @@ function render() {
     byId("empty").hidden = connected;
     byId("notice").hidden = byId("account").hidden = !connected;
     byId("heading").textContent = connected ? "Connect another account" : "Available services";
-    document.querySelector(".target")?.classList.remove("target");
-    target.classList.add("target");
-    target.dataset.step = index + 1;
-    const pane = document.querySelector(".pane");
-    const sidebar = byId("settings");
-    pane.scrollTop = sidebar.scrollTop = 0;
-    const container = sidebar.contains(target) ? sidebar : pane;
-    if (container.contains(target)) {
-        const box = target.getBoundingClientRect();
-        const offset = box.top - container.getBoundingClientRect().top;
-        const space = Math.max(20, container.clientHeight - box.height - 20);
-        container.scrollTop = Math.max(0, offset - Math.min(space, container.clientHeight / 3));
-    }
+    showGuideStep(steps, index, target);
 }
 function move(delta) {
     const count = document.querySelectorAll('#steps li:not([hidden])').length;

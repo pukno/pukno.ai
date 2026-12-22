@@ -1,4 +1,11 @@
 const guideDirectory = {
+    "install": {
+        "label": "Download and install",
+        "icon": "download",
+        "category": "Getting started",
+        "path": "guides/en/getting-started/install.html",
+        "title": "Download and install PUKNO"
+    },
     "getting-started": {
         "label": "Getting started",
         "icon": "rocket",

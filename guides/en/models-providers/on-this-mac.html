@@ -10,7 +10,9 @@ try { document.documentElement.dataset.theme = localStorage.getItem('pukno-theme
 </script>
 <style>
 * { box-sizing:border<link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/product-demo.css">
 <link rel="stylesheet" href="../../../assets/guide.css">
+<link rel="stylesheet" href="../../../assets/guide-walkthrough.css">
 </head></title></script>-box }
 :root { color-scheme:light dark; --page:light-dark(white,#090909); --ink:light-dark(#111,#fafafa); --muted:light-dark(#606065,#aaa); --line:light-dark(#dedee1,#343438); --soft:light-dark(#f6f6f7,#171719) }
 [data-theme=dark] { color-scheme:dark }
@@ -39,66 +41,17 @@ button:disabled { opacity:.4; cursor:default }
 #instruction { font-size:20px; letter-spacing:-.02em; margin:20px 0 4px }
 #hint { min-height:3.1em; max-width:none }
 #demo { margin-top:32px; border-top:1px solid var(--line); padding-top:24px }
-#window { --accent:#1effe2; --edge:#38383d; --sub:#aaaab1; border-radius:16px; background:#0c0c0e; color:#e1e1e1; overflow:hidden; font-size:14px; line-height:1.3; border:1px solid var(--edge); box-shadow:0 16px 42px #0002 }
-.chrome { display:flex; gap:8px; padding:14px 18px; border-bottom:1px solid var(--edge) }
-.chrome i { height:12px; width:12px; border-radius:50%; background:#ff6058 }
-.chrome i+i { background:#ffbd44 }
-.chrome i:last-child { background:#28c840 }
-.screen { display:flex; height:clamp(430px,60vh,650px) }
-.side { width:210px; flex:none; background:#151518; border-right:1px solid var(--edge); padding:14px; overflow:auto; font-size:13px }
-.side strong { display:block; font-size:20px; font-weight:500; margin:0 10px 12px }
-.side small { display:block; font-size:11px; color:var(--sub); margin:16px 10px 5px }
-.item,.input { display:flex; gap:10px; align-items:center; padding:0 10px; min-height:34px; border-radius:6px }
-.input { border:1px solid var(--edge); color:var(--sub); background:#101013 }
-.active { background:#1effe21b; color:var(--accent) }
-.workspace { flex:1; min-width:0; display:flex; flex-direction:column }
-.pane { padding:22px 28px; overflow:auto; flex:1 }
-.pane>div { max-width:784px; margin:auto }
-.title { font-size:26px }
-#window small,.note { color:var(--sub) }
-.note { font-size:13px; margin:4px 0 22px }
-.tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px }
-.tile,.group,.composer,#model { background:#18181c; border:1px solid var(--edge); border-radius:8px }
-.tile { display:flex; flex-direction:column; padding:10px 12px 10px 36px; position:relative; min-height:108px; text-align:left }
-.tile:before { content:''; width:12px; height:12px; border:1px solid #67676c; border-radius:50%; position:absolute; left:12px; top:12px }
-.selected,.backend { border:1px solid #1effe299; background:#1effe20f }
-.selected:before { border-color:var(--accent); background:radial-gradient(var(--accent) 3px,transparent 3.5px) }
-.tile small,.setting small { display:block; font-size:12px; margin-top:2px }
-.tile em { margin-top:auto; padding-top:5px; font:11px -apple-system,BlinkMacSystemFont,sans-serif; color:var(--sub) }
-.backend { border-radius:8px; padding:12px; margin-top:8px }
-.backend .tiles { grid-template-columns:1fr 1fr }
-.group { margin-top:24px; padding:14px 16px }
-.setting { padding:12px 0; border-top:1px solid var(--edge); margin-top:8px }
-.setting>span { max-width:44%; font-size:13px; text-align:right }
-.bar { border-top:1px solid var(--edge); padding:14px 28px; font-size:13px }
-.action,.minor { display:inline-block; padding:8px 14px; border-radius:7px; background:var(--accent); color:#101619; font-size:13px }
-.minor { background:#303035; color:inherit }
-#window .target { position:relative; outline:2px solid var(--accent); outline-offset:3px; z-index:1; scroll-margin:24px }
-.target:after { content:attr(data-step); position:absolute; right:-10px; top:-14px; background:var(--accent); color:#051917; border-radius:50%; width:24px; line-height:24px; text-align:center; font-size:13px; font-weight:bold; box-shadow:0 0 0 3px #101013 }
-.mainMenu { display:flex; flex-direction:column }
-#gear { margin:auto auto 6px 6px; font-size:22px; padding:4px 10px }
-.chat { padding:24px; gap:20px; overflow:auto }
-#model { padding:14px; max-width:400px; overflow-wrap:anywhere }
-.composer { padding:16px; margin-top:auto }
-#send { border-radius:50%; font-size:18px; padding:7px 13px }
 .reading { max-width:790px; margin:54px auto 80px }
 .reading section { margin-top:36px; border-top:1px solid var(--line) }
 summary { padding:15px 0; cursor:pointer; font-weight:600 }
 details+details { border-top:1px solid var(--line) }
 li { padding:5px 0 }
 [hidden] { display:none!important }
-@media(max-width:1020px) { .tiles { grid-template-columns:1fr 1fr } .pane { padding:20px } }
-@media(max-width:740px) {
- header { padding-top:28px } .screen { height:480px } .side { display:none; width:100% }
- .side:has(.target) { display:flex; flex-direction:column } .side:has(.target)+.workspace { display:none }
- .tile { padding:10px; font-size:13px } .tile:before { position:static; margin-bottom:6px } .backend { padding:8px }
- .setting { flex-direction:column; align-items:start } .setting>span { max-width:none; text-align:left }
- .controls button { padding:8px 12px } .bar { padding:16px } .chat { padding:18px }
-}
-@media(max-width:390px) { .tiles,.backend .tiles { grid-template-columns:1fr } .tile { min-height:90px } }
 </style>
 <link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/product-demo.css">
 <link rel="stylesheet" href="../../../assets/guide.css">
+<link rel="stylesheet" href="../../../assets/guide-walkthrough.css">
 </head>
 <body>
 <nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
@@ -118,55 +71,26 @@ li { padding:5px 0 }
 <div class="controls"><div><button data-mode="embedded">Embedded</button> <button data-mode="managed">Managed server</button></div><span id="count"></span></div>
 <progress id="step-progress" aria-label="Walkthrough progress"></progress>
 <div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
-<div id="window" aria-hidden="true">
-<div class="chrome"><i></i><i></i><i></i></div>
-<div class="screen">
-<div class="side mainMenu" id="menu">
-<strong>PUKNO</strong><div class="item" id="ask">Ask PUKNO</div><div class="item">Artifacts</div><div class="item">Skills</div><div class="item">Activity</div><div class="item">Timeline</div><div class="item">Search</div><div id="gear" title="Settings">⚙</div>
+<template id="walkthrough-fields">
+<div class="note">Choose where your AI runs and configure its connection.</div>
+
+<div class="group ps-group">Execution &amp; security
+<div class="setting ps-row"><div>Execution<small>Where the model runs.</small></div><span id="environment"></span></div>
+<div class="setting ps-row"><div>Requests go to<small>Where chat requests are sent.</small></div><span id="destination"></span></div>
+<div class="setting ps-row"><div>Configuration<small>Provider changes apply when you save; the chat pauses while the provider switches.</small></div><span id="status"></span></div>
 </div>
-<div class="side" id="settings">
-<strong>Settings</strong><div class="input">Search settings</div>
-<small>APPLICATION</small><div class="item">General</div><div class="item">Themes</div><div class="item">PUKNO Orb</div>
-<small>INTELLIGENCE</small><div class="item active" id="providers">Models &amp; Providers</div><div class="item">Chat</div><div class="item">Voice</div><div class="item">Agents &amp; Skills</div><div class="item">Memory</div>
-<small>PRIVACY &amp; DATA</small><div class="item">Capture &amp; Privacy</div><div class="item">App Permissions</div><div class="item">Storage</div>
-<small>INTEGRATIONS</small><div class="item">Connections</div><div class="item">Web Search</div><small>ADVANCED</small><div class="item">Performance &amp; Limits</div>
-</div>
-<div class="workspace" id="config">
-<div class="pane"><div>
-<div class="title">Models &amp; Providers</div><div class="note">Choose where your AI runs and configure its connection.</div>
-Provider
-<div class="tiles">
-<div class="tile selected" id="local">On this Mac<small>Run models on your device.</small><em>Local inference</em></div>
-<div class="tile">Confidential<small>Run AI in secure enclaves.</small><em>Attested infrastructure</em></div>
-<div class="tile">ChatGPT Plan<small>Connect your ChatGPT account Plus/Pro</small><em>Account connection</em></div>
-<div class="tile">API provider<small>Connect your preferred AI service.</small><em>Custom connection</em></div>
-</div>
-<div class="backend"><small>On this Mac · how to run</small><div class="tiles">
-<div class="tile" id="embedded">Embedded<small>Inside PUKNO</small><em>On this Mac</em></div>
-<div class="tile" id="managed">Managed server<small>Local server PUKNO runs</small><em>On this Mac</em></div>
-</div></div>
-<div class="group">Execution &amp; security
-<div class="setting"><div>Execution<small>Where the model runs.</small></div><span id="environment"></span></div>
-<div class="setting"><div>Requests go to<small>Where chat requests are sent.</small></div><span id="destination"></span></div>
-<div class="setting"><div>Configuration<small>Provider changes apply when you save; the chat pauses while the provider switches.</small></div><span id="status"></span></div>
-</div>
-<div class="group" id="server">Server configuration
-<div class="setting"><div>Port<small>The local port PUKNO's server listens on.</small></div><span class="input">1234</span></div>
-<div class="setting"><div>Startup timeout<small>Allow longer for large models: they download on first use.</small></div><span>━━●━━━━ 5 min</span></div></div>
-<div class="group"><span id="resources"></span>
-<div class="setting" id="execution"><div>Execution environment<small>The model runs inside PUKNO.</small></div><span>On this Mac</span></div>
-<div class="setting"><div>Model<small id="description"></small></div><span>Chosen in Chat</span></div>
-<div class="setting"><div>Context and limits<small>Context length, answer length and how the context is divided.</small></div><span class="minor">Performance &amp; Limits ›</span></div>
+<div class="group ps-group" id="server">Server configuration
+<div class="setting ps-row"><div>Port<small>The local port PUKNO's server listens on.</small></div><span class="input">1234</span></div>
+<div class="setting ps-row"><div>Startup timeout<small>Allow longer for large models: they download on first use.</small></div><span>━━●━━━━ 5 min</span></div></div>
+<div class="group ps-group"><span id="resources"></span>
+<div class="setting ps-row" id="execution"><div>Execution environment<small>The model runs inside PUKNO.</small></div><span>On this Mac</span></div>
+<div class="setting ps-row"><div>Model<small id="description"></small></div><span>Chosen in Chat</span></div>
+<div class="setting ps-row"><div>Context and limits<small>Context length, answer length and how the context is divided.</small></div><span class="minor">Performance &amp; Limits ›</span></div>
 </div><div id="advanced" class="note">▸ Advanced</div>
-</div></div>
-<div class="bar"><span id="dirty"></span><span id="save" class="action">Save changes</span></div>
-</div>
-<div id="chat" class="workspace chat">
-<div><span class="minor" id="picker"></span> <span id="start" class="minor" title="Start server">▶</span></div>
+<span id="start" class="minor" title="Start server">▶</span>
 <div id="model">Qwen3-1.7B · AFQ4<br><small>mistralrs-community/Qwen3-1.7B-UQFF</small></div>
-<div class="composer"><span id="message"></span><span class="action" id="send" title="Send message">↑</span></div>
-</div>
-</div></div>
+</template>
+<div id="window" class="product-demo" data-walkthrough="on-this-mac" data-model="" aria-hidden="true"></div>
 <div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 </section>
 <div class="guide-copy">
@@ -197,6 +121,7 @@ Provider
 <li data-target="start">For Managed server only, click <b>▶</b> if the server is stopped.<p>Wait for the server to start. You can stop it from Chat with the square stop control.</p></li>
 <li data-target="message">Type <b>What is 12 plus 7?</b><p>Wait for the model to finish loading before you type in the message box.</p></li>
 <li data-target="send">Click the up arrow to send your message.<p>Look for a reply in Chat. The answer should be 19. Once downloaded, the local model can answer without an internet connection.</p></li>
+<li data-target="reply">Check the reply in Chat.<p>PUKNO should answer 19. You can now try a question of your own in the Mac app.</p></li>
 </ol></section>
 <p>Most settings take effect after <b>Save changes</b>. For services that need credentials, <b>Save key</b> and <b>Remove</b> apply immediately. PUKNO keeps API keys and client secrets in your Mac’s Keychain, never in the settings file.</p>
 </div>
@@ -209,6 +134,9 @@ Provider
 </section>
 <section class="related"><h2>Continue learning</h2><ul><li><a href="local-server.html">Use LM Studio as a local model server</a></li><li><a href="tinfoil.html">Use Tinfoil confidential AI in PUKNO</a></li></ul></section>
 </div></main>
+<script src="../../../assets/product-settings.js"></script>
+<script src="../../../assets/guide-walkthrough.js"></script>
+<script src="../../../assets/product-demo.js"></script>
 <script>
 const byId = id => document.getElementById(id);
 const modes = document.querySelectorAll('[data-mode]');
@@ -221,21 +149,7 @@ function render() {
     const step = steps[index];
     const id = step.dataset.target === 'backend' ? mode : step.dataset.target;
     const target = byId(id);
-    const chat = byId('chat').contains(target) || id === 'gear';
-    const mainMenu = chat || id === 'ask';
     modes.forEach(button => button.setAttribute('aria-pressed', button.dataset.mode === mode));
-    byId('demo').hidden = false;
-    byId('count').textContent = `Step ${index + 1} of ${steps.length}`;
-    byId('step-progress').max = steps.length;
-    byId('step-progress').value = index + 1;
-    byId('instruction').replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== 'P').map(node => node.cloneNode(true)));
-    byId('hint').textContent = step.querySelector('p').textContent;
-    byId('prev').disabled = index === 0;
-    byId('next').textContent = index === steps.length - 1 ? 'Start again' : 'Next →';
-    byId('menu').hidden = !mainMenu;
-    byId('settings').hidden = mainMenu;
-    byId('config').hidden = chat;
-    byId('chat').hidden = !chat;
     byId('embedded').classList.toggle('selected', !managed);
     byId('managed').classList.toggle('selected', managed);
     byId('environment').textContent = managed ? 'On this Mac, local server run by PUKNO' : 'On this Mac, inside PUKNO';
@@ -246,20 +160,12 @@ function render() {
     byId('execution').hidden = managed;
     byId('resources').textContent = managed ? 'Model & resources' : 'Local execution';
     byId('description').textContent = managed ? 'PUKNO runs the server itself; nothing else needs to be installed. Pick the model and start or stop the server in Chat.' : 'Pick it in Chat; it downloads to the Hugging Face cache the first time you use it.';
-    const ready = id === 'message' || id === 'send';
+    const ready = id === 'message' || id === 'send' || id === 'reply';
     byId('model').hidden = id !== 'model';
     byId('picker').textContent = (ready || id === 'start' ? 'Qwen3-1.7B · AFQ4' : 'Select a model') + (id === 'model' ? ' ⌃' : ' ⌄');
     byId('start').hidden = id !== 'start';
     byId('message').textContent = id === 'send' ? 'What is 12 plus 7?' : ready ? 'Ask a question…' : 'Choose a model above to start…';
-    document.querySelector('.target')?.classList.remove('target');
-    target.classList.add('target');
-    target.dataset.step = index + 1;
-    const pane = document.querySelector('.pane');
-    pane.scrollTop = id === 'save' ? pane.scrollHeight : 0;
-    if (pane.contains(target)) {
-        const bottom = target.getBoundingClientRect().bottom - pane.getBoundingClientRect().bottom;
-        if (bottom > -20) pane.scrollTop += bottom + 20;
-    }
+    showGuideStep(steps, index, target);
 }
 modes.forEach(button => button.onclick = () => {
     mode = button.dataset.mode;

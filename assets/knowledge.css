@@ -17,7 +17,7 @@
 .kb-video,.kb-icon { position:relative; border-radius:14px; overflow:hidden; background:var(--mono-subtle); display:grid; place-items:center; aspect-ratio:16/9; width:100% }
 .kb-icon { font-size:36px; color:var(--mono-muted) }
 .kb-video img { width:100%; height:auto }
-.kb-video span { position:absolute; bottom:12px; left:12px; background:#000d; color:white }
+.kb-video span { position:absolute; bottom:12px; right:12px; background:#000d; color:white }
 .kb-video:hover span,.kb-guide:hover h3,.kb-home:hover,.kb-faq:hover { text-decoration:underline }
 .kb-faq { display:block; text-align:center; margin-top:40px }
 @media(min-width:1050px) {

@@ -156,8 +156,10 @@ function createProductSettings(root, panel, t, icon) {
             updateBar();
         }
     }
-    function open() {
+    function open(initialPage = 'general', initialValues = {}) {
         if (panel.firstElementChild) return;
+        page = initialPage;
+        Object.assign(draft, initialValues);
         const search = t('Search settings','Αναζήτηση ρυθμίσεων');
         panel.innerHTML = `<div class="ps-menu"><b>${t('Settings','Ρυθμίσεις')}</b><input type="search" class="ps-search" aria-label="${search}" placeholder="${search}"><div class="ps-nav"></div></div>
             <div class="ps-main"><div class="ps-notice">${t('Preview only · Sample settings. No changes to your Mac or accounts.','Προεπισκόπηση · Ενδεικτικές ρυθμίσεις. Δεν αλλάζει τίποτα στο Mac ή στους λογαριασμούς σου.')}</div>

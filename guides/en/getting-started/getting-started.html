@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Getting started with PUKNO — PUKNO</title>
-<meta name="description" content="Install PUKNO on your Mac, save your recovery key, grant permissions and prepare your first local AI model.">
+<meta name="description" content="Save your recovery key, grant permissions and prepare your first local AI model.">
 <script>
 try { document.documentElement.dataset.theme = localStorage.getItem('pukno-theme') || ''; } catch {}
 </script>
@@ -37,87 +37,28 @@ button:disabled { opacity:.4; cursor:default }
 #instruction { font-size:20px; letter-spacing:-.02em; margin:20px 0 4px }
 #hint { min-height:3.1em; max-width:none }
 
-#window { --accent:#1effe2; --edge:#38383d; --sub:#aaaab1; border-radius:16px; background:#0c0c0e; color:#e1e1e1; overflow:hidden; font-size:14px; line-height:1.3; border:1px solid var(--edge); box-shadow:0 16px 42px #0002 }
-.chrome { display:flex; gap:8px; padding:14px 18px; border-bottom:1px solid var(--edge) }
-.chrome i { height:12px; width:12px; border-radius:50%; background:#ff6058 }
-.chrome i+i { background:#ffbd44 }
-.chrome i:last-child { background:#28c840 }
-.screen { display:flex; height:clamp(430px,60vh,650px) }
-.side { width:210px; flex:none; background:#151518; border-right:1px solid var(--edge); padding:14px; overflow:auto; font-size:13px }
-.side strong { display:block; font-size:20px; font-weight:500; margin:0 10px 12px }
-.side small { display:block; font-size:11px; color:var(--sub); margin:16px 10px 5px }
-.item,.input { display:flex; gap:10px; align-items:center; padding:0 10px; min-height:34px; border-radius:6px }
-.input { border:1px solid var(--edge); color:var(--sub); background:#101013 }
-.active { background:#1effe21b; color:var(--accent) }
-.workspace { flex:1; min-width:0; display:flex; flex-direction:column }
-.pane { padding:22px 28px; overflow:auto; flex:1 }
-.pane>div { max-width:784px; margin:auto }
-.title { font-size:26px }
-#window small,.note { color:var(--sub) }
-.note { font-size:13px; margin:4px 0 22px }
-.tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px }
-.tile,.group,.composer,#model { background:#18181c; border:1px solid var(--edge); border-radius:8px }
-.tile { display:flex; flex-direction:column; padding:10px 12px 10px 36px; position:relative; min-height:108px; text-align:left }
-.tile:before { content:''; width:12px; height:12px; border:1px solid #67676c; border-radius:50%; position:absolute; left:12px; top:12px }
-.selected,.backend { border:1px solid #1effe299; background:#1effe20f }
-.selected:before { border-color:var(--accent); background:radial-gradient(var(--accent) 3px,transparent 3.5px) }
-.tile small,.setting small { display:block; font-size:12px; margin-top:2px }
-.tile em { margin-top:auto; padding-top:5px; font:11px -apple-system,BlinkMacSystemFont,sans-serif; color:var(--sub) }
-.backend { border-radius:8px; padding:12px; margin-top:8px }
-.backend .tiles { grid-template-columns:1fr 1fr }
-.group { margin-top:24px; padding:14px 16px }
-.setting { padding:12px 0; border-top:1px solid var(--edge); margin-top:8px }
-.setting>span { max-width:44%; font-size:13px; text-align:right }
-.bar { border-top:1px solid var(--edge); padding:14px 28px; font-size:13px }
-.action,.minor { display:inline-block; padding:8px 14px; border-radius:7px; background:var(--accent); color:#101619; font-size:13px }
-.minor { background:#303035; color:inherit }
-#window .target { position:relative; outline:2px solid var(--accent); outline-offset:3px; z-index:1; scroll-margin:24px }
-.target:after { content:attr(data-step); position:absolute; right:-10px; top:-14px; background:var(--accent); color:#051917; border-radius:50%; width:24px; line-height:24px; text-align:center; font-size:13px; font-weight:bold; box-shadow:0 0 0 3px #101013 }
-.mainMenu { display:flex; flex-direction:column }
-#gear { margin:auto auto 6px 6px; font-size:22px; padding:4px 10px }
-.chat { padding:24px; gap:20px; overflow:auto }
-#model { padding:14px; max-width:400px; overflow-wrap:anywhere }
-.composer { padding:16px; margin-top:auto }
-#send { border-radius:50%; font-size:18px; padding:7px 13px }
 .reading { max-width:790px; margin:54px auto 80px }
 .reading section { margin-top:36px; border-top:1px solid var(--line) }
 summary { padding:15px 0; cursor:pointer; font-weight:600 }
 details+details { border-top:1px solid var(--line) }
 li { padding:5px 0 }
 [hidden] { display:none!important }
-@media(max-width:1020px) { .tiles { grid-template-columns:1fr 1fr } .pane { padding:20px } }
-@media(max-width:740px) {
- header { padding-top:28px } .screen { height:480px } .side { display:none; width:100% }
- .side:has(.target) { display:flex; flex-direction:column } .side:has(.target)+.workspace { display:none }
- .tile { padding:10px; font-size:13px } .tile:before { position:static; margin-bottom:6px } .backend { padding:8px }
- .setting { flex-direction:column; align-items:start } .setting>span { max-width:none; text-align:left }
- .controls button { padding:8px 12px } .bar { padding:16px } .chat { padding:18px }
-}
-@media(max-width:390px) { .tiles,.backend .tiles { grid-template-columns:1fr } .tile { min-height:90px } }
 
-#window .page { width:100%; max-width:760px; margin:auto; display:grid; gap:16px; padding:8px 0 }
-#window .intro { max-width:460px }
-.page .note,.page .setting { margin:0 }
-.page .action,.page .minor { text-align:center }
 .page .bar { padding:16px 0; flex-wrap:wrap }
-.page .input { justify-content:space-between }
-.off { opacity:.45 }
 .good { color:#74e3aa }
-.rules div { padding:3px 0 }
-.rules div:before { content:'○  ' }
-.rules .good:before { content:'✓  ' }
 .themes span { padding:12px 6px; border-radius:8px; text-align:center; background:#252528; border:1px solid var(--edge) }
 .themes span:nth-child(even) { background:#eee; color:#141414 }
 .themes span:nth-child(n+3) { border-bottom:4px solid var(--accent) }
 .themes span:first-child { border-color:white }
 .page .setting>div { flex:1 }
 .page small { display:block; font-size:13px; margin-top:4px }
-.page .title { font-weight:650; font-size:30px }
 .page .group { margin:0 }
 .page .tiles { margin:0 }
 </style>
 <link rel="stylesheet" href="../../../assets/sidebar.css">
+<link rel="stylesheet" href="../../../assets/product-demo.css">
 <link rel="stylesheet" href="../../../assets/guide.css">
+<link rel="stylesheet" href="../../../assets/guide-walkthrough.css">
 </head>
 <body>
 <nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
@@ -125,7 +66,7 @@ li { padding:5px 0 }
 <header>
 <div class="kicker">Getting started</div>
 <h1>Getting started with PUKNO</h1>
-<p>Install PUKNO, protect what it remembers with a password and ask your first question. We’ll use a model that runs on your Mac, so you won’t need an AI account.</p>
+<p>Protect what it remembers with a password and ask your first question. We’ll use a model that runs on your Mac, so you won’t need an AI account.</p>
 </header>
 <div class="learning-modes" role="group" aria-label="Guide format" hidden>
 <a id="interactive" href="#interactive" aria-controls="demo">Interactive</a>
@@ -137,17 +78,8 @@ li { padding:5px 0 }
 <div class="controls"><span id="count"></span></div>
 <progress id="step-progress" aria-label="Walkthrough progress"></progress>
 <div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
-<div id="window" aria-hidden="true">
-<div class="chrome"><i></i><i></i><i></i></div>
-<div class="screen">
-<div class="pane">
-<div class="page intro">
-<div class="title">Create your password</div>
-<div class="note">It encrypts everything Pukno stores on this Mac. Choose one you'll remember: without it, only your recovery key can open your memory.</div>
-<div class="input" id="password"></div><div class="input" id="confirm"></div>
-<div class="rules"><div>At least 8 characters</div><div>Upper and lower case letters</div><div>A number</div><div>A symbol (e.g. !@#$)</div><div>Passwords match</div></div>
-<div class="action" id="create">Create password</div>
-</div>
+<template id="walkthrough-fields">
+<div class="ps-body onboarding">
 <div class="page intro">
 <div class="title">Save your recovery key</div>
 <div class="note">Export a plain-text file to a safe place away from this device. Anyone with this file can open your data.</div>
@@ -162,8 +94,8 @@ li { padding:5px 0 }
 <div class="page">
 <div>Step 1 of 2</div><div class="title">Set up permissions</div>
 <div class="note">Turn on both permissions to continue. On first setup, PUKNO will download any missing local AI models from Hugging Face next.</div>
-<div class="setting"><div><b>Accessibility</b><small>PUKNO reads window titles and notices when you switch windows to help you remember what you worked on.</small></div><span id="access"></span></div>
-<div class="setting"><div><b>Screen Recording</b><small>PUKNO occasionally takes screenshots of your active window to extract useful information. It never records video.</small></div><span id="screen"></span></div>
+<div class="setting ps-row"><div><b>Accessibility</b><small>PUKNO reads window titles and notices when you switch windows to help you remember what you worked on.</small></div><span id="access"></span></div>
+<div class="setting ps-row"><div><b>Screen Recording</b><small>PUKNO occasionally takes screenshots of your active window to extract useful information. It never records video.</small></div><span id="screen"></span></div>
 <div id="granted">Both permissions are granted. You’re ready to continue.</div>
 <div>Additional app permissions<small>macOS may ask to let PUKNO control individual apps, like Safari, to read details such as the active tab’s address. You can manage these requests under Privacy &amp; Security → Automation.</small></div>
 <div>You’re always in control<small>Turn off Memory or pause screenshots at any time from the menu bar without removing these permissions.</small></div>
@@ -172,30 +104,31 @@ li { padding:5px 0 }
 <div class="page">
 <div>Step 2 of 2</div><div class="title">Personalize PUKNO</div><div class="note">Make it yours. Change it anytime.</div>
 <b>Appearance</b>
-<div class="tiles themes" id="appearance"><span>Monochrome Dark</span><span>Monochrome Light</span><span>Original Dark</span><span>Original Light</span></div>
+<div class="tiles themes" id="theme-options"><span>Monochrome Dark</span><span>Monochrome Light</span><span>Original Dark</span><span>Original Light</span></div>
 <b>AI model</b>
 <div><span class="action" id="local">On this Mac</span> <span class="minor">Existing server</span></div>
-<div class="group">
-<div class="setting" id="vision"><div>◉ <b>LFM3 VL 2B</b>　Recommended<small>Everyday chat and screenshots</small></div><span>Size unavailable</span></div>
-<div class="setting"><div>○ <b>LFM3 1.7B</b><small>Fast, lightweight text chat</small></div><span>Size unavailable</span></div>
-<div class="setting"><div>○ <b>Gemma 4 E4B</b><small>Advanced reasoning and images</small></div><span>Size unavailable</span></div>
+<div class="group ps-group">
+<div class="setting ps-row" id="vision"><div>◉ <b>LFM3 VL 2B</b>　Recommended<small>Everyday chat and screenshots</small></div><span>Size unavailable</span></div>
+<div class="setting ps-row"><div>○ <b>LFM3 1.7B</b><small>Fast, lightweight text chat</small></div><span>Size unavailable</span></div>
+<div class="setting ps-row"><div>○ <b>Gemma 4 E4B</b><small>Advanced reasoning and images</small></div><span>Size unavailable</span></div>
 </div>
 <div>›　Advanced settings　 Recommended</div>
 <b>Preferences</b>
-<div class="setting" id="login">Launch PUKNO at login <span>☑</span></div>
+<div class="setting ps-row" id="login">Launch PUKNO at login <span>☑</span></div>
 <div class="note">Memory and screenshots start when setup finishes. You can pause either from the menu bar.</div>
 <div id="estimate">Estimated download　Size unavailable　⌄</div>
-<div id="progress"><div class="setting">Chat · LFM3 VL 2B · 4096 tokens <span id="chatState"></span></div><div class="setting">Semantic search <span id="searchState"></span></div></div>
+<div id="progress"><div class="setting ps-row">Chat · LFM3 VL 2B · 4096 tokens <span id="chatState"></span></div><div class="setting ps-row">Semantic search <span id="searchState"></span></div></div>
 <div class="bar">Quit PUKNO <span class="action" id="prepare"></span></div>
 </div>
 </div>
-</div></div>
+</template>
+<div id="window" class="product-demo" data-walkthrough="getting-started" data-model="" aria-hidden="true"></div>
 <div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 </section>
 <div class="guide-copy">
 <div class="needs"><b>Before you start</b>
 <ul class="requirements">
-<li>A compatible Mac and the PUKNO DMG file</li>
+<li>PUKNO installed on your Mac. <a href="install.html">Download and installation guide →</a></li>
 <li>An internet connection and space for the models</li>
 <li>A safe place away from this Mac for your recovery file, such as a secure removable drive</li>
 </ul>
@@ -203,13 +136,6 @@ li { padding:5px 0 }
 <p><b>Keep your recovery key private.</b> Only enter your password in the PUKNO app.</p>
 <div id="written">
 
-<h2>Install PUKNO on your Mac</h2>
-<ol>
-<li>Download the PUKNO DMG file.</li>
-<li>Open <b>Downloads</b> in Finder and double-click the <b>.dmg</b> file.</li>
-<li>Drag PUKNO onto the <b>Applications</b> folder in the window that opens. Wait for the copy to finish.</li>
-<li>Open <b>Applications</b> and double-click <b>PUKNO</b>.</li>
-</ol>
 <h2>Set up PUKNO for the first time</h2>
 <p><b>Privacy:</b> PUKNO keeps its encrypted memory on this Mac. When you finish setup, it starts reading window titles and taking occasional screenshots of the active window. It doesn’t record video. You can turn off Memory or pause screenshots from the menu bar.</p>
 <div class="reading">
@@ -226,7 +152,7 @@ li { padding:5px 0 }
 <li data-target="access">Beside <b>Accessibility</b>, click <b>Grant Access…</b>.<p>Follow the prompt to allow PUKNO to read window titles and notice window changes. If you see Open System Settings… instead, use that button. Already Granted? Move on.</p></li>
 <li data-target="screen">Beside <b>Screen Recording</b>, click <b>Open System Settings…</b>.<p>Allow PUKNO to take occasional screenshots of the active window, then return to PUKNO. Skip this if it already says Granted.</p></li>
 <li data-target="permissions">Check for <b>2 of 2 granted</b> and click <b>Continue</b>.<p>Both permissions are required. If you don’t want to grant them, choose Quit PUKNO instead.</p></li>
-<li data-target="appearance">Choose a theme under <b>Appearance</b>.<p>This example uses Monochrome Dark. You can change it later in Settings → Themes.</p></li>
+<li data-target="theme-options">Choose a theme under <b>Appearance</b>.<p>This example uses Monochrome Dark. You can change it later in Settings → Themes.</p></li>
 <li data-target="local">Under <b>AI model</b>, choose <b>On this Mac</b>.<p>Your Mac will answer your questions. Existing server is for people who already run a model server. Chat messages and relevant memories go to that server.</p></li>
 <li data-target="vision">Keep <b>LFM3 VL 2B</b>, marked <b>Recommended</b>.<p>It handles both text and screenshots. For lighter text chat, choose LFM3 1.7B. Leave Advanced settings at Recommended.</p></li>
 <li data-target="login">Choose whether to <b>Launch PUKNO at login</b>.<p>Leave this on to start PUKNO when you log in to your Mac. Turn it off if you prefer to open the app yourself.</p></li>
@@ -256,6 +182,9 @@ li { padding:5px 0 }
 <li><a href="../connections/google.html">Connect Google</a></li>
 </ul></section>
 </div></main>
+<script src="../../../assets/product-settings.js"></script>
+<script src="../../../assets/guide-walkthrough.js"></script>
+<script src="../../../assets/product-demo.js"></script>
 <script>
 const byId = id => document.getElementById(id);
 const steps = [...byId('steps').children];
@@ -265,14 +194,6 @@ function render() {
     const id = step.dataset.target;
     const target = byId(id);
     document.querySelectorAll('.page').forEach(page => page.hidden = !page.contains(target));
-    byId('demo').hidden = false;
-    byId('count').textContent = `Step ${index + 1} of ${steps.length}`;
-    byId('step-progress').max = steps.length;
-    byId('step-progress').value = index + 1;
-    byId('instruction').replaceChildren(...Array.from(step.childNodes).filter(node => node.nodeName !== 'P').map(node => node.cloneNode(true)));
-    byId('hint').textContent = step.querySelector('p').textContent;
-    byId('prev').disabled = index === 0;
-    byId('next').textContent = index === steps.length - 1 ? 'Start again' : 'Next →';
     byId('password').textContent = index ? '••••••••••••' : 'Password';
     byId('confirm').textContent = index > 1 ? '••••••••••••' : 'Confirm password';
     document.querySelectorAll('.rules div').forEach((rule, i) => rule.classList.toggle('good', index > (i === 4 ? 1 : 0)));
@@ -295,15 +216,7 @@ function render() {
     byId('searchState').textContent = index === 15 ? 'Waiting' : 'Ready';
     byId('prepare').textContent = index < 15 ? 'Download & Prepare' : index === 15 ? 'Preparing…' : 'Finish setup';
     byId('prepare').classList.toggle('off', index === 15);
-    document.querySelector('.target')?.classList.remove('target');
-    target.classList.add('target');
-    target.dataset.step = index + 1;
-    const pane = document.querySelector('.pane');
-    pane.scrollTop = 0;
-    if (pane.contains(target)) {
-        const bottom = target.getBoundingClientRect().bottom - pane.getBoundingClientRect().bottom;
-        if (bottom > -20) pane.scrollTop += bottom + 20;
-    }
+    showGuideStep(steps, index, target);
 }
 function move(delta) {
     const count = document.querySelectorAll('#steps li:not([hidden])').length;

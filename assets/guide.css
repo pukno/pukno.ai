@@ -1,5 +1,11 @@
 body { max-width:1240px; padding:0 clamp(16px,5vw,64px); overflow-wrap:anywhere }
-body > nav a:first-child { margin-right:auto }
+body > nav a:first-child { display:flex; align-items:center; gap:10px; margin-right:auto; flex:none }
+body > nav img { border-radius:10px }
+@media(max-width:380px) {
+    body > nav img { width:32px; height:32px; border-radius:8px }
+    body > nav b { font-size:18px }
+    body > nav a { font-size:12px }
+}
 .kb-sidebar {
     --mono-ink:var(--ink);
     --mono-muted:var(--muted);

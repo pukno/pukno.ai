@@ -45,7 +45,7 @@ const groups = Array.from(document.querySelectorAll('.kb-group'), group => {
             poster.className = 'kb-video';
             poster.href = guide.href + '#video';
             poster.setAttribute('aria-label', 'Watch video: ' + label);
-            poster.innerHTML = `<img src="assets/${id}-video.jpg" width="320" height="180" alt=""><span>▶ Watch video</span>`;
+            poster.innerHTML = `<img src="assets/${id}-video.jpg" width="1280" height="720" alt=""><span>▶ Watch video</span>`;
             card.prepend(poster);
         } else {
             const art = document.createElement('div');

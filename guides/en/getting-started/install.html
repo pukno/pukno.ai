@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download and install PUKNO — PUKNO</title>
+<meta name="description" content="Learn how to download the Mac disk image and install PUKNO in Applications.">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem('pukno-theme') || ''; } catch {}
+</script>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:light dark; --page:light-dark(white,#090909); --ink:light-dark(#111,#fafafa); --muted:light-dark(#606065,#aaa); --line:light-dark(#dedee1,#343438); --soft:light-dark(#f6f6f7,#171719) }
+[data-theme=dark] { color-scheme:dark }
+[data-theme=light] { color-scheme:light }
+body { margin:auto; padding:0 5%; max-width:1370px; background:var(--page); color:var(--ink); font:16px/1.55 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif }
+a,button { color:inherit; font:inherit }
+a { text-underline-offset:4px }
+nav,.controls,.bar,.setting,.composer { display:flex; align-items:center; justify-content:space-between; gap:12px }
+nav { height:76px; border-bottom:1px solid var(--line); font-size:14px }
+nav a { text-decoration:none }
+nav b { font-size:22px; letter-spacing:-1px }
+header { padding:48px 0 24px }
+.kicker { font-size:12px; text-transform:uppercase; letter-spacing:.12em; font-weight:650; color:var(--muted) }
+h1,h2 { letter-spacing:-.045em; line-height:1.1 }
+h1 { font-size:clamp(36px,5vw,68px); margin:14px 0 24px }
+h1 span { color:var(--muted); font-weight:450 }
+h2 { font-size:30px; margin:34px 0 18px }
+p { max-width:75ch; color:var(--muted); margin:10px 0 }
+.needs { background:var(--soft); border-radius:16px; padding:18px 24px; margin-top:24px }
+.needs p { max-width:none; margin:3px 0 }
+button { cursor:pointer; border:0; background:none; padding:0 }
+.controls { margin:20px 0 16px; flex-wrap:wrap }
+.controls button { font-size:14px; padding:9px 18px; border-radius:24px; border:1px solid var(--line) }
+.controls [aria-pressed=true],#next { background:var(--ink); color:var(--page) }
+button:disabled { opacity:.4; cursor:default }
+#instruction { font-size:20px; letter-spacing:-.02em; margin:20px 0 4px }
+#hint { min-height:3.1em; max-width:none }
+
+.reading { max-width:790px; margin:54px auto 80px }
+.reading section { margin-top:36px; border-top:1px solid var(--line) }
+summary { padding:15px 0; cursor:pointer; font-weight:600 }
+details+details { border-top:1px solid var(--line) }
+li { padding:5px 0 }
+[hidden] { display:none!important }
+
+</style>
+<link rel="stylesheet" href="../../../assets/sidebar.css">
+
+<link rel="stylesheet" href="../../../assets/product-demo.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
+<link rel="stylesheet" href="../../../assets/guide-walkthrough.css">
+<link rel="stylesheet" href="../../../assets/installer.css">
+</head>
+<body>
+<nav><a href="../../../index.html"><b>PUKNO</b></a><a href="../../../knowledge.html">← Knowledge Base</a><button id="appearance" hidden type="button"></button></nav>
+<main>
+<header>
+<div class="kicker">Getting started</div>
+<h1>Download and install PUKNO</h1>
+<p>Practice installing PUKNO on your Mac. This walkthrough won’t download files or make changes to your Mac.</p>
+</header>
+<div class="learning-modes" role="group" aria-label="Guide format" hidden>
+<a id="interactive" href="#interactive" aria-controls="demo">Interactive</a>
+<a id="video" href="#video" aria-controls="watch" hidden>▶ Video</a>
+<a id="read" href="#read" aria-controls="written">Read guide</a>
+</div>
+<section id="watch" aria-label="Video walkthrough" hidden></section>
+<section id="demo" hidden aria-label="Interactive walkthrough">
+<div class="controls"><span id="count"></span></div>
+<progress id="step-progress" aria-label="Walkthrough progress"></progress>
+<div aria-live="polite"><div id="instruction"></div><p id="hint"></p></div>
+<div id="window" class="desktop" aria-hidden="true">
+<div class="menubar"><b id="app-name">Safari</b>　File　Edit　View　Go <span><img id="tray-icon" src="../../../assets/installer-icon.png" alt="" hidden> 10:42</span></div>
+<div class="mac-window">
+<div class="toolbar"><i></i><i></i><i></i><b id="caption"></b></div>
+<div class="scene browser">
+<img src="../../../assets/installer-icon.png" alt="">
+<strong>Download PUKNO for Mac</strong>
+<span>Private beta · Get a link by email</span>
+<span id="download" class="pill">Download ↗</span>
+</div>
+<div class="scene finder" hidden>
+<div class="folders">Favorites<br>AirDrop<br>Recents<br>Applications<br>Desktop<br>Documents<b>Downloads</b></div>
+<div class="files">Name<hr><div id="disk">💿　PUKNO.dmg</div></div>
+</div>
+<div class="scene image" hidden>
+<div id="package" class="file"><img draggable="false" src="../../../assets/installer-icon.png" alt="">PUKNO</div>
+<div id="destination" class="file"><i class="folder">A</i>Applications</div>
+</div>
+<div class="scene copying" hidden>
+<img src="../../../assets/installer-icon.png" alt="">
+<b>Copying “PUKNO” to “Applications”</b>
+<div id="copy-bar"></div><span id="copy-label">Copying…</span>
+</div>
+<div class="scene finder" hidden>
+<div class="folders">Favorites<br>AirDrop<br>Recents<b>Applications</b>Desktop<br>Documents<br>Downloads</div>
+<div class="apps"><div class="file">📅<small>Calendar</small></div><div class="file">📝<small>Notes</small></div><div id="installed" class="file"><img src="../../../assets/installer-icon.png" alt="">PUKNO</div><div class="file">⚙️<small>Settings</small></div></div>
+</div>
+<div class="scene confirmation" hidden>
+<img src="../../../assets/installer-icon.png" alt="">
+<b>“PUKNO” is an app downloaded from the Internet. Are you sure you want to open it?</b>
+<div>Cancel　　 <span id="open" class="pill">Open</span></div>
+</div>
+<template id="walkthrough-fields"><div class="ps-body onboarding"></div></template>
+<div class="scene launch product-demo" id="complete" data-walkthrough="getting-started" hidden></div>
+</div>
+<div class="dock">🧭　📁　📝　📅　⚙️<img id="dock-icon" src="../../../assets/installer-icon.png" alt="" hidden></div>
+</div>
+<div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+<a id="continue-setup" href="getting-started.html" hidden>Continue to Getting started with PUKNO →</a>
+</section>
+<div class="guide-copy">
+<div class="needs"><b>Before you start</b>
+<ul class="requirements"><li>A compatible Mac. The first releases focus on Apple silicon.</li><li>Internet access and enough free space for the app and your models.</li></ul>
+<a href="../../../index.html#notify">Request your private beta download link ↗</a></div>
+<div id="written"><h2>Install PUKNO on your Mac</h2>
+<ol id="steps">
+<li data-target="download">Request the Mac download.<p>On pukno.ai, choose Download and enter your email. Use the private beta link you receive to download the disk image.</p></li>
+<li data-target="disk">Open the downloaded disk image.<p>In Finder, open Downloads and double-click the PUKNO .dmg file. Its name may include a version number.</p></li>
+<li data-target="package">Drag PUKNO into Applications.<p>Drag the PUKNO icon onto the Applications folder. In this example you can also tap the icon or choose Next.</p></li>
+<li data-target="copy-bar">Wait for the copy to finish.<p>When copying finishes, click the eject symbol next to the PUKNO disk under Locations in Finder.</p></li>
+<li data-target="installed">Launch the installed copy.<p>Open Applications in Finder and double-click PUKNO. Use the copy in Applications, not the disk image.</p></li>
+<li data-target="open">Confirm the first launch if prompted.<p>If macOS asks whether to open the downloaded app, choose Open only if it came from the official PUKNO download. If no prompt appears, continue.</p></li>
+<li data-target="complete">Start setting up PUKNO.<p>On a fresh installation, look for Create your password. Enter your password only in the Mac app.</p></li>
+</ol></div>
+<section><h2>Troubleshooting</h2>
+<details><summary>Where is the download?</summary><p>Check your browser’s downloads list and choose Show in Finder. If you haven’t received the beta link, check your spam folder.</p></details>
+<details><summary>What if macOS blocks the app?</summary><p>Don’t bypass a security warning. Confirm the download source and Mac compatibility. If the warning persists, contact PUKNO support with the exact message.</p></details>
+<details><summary>Can I delete the DMG?</summary><p>Yes. Once PUKNO opens from Applications, eject the mounted disk and move the downloaded .dmg file to the Trash.</p></details>
+<details><summary>How do I update PUKNO?</summary><p>Follow the instructions for your latest private beta release. Quit PUKNO before replacing an installed copy.</p></details></section>
+<section class="related"><h2>Continue learning</h2><ul><li><a href="getting-started.html">Getting started with PUKNO</a></li></ul></section>
+</div></main>
+<script src="../../../assets/guide-walkthrough.js"></script>
+<script src="../../../assets/product-settings.js"></script>
+<script src="../../../assets/product-demo.js"></script>
+<script src="../../../assets/installer.js"></script>
+<script src="../../../assets/guide-videos.js"></script>
+<script src="../../../assets/guide-directory.js"></script>
+<script src="../../../assets/guide.js"></script>
+</body></html>

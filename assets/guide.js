@@ -47,9 +47,13 @@
 (() => {
     const root = document.documentElement;
     const appearance = document.getElementById('appearance');
+    const logo = new Image(40, 40);
+    logo.alt = '';
+    document.querySelector('body > nav a:first-child').prepend(logo);
     const system = matchMedia('(prefers-color-scheme: dark)');
     function updateAppearance() {
         const dark = root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+        logo.src = dark ? '../../../assets/pukno-logo-darkmode.JPG' : '../../../assets/pukno-logo-lightmode.JPG';
         appearance.textContent = dark ? '☼' : '☾';
         appearance.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
         appearance.setAttribute('aria-label', appearance.title);
