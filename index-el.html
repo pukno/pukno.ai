@@ -51,13 +51,13 @@
                     src="assets/pukno-logo-darkmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG" data-light-src="assets/pukno-logo-lightmode.JPG"
                     alt="Λογότυπο PUKNO">PUKNO</a>
             <nav class="links" aria-label="Κύρια πλοήγηση">
-                <a href="#technology" data-nav-link>Τεχνολογία</a>
                 <a href="#product" data-nav-link>Προϊόν</a>
+                <a href="#technology" data-nav-link>Τεχνολογία</a>
                 <a href="#privacy" data-nav-link>Ιδιωτικότητα</a>
                 <a href="#future" data-nav-link>Οδικός χάρτης</a>
                 <a href="#faq" data-nav-link>Συχνές ερωτήσεις</a>
             </nav>
-            <a class="pill" href="#notify" aria-haspopup="dialog">Ζήτησε πρόσβαση</a>
+            <a class="pill" href="#notify" aria-haspopup="dialog">Λήψη</a>
             <a class="language-toggle" href="index.html" hreflang="en" aria-label="Αλλαγή σε αγγλικά"
                 title="Αλλαγή σε αγγλικά"><span lang="en">EN</span><span aria-hidden="true">/</span><span lang="el"
                     class="is-current">ΕΛ</span></a>
@@ -77,14 +77,18 @@
             </button>
         </div>
         <nav class="mobile-menu" id="mobile-navigation" aria-label="Πλοήγηση για κινητά" hidden>
-            <a href="#technology" data-nav-link>Τεχνολογία</a>
             <a href="#product" data-nav-link>Προϊόν</a>
+            <a href="#technology" data-nav-link>Τεχνολογία</a>
             <a href="#privacy" data-nav-link>Ιδιωτικότητα</a>
             <a href="#future" data-nav-link>Οδικός χάρτης</a>
             <a href="#faq" data-nav-link>Συχνές ερωτήσεις</a>
         </nav>
     </header>
     <main id="top">
+        <section id="product" aria-label="Διαδραστική επίδειξη του PUKNO">
+            <div class="product-demo"></div>
+        </section>
+
         <section class="platform-hero" aria-labelledby="platform-hero-title">
             <div class="eyebrow">
                 Τοπικά • Ιδιωτικά • Κρυπτογραφημένα
@@ -93,8 +97,8 @@
             <p class="hero-tagline">Μόνο για σένα</p>
             <p class="hero-lead">Μια πλατφόρμα προσωπικής νοημοσύνης που δίνει προτεραιότητα στην τοπική επεξεργασία και συνδυάζει προσωπική και διαρκή μνήμη. Η επεξεργασία γίνεται τοπικά ή μέσω Confidential Compute.</p>
             <div class="actions">
-                <a class="btn primary" href="#notify" aria-haspopup="dialog">Ζήτησε πρόσβαση <span aria-hidden="true">↗</span></a>
-                <a class="btn secondary" href="#product">Εξερεύνησε το PUKNO <span aria-hidden="true">↓</span></a>
+                <a class="btn primary" href="#notify" aria-haspopup="dialog">Λήψη <span aria-hidden="true">↗</span></a>
+                <a class="btn secondary" href="#product">Εξερεύνησε το PUKNO <span aria-hidden="true">↑</span></a>
             </div>
             <div class="orbit" role="group" aria-label="Πέντε δυνατότητες του PUKNO">
                 <svg class="orbit-lines" viewBox="0 0 1000 370" preserveAspectRatio="none" aria-hidden="true">
@@ -374,16 +378,6 @@
             </section>
         </section>
 
-        <section class="section dark today" id="product" aria-labelledby="today-heading">
-            <div class="container">
-                <div class="today-intro">
-                    <div class="eyebrow numbered-eyebrow reveal">02 / Το προϊόν</div>
-                    <h2 class="display section-heading reveal" id="today-heading">Οι γνώσεις σου, συνδεδεμένες.</h2>
-                    <p class="lead reveal">Από όσα διαβάζεις μέχρι τα έργα στα οποία δουλεύεις, το PUKNO μετατρέπει την καθημερινή σου δραστηριότητα σε μια προσωπική μνήμη που μπορείς να εξερευνήσεις, να αναζητήσεις πληροφορίες μέσα της και να κάνεις ερωτήσεις για όσα περιέχει.</p>
-                </div>
-                <div class="product-demo"></div>
-            </div>
-        </section>
 
 
 
@@ -510,7 +504,7 @@
                     <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-2-0" aria-expanded="false" aria-controls="faq-answer-2-0">Θα συγχρονίζεται η μνήμη μου μεταξύ συσκευών;<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-2-0" role="region" aria-labelledby="faq-question-2-0" inert><div><p>Το PUKNO Sync είναι στα σχέδιά μας και δεν διατίθεται ακόμη. Σχεδιάζεται για να συνδέει τη μνήμη σου μεταξύ συσκευών με κρυπτογράφηση από άκρο σε άκρο, ώστε μόνο οι εξουσιοδοτημένες συσκευές σου να μπορούν να τη διαβάσουν.</p></div></div></article>
                     <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-2-1" aria-expanded="false" aria-controls="faq-answer-2-1">Μπορεί το PUKNO να ενεργεί για λογαριασμό μου;<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-2-1" role="region" aria-labelledby="faq-question-2-1" inert><div><p>Όχι ακόμη. Σήμερα, τα agents μπορούν να διαβάζουν την τοπική σου μνήμη και να ανακτούν πλαίσιο, αλλά όχι να αλλάζουν δεδομένα ή να εκτελούν ενέργειες. Ο συντονισμός πολλαπλών agents και η εκτέλεση εργασιών είναι στα σχέδιά μας.</p></div></div></article>
                 </div>
-                <div class="faq-cta"><div><h3>Θέλεις να δοκιμάσεις το PUKNO;</h3><p>Δήλωσε ενδιαφέρον για πρώιμη πρόσβαση και βοήθησε να διαμορφώσουμε τη συνέχεια.</p></div><a class="pill" href="#notify" aria-haspopup="dialog">Ζήτησε πρόσβαση</a></div>
+                <div class="faq-cta"><div><h3>Θέλεις να δοκιμάσεις το PUKNO;</h3><p>Λάβε τον σύνδεσμο λήψης της ιδιωτικής beta μέσω email.</p></div><a class="pill" href="#notify" aria-haspopup="dialog">Λήψη</a></div>
             </div>
         </section>
 
@@ -667,7 +661,7 @@
                 <p class="lead">Εξατομικευμένη νοημοσύνη, μόνο για τα δικά σου μάτια.</p>
                 <a class="btn primary notify-trigger" href="#notify" aria-haspopup="dialog">
                     <i class="fa-brands fa-apple" aria-hidden="true"></i>
-                    Ζήτησε πρόσβαση
+                    Λήψη
                 </a>
                 <p class="cta-note">Ιδιωτικό από τον σχεδιασμό. Φτιαγμένο για Mac.</p>
             </div>
@@ -702,16 +696,15 @@
             <a class="notify-modal-close" href="#early" aria-label="Κλείσιμο φόρμας ενημέρωσης">✕</a>
 
             <div class="notify-modal-head">
-                <h3 id="notify-title" class="notify-modal-title">Ενημερώσου πρώτος</h3>
-                <p id="notify-description" class="notify-modal-sub">Άφησε το email σου και θα σε ενημερώσουμε μόλις
-                    είναι έτοιμο.</p>
+                <h3 id="notify-title" class="notify-modal-title">Λήψη του PUKNO για Mac</h3>
+                <p id="notify-description" class="notify-modal-sub">Το PUKNO διατίθεται σε ιδιωτική έκδοση beta. Συμπλήρωσε το email σου παρακάτω και θα σου στείλουμε τον σύνδεσμο λήψης.</p>
             </div>
 
             <div class="notify-modal-body">
                 <iframe
                     data-tally-src="https://tally.so/embed/vGekoA?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
                     loading="lazy" width="100%" height="170" frameborder="0" marginheight="0" marginwidth="0"
-                    title="Φόρμα ενημέρωσης για πρώιμη πρόσβαση στο PUKNO"></iframe>
+                    title="Αίτηση λήψης της ιδιωτικής beta του PUKNO"></iframe>
             </div>
         </div>
     </div>
@@ -747,6 +740,7 @@
     <script src="assets/site.js"></script>
     <script async defer src="https://buttons.github.io/buttons.js"></script>
 
+    <script src="assets/product-settings.js" defer></script>
     <script src="assets/product-demo.js" defer></script>
 </body>
 

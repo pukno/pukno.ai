@@ -22,6 +22,21 @@ SOFTWARE.
 */
 {
 const icons = {
+    "palette": "<path d=\"M8 5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m4 3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M5.5 7a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m.5 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3\"/>\n  <path d=\"M16 8c0 3.15-1.866 2.585-3.567 2.07C11.42 9.763 10.465 9.473 10 10c-.603.683-.475 1.819-.351 2.92C9.826 14.495 9.996 16 8 16a8 8 0 1 1 8-8m-8 7c.611 0 .654-.171.655-.176.078-.146.124-.464.07-1.119-.014-.168-.037-.37-.061-.591-.052-.464-.112-1.005-.118-1.462-.01-.707.083-1.61.704-2.314.369-.417.845-.578 1.272-.618.404-.038.812.026 1.16.104.343.077.702.186 1.025.284l.028.008c.346.105.658.199.953.266.653.148.904.083.991.024C14.717 9.38 15 9.161 15 8a7 7 0 1 0-7 7\"/>",
+    "record-circle": "<path d=\"M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16\"/>\n  <path d=\"M11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0\"/>",
+    "robot": "<path d=\"M6 12.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5M3 8.062C3 6.76 4.235 5.765 5.53 5.886a26.6 26.6 0 0 0 4.94 0C11.765 5.765 13 6.76 13 8.062v1.157a.93.93 0 0 1-.765.935c-.845.147-2.34.346-4.235.346s-3.39-.2-4.235-.346A.93.93 0 0 1 3 9.219zm4.542-.827a.25.25 0 0 0-.217.068l-.92.9a25 25 0 0 1-1.871-.183.25.25 0 0 0-.068.495c.55.076 1.232.149 2.02.193a.25.25 0 0 0 .189-.071l.754-.736.847 1.71a.25.25 0 0 0 .404.062l.932-.97a25 25 0 0 0 1.922-.188.25.25 0 0 0-.068-.495c-.538.074-1.207.145-1.98.189a.25.25 0 0 0-.166.076l-.754.785-.842-1.7a.25.25 0 0 0-.182-.135\"/>\n  <path d=\"M8.5 1.866a1 1 0 1 0-1 0V3h-2A4.5 4.5 0 0 0 1 7.5V8a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1v-.5A4.5 4.5 0 0 0 10.5 3h-2zM14 7.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5A3.5 3.5 0 0 1 5.5 4h5A3.5 3.5 0 0 1 14 7.5\"/>",
+    "journal-bookmark": "<path fill-rule=\"evenodd\" d=\"M6 8V1h1v6.117L8.743 6.07a.5.5 0 0 1 .514 0L11 7.117V1h1v7a.5.5 0 0 1-.757.429L9 7.083 6.757 8.43A.5.5 0 0 1 6 8\"/>\n  <path d=\"M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2\"/>\n  <path d=\"M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z\"/>",
+    "shield-lock": "<path d=\"M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56\"/>\n  <path d=\"M9.5 6.5a1.5 1.5 0 0 1-1 1.415l.385 1.99a.5.5 0 0 1-.491.595h-.788a.5.5 0 0 1-.49-.595l.384-1.99a1.5 1.5 0 1 1 2-1.415\"/>",
+    "database": "<path d=\"M4.318 2.687C5.234 2.271 6.536 2 8 2s2.766.27 3.682.687C12.644 3.125 13 3.627 13 4c0 .374-.356.875-1.318 1.313C10.766 5.729 9.464 6 8 6s-2.766-.27-3.682-.687C3.356 4.875 3 4.373 3 4c0-.374.356-.875 1.318-1.313M13 5.698V7c0 .374-.356.875-1.318 1.313C10.766 8.729 9.464 9 8 9s-2.766-.27-3.682-.687C3.356 7.875 3 7.373 3 7V5.698c.271.202.58.378.904.525C4.978 6.711 6.427 7 8 7s3.022-.289 4.096-.777A5 5 0 0 0 13 5.698M14 4c0-1.007-.875-1.755-1.904-2.223C11.022 1.289 9.573 1 8 1s-3.022.289-4.096.777C2.875 2.245 2 2.993 2 4v9c0 1.007.875 1.755 1.904 2.223C4.978 15.71 6.427 16 8 16s3.022-.289 4.096-.777C13.125 14.755 14 14.007 14 13zm-1 4.698V10c0 .374-.356.875-1.318 1.313C10.766 11.729 9.464 12 8 12s-2.766-.27-3.682-.687C3.356 10.875 3 10.373 3 10V8.698c.271.202.58.378.904.525C4.978 9.71 6.427 10 8 10s3.022-.289 4.096-.777A5 5 0 0 0 13 8.698m0 3V13c0 .374-.356.875-1.318 1.313C10.766 14.729 9.464 15 8 15s-2.766-.27-3.682-.687C3.356 13.875 3 13.373 3 13v-1.302c.271.202.58.378.904.525C4.978 12.71 6.427 13 8 13s3.022-.289 4.096-.777c.324-.147.633-.323.904-.525\"/>",
+    "plug": "<path d=\"M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10c-.002.434-.01.845-.04 1.22-.041.514-.126 1.003-.317 1.424a2.08 2.08 0 0 1-.97 1.028C6.725 13.9 6.169 14 5.5 14c-.998 0-1.61.33-1.974.718A1.92 1.92 0 0 0 3 16H2c0-.616.232-1.367.797-1.968C3.374 13.42 4.261 13 5.5 13c.581 0 .962-.088 1.218-.219.241-.123.4-.3.514-.55.121-.266.193-.621.23-1.09.027-.34.035-.718.037-1.141A3.5 3.5 0 0 1 4 6.5v-3a.5.5 0 0 1 .5-.5h1V.5A.5.5 0 0 1 6 0M5 4v2.5A2.5 2.5 0 0 0 7.5 9h1A2.5 2.5 0 0 0 11 6.5V4z\"/>",
+    "globe": "<path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m7.5-6.923c-.67.204-1.335.82-1.887 1.855A8 8 0 0 0 5.145 4H7.5zM4.09 4a9.3 9.3 0 0 1 .64-1.539 7 7 0 0 1 .597-.933A7.03 7.03 0 0 0 2.255 4zm-.582 3.5c.03-.877.138-1.718.312-2.5H1.674a7 7 0 0 0-.656 2.5zM4.847 5a12.5 12.5 0 0 0-.338 2.5H7.5V5zM8.5 5v2.5h2.99a12.5 12.5 0 0 0-.337-2.5zM4.51 8.5a12.5 12.5 0 0 0 .337 2.5H7.5V8.5zm3.99 0V11h2.653c.187-.765.306-1.608.338-2.5zM5.145 12q.208.58.468 1.068c.552 1.035 1.218 1.65 1.887 1.855V12zm.182 2.472a7 7 0 0 1-.597-.933A9.3 9.3 0 0 1 4.09 12H2.255a7 7 0 0 0 3.072 2.472M3.82 11a13.7 13.7 0 0 1-.312-2.5h-2.49c.062.89.291 1.733.656 2.5zm6.853 3.472A7 7 0 0 0 13.745 12H11.91a9.3 9.3 0 0 1-.64 1.539 7 7 0 0 1-.597.933M8.5 12v2.923c.67-.204 1.335-.82 1.887-1.855q.26-.487.468-1.068zm3.68-1h2.146c.365-.767.594-1.61.656-2.5h-2.49a13.7 13.7 0 0 1-.312 2.5m2.802-3.5a7 7 0 0 0-.656-2.5H12.18c.174.782.282 1.623.312 2.5zM11.27 2.461c.247.464.462.98.64 1.539h1.835a7 7 0 0 0-3.072-2.472c.218.284.418.598.597.933M10.855 4a8 8 0 0 0-.468-1.068C9.835 1.897 9.17 1.282 8.5 1.077V4z\"/>",
+    "grid": "<path d=\"M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5z\"/>",
+    "list-ul": "<path fill-rule=\"evenodd\" d=\"M5 11.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m-3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2m0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2m0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2\"/>",
+    "arrows-angle-expand": "<path fill-rule=\"evenodd\" d=\"M5.828 10.172a.5.5 0 0 0-.707 0l-4.096 4.096V11.5a.5.5 0 0 0-1 0v3.975a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 0-1H1.732l4.096-4.096a.5.5 0 0 0 0-.707m4.344-4.344a.5.5 0 0 0 .707 0l4.096-4.096V4.5a.5.5 0 1 0 1 0V.525a.5.5 0 0 0-.5-.5H11.5a.5.5 0 0 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 0 .707\"/>",
+    "x-lg": "<path d=\"M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z\"/>",
+    "file-earmark": "<path d=\"M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5z\"/>",
+    "arrows-expand": "<path fill-rule=\"evenodd\" d=\"M1 8a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 0 1h-13A.5.5 0 0 1 1 8M7.646.146a.5.5 0 0 1 .708 0l2 2a.5.5 0 0 1-.708.708L8.5 1.707V5.5a.5.5 0 0 1-1 0V1.707L6.354 2.854a.5.5 0 1 1-.708-.708zM8 10a.5.5 0 0 1 .5.5v3.793l1.146-1.147a.5.5 0 0 1 .708.708l-2 2a.5.5 0 0 1-.708 0l-2-2a.5.5 0 0 1 .708-.708L7.5 14.293V10.5A.5.5 0 0 1 8 10\"/>",
+    "arrows-collapse": "<path fill-rule=\"evenodd\" d=\"M1 8a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 0 1h-13A.5.5 0 0 1 1 8m7-8a.5.5 0 0 1 .5.5v3.793l1.146-1.147a.5.5 0 0 1 .708.708l-2 2a.5.5 0 0 1-.708 0l-2-2a.5.5 0 1 1 .708-.708L7.5 4.293V.5A.5.5 0 0 1 8 0m-.5 11.707-1.146 1.147a.5.5 0 0 1-.708-.708l2-2a.5.5 0 0 1 .708 0l2 2a.5.5 0 0 1-.708.708L8.5 11.707V15.5a.5.5 0 0 1-1 0z\"/>",
     "layout-split": "<path d=\"M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm8.5-1v12H14a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zm-1 0H2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h5.5z\"/>",
     "speedometer2": "<path d=\"M8 4a.5.5 0 0 1 .5.5V6a.5.5 0 0 1-1 0V4.5A.5.5 0 0 1 8 4M3.732 5.732a.5.5 0 0 1 .707 0l.915.914a.5.5 0 1 1-.708.708l-.914-.915a.5.5 0 0 1 0-.707M2 10a.5.5 0 0 1 .5-.5h1.586a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 10m9.5 0a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5m.754-4.246a.39.39 0 0 0-.527-.02L7.547 9.31a.91.91 0 1 0 1.302 1.258l3.434-4.297a.39.39 0 0 0-.029-.518z\"/>\n  <path fill-rule=\"evenodd\" d=\"M0 10a8 8 0 1 1 15.547 2.661c-.442 1.253-1.845 1.602-2.932 1.25C11.309 13.488 9.475 13 8 13c-1.474 0-3.31.488-4.615.911-1.087.352-2.49.003-2.932-1.25A8 8 0 0 1 0 10m8-7a7 7 0 0 0-6.603 9.329c.203.575.923.876 1.68.63C4.397 12.533 6.358 12 8 12s3.604.532 4.923.96c.757.245 1.477-.056 1.68-.631A7 7 0 0 0 8 3\"/>",
     "layers": "<path d=\"M8.235 1.559a.5.5 0 0 0-.47 0l-7.5 4a.5.5 0 0 0 0 .882L3.188 8 .264 9.559a.5.5 0 0 0 0 .882l7.5 4a.5.5 0 0 0 .47 0l7.5-4a.5.5 0 0 0 0-.882L12.813 8l2.922-1.559a.5.5 0 0 0 0-.882zm3.515 7.008L14.438 10 8 13.433 1.562 10 4.25 8.567l3.515 1.874a.5.5 0 0 0 .47 0zM8 9.433 1.562 6 8 2.567 14.438 6z\"/>",
@@ -91,7 +106,7 @@ const icons = {
     ];
     const descriptions = [t("Tell PUKNO what you're working on. It tracks the tasks and decisions.", 'Πες στο PUKNO με τι ασχολείσαι. Παρακολουθεί τις εργασίες και τις αποφάσεις σου.'), t("Look into a topic and keep what's found, to come back to later.", 'Ερεύνησε ένα θέμα και κράτησε τα ευρήματα για αργότερα.')];
     const starter = i => `<button type="button" data-starter="${i}">${icon(starters[i][0])}<span>${starters[i][1]}</span>${i < 2 ? `<small>${descriptions[i]}</small>` : ''}</button>`;
-    const menu = [['folder', 'Artifacts'], ['stars', 'Skills'], ['activity', t('Activity', 'Δραστηριότητα')], ['clock', t('Timeline', 'Χρονολόγιο')], ['search', t('Search', 'Αναζήτηση')], ['magic', t('Customise PUKNO', 'Προσαρμογή PUKNO')]];
+    const menu = [['stars', 'Skills'], ['activity', t('Activity', 'Δραστηριότητα')], ['clock', t('Timeline', 'Χρονολόγιο')], ['search', t('Search', 'Αναζήτηση')], ['magic', t('Customise PUKNO', 'Προσαρμογή PUKNO')]];
     const browse = t('Browse examples', 'Δες παραδείγματα');
     const ask = t('Ask a question…', 'Κάνε μια ερώτηση…');
     const samples = [
@@ -134,19 +149,25 @@ const icons = {
             </div>
             <div class="pd-count"></div>
         </div>`;
+    const settingsLabel = t('Settings','Ρυθμίσεις');
     root.innerHTML = `
-        <div class="pd-caption"><span>${t('Interactive preview · Pick a starter to see a sample reply. No questions are sent.', 'Διαδραστική προεπισκόπηση · Διάλεξε μια ερώτηση για να δεις ένα δείγμα απάντησης. Δεν αποστέλλονται ερωτήσεις.')}</span>
-        <button type="button" data-action="theme" aria-pressed="false">${icon('moon')}${t('Dark mode', 'Σκούρα εμφάνιση')}</button></div>
-        <div class="pd-samples">${t('Try a reply:', 'Δοκίμασε μια απάντηση:')}${shortcuts}</div>
+        <button type="button" class="pd-sticker" data-action="browse" title="${browse}">
+            <b>✦ ${t('Try me!', 'Δοκίμασέ με!')}</b>
+            <span>${t('I’m interactive', 'Διαδραστικό demo')}</span>
+            <svg viewBox="0 0 56 34" aria-hidden="true"><path d="M52 3Q45 30 5 24m11-10L4 24l12 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
         <div class="pd-window">
-            <div class="pd-chrome"><i></i><i></i><i></i>${control('sidebar', 'layout-sidebar-inset', t('Toggle sidebar', 'Πλευρική στήλη'))}<span></span>${icon('list')}${icon('view-stacked')}</div>
+            <div class="pd-chrome"><i></i><i></i><i></i>${control('sidebar', 'layout-sidebar-inset', t('Toggle sidebar', 'Πλευρική στήλη'))}<span></span>${control('theme','moon',t('Dark mode','Σκούρα εμφάνιση'))}${icon('list')}${icon('view-stacked')}</div>
             <div class="pd-body">
                 <div class="pd-side">
                     <div class="pd-brand">${mark}<span>pukno</span></div>
-                    <button type="button" data-action="home" title="${t('Ask PUKNO', 'Ρώτησε το PUKNO')}">${icon('chat')}<span>${t('Ask PUKNO', 'Ρώτησε το PUKNO')}</span></button>
+                    <button type="button" data-action="home" aria-current="page" title="${t('Ask PUKNO', 'Ρώτησε το PUKNO')}">${icon('chat')}<span>${t('Ask PUKNO', 'Ρώτησε το PUKNO')}</span></button>
+                    <button type="button" data-action="artifacts" title="Artifacts">${icon('folder')}<span>Artifacts</span></button>
                     ${menu.map(([key,label]) => `<div title="${label}">${icon(key)}<span>${label}</span></div>`).join('')}
-                    <div class="pd-bottom">${['gear','info-circle','list-columns-reverse','lock'].map(icon).join('')}</div>
+                    <div class="pd-bottom">${control('settings','gear',settingsLabel)}${['info-circle','list-columns-reverse','lock'].map(icon).join('')}</div>
                 </div>
+                <div class="pd-settings" hidden></div>
+                <div class="pd-library" hidden></div>
                 <div class="pd-main">
                     <div class="pd-tools">${control('history','layout-sidebar-inset',panelLabel)}<span class="pd-model">${icon('cpu')}Gemma 4 E2B Instruct · afq4 <i></i>${icon('chevron-down')}</span>
                         <span class="pd-status">●　<b>${t('Not loaded', 'Δεν φορτώθηκε')}</b> · ${t('Loads with first message', 'Φορτώνεται με το πρώτο μήνυμα')}</span>
@@ -180,7 +201,9 @@ const icons = {
                     </div></div>
                 </div>
             </div>
-        </div>`;
+        </div>
+        <div class="pd-samples">${t('Try a reply:', 'Δοκίμασε μια απάντηση:')}${shortcuts}<button type="button" data-action="settings">${icon('gear')}${settingsLabel}</button></div>
+        <div class="pd-caption"><span>${t('Interactive preview · Pick a starter to see a sample reply. No questions are sent.', 'Διαδραστική προεπισκόπηση · Διάλεξε μια ερώτηση για να δεις ένα δείγμα απάντησης. Δεν αποστέλλονται ερωτήσεις.')}</span></div>`;
 
     const find = selector => root.querySelector(selector);
     const input = find('textarea');
@@ -232,14 +255,17 @@ const icons = {
     }
     fileFilter.oninput = () => { find('.pd-project').open = true; renderFiles(); };
     chatFilter.oninput = () => { find('.pd-yesterday').open = true; renderChats(); };
-    setHistory(false);
+    // A floating drawer would cover the welcome screen on narrow layouts.
+    setHistory(getComputedStyle(history).position !== 'absolute');
     renderFiles();
     renderChats();
     function show(html, chat = -1) {
+        switchScreen('home');
         activeChat = chat;
         renderChats();
         openFile('');
         dismissOverlay();
+        find('.pd-stage').scrollTop = 0;
         start.hidden = !!html;
         answer.hidden = !html;
         answer.innerHTML = html || '';
@@ -280,7 +306,7 @@ const icons = {
             <output>${t('Select a square to see the time.', 'Διάλεξε τετράγωνο για να δεις τον χρόνο.')}</output></div>`;
     }
     // Fixed sample diagrams only. Never interpret text from the composer as markup.
-    function diagram(mermaid) {
+    function diagramContent(mermaid) {
         const steps = [t('Brief','Στόχος'), t('Design','Σχέδιο'), t('Review','Έλεγχος'), t('Launch','Έκδοση')];
         const nodes = steps.map((label,i) => `<g transform="translate(${i*140} 22)">
   <rect x="1" y="1" width="106" height="50" rx="10" fill="var(--soft)" stroke="var(--blue)"/>
@@ -295,6 +321,10 @@ const icons = {
   <path d="M0 164 112 131 286 184 480 111V194Q480 210 464 210H16Q0 210 0 194Z" fill="#174453"/>
 </svg>`;
         const source = mermaid ? 'flowchart LR'+String.fromCharCode(10)+'    '+steps.map((label,i)=>'ABCD'[i]+'['+label+']').join(' --> ') : picture;
+        return { picture, source };
+    }
+    function diagram(mermaid) {
+        const { picture, source } = diagramContent(mermaid);
         show(`${back}<div class="pd-bubble">${mermaid ? t('Show the project stages as a Mermaid diagram.', 'Δείξε τα στάδια του έργου σε διάγραμμα Mermaid.') : t('Draw a mountain sunrise in SVG.', 'Σχεδίασε μια ανατολή στα βουνά σε SVG.')}</div>
             <strong>${mark}PUKNO</strong><div class="pd-visual">
             <div class="pd-switch"><b>${mermaid ? 'mermaid' : 'svg'}</b>
@@ -308,6 +338,149 @@ const icons = {
         if (i === 14 || i === 15) return diagram(i === 14);
         const chart = i === 11 ? rankedBars() : i === 13 ? heatmap() : '';
         show(`${back}<div class="pd-bubble">${starters[i][1]}</div><strong>${mark}PUKNO</strong>${starters[i][2]}${chart}${more}`, i);
+    }
+    const library = find('.pd-library');
+    const settings = find('.pd-settings');
+    find('[data-action=theme]').setAttribute('aria-pressed', 'false');
+    const preferences = createProductSettings(root, settings, t, icon);
+    function switchScreen(screen) {
+        library.hidden = screen !== 'artifacts';
+        settings.hidden = screen !== 'settings';
+        find('.pd-main').hidden = screen !== 'home';
+        for (const action of ['home','artifacts','settings']) {
+            const item = find('.pd-side [data-action="'+action+'"]');
+            item.setAttribute('aria-current', action === screen ? 'page' : 'false');
+        }
+        if (getComputedStyle(find('.pd-side')).position === 'absolute') root.classList.remove('pd-toggle');
+        if (!library.hidden && !library.firstElementChild) initLibrary();
+        if (!settings.hidden) preferences.open();
+    }
+
+    function initLibrary() {
+        const titles = {11: starters[11][1], 14: t('Project stages','Στάδια έργου'), 15: t('Mountain sunrise','Ανατολή στα βουνά')};
+        const types = [t('All types','Όλοι οι τύποι'),t('Documents','Έγγραφα'),t('Images','Εικόνες'),t('Data','Δεδομένα'),t('Code','Κώδικας')];
+        const flow = diagramContent(true);
+        const items = [
+            ['sunrise.svg',15,2,1,diagramContent(false).picture],
+            ['project-stages.svg',14,2,2,flow.picture],
+            ['project-stages.mmd',14,4,2,'<pre>'+flow.source+'</pre>'],
+            ['weekly-report.md',11,1,9,'<b>'+titles[11]+'</b><p>'+starters[11][2]+'</p>'],
+            ['hours.csv',11,3,9,'<table><thead><tr><th>'+t('App','Εφαρμογή')+'</th><th>'+t('Hours','Ώρες')+'</th></tr></thead><tbody><tr><td>Figma</td><td>15</td></tr><tr><td>Safari</td><td>9</td></tr><tr><td>Zoom</td><td>6</td></tr></tbody></table>']
+        ].map(([name,chat,type,days,body],id) => ({id,name,chat,type,days,body,ext:name.split('.').pop().toUpperCase(),date:new Date(Date.now()-days*86400000).toLocaleDateString(el?'el-GR':'en-GB',{day:'numeric',month:'short'}),bytes:new TextEncoder().encode(body).length}));
+        const select = (key,labels) => `<select data-filter="${key}" aria-label="${labels[0]}">${labels.map((label,i)=>`<option value="${i}">${label}</option>`).join('')}</select>`;
+        const search = t('Search files, descriptions, conversations…  ⌘F','Αναζήτηση αρχείων, περιγραφών, συνομιλιών…  ⌘F');
+        const filter = t('Filter tree…','Φίλτρο δέντρου…');
+        const all = t('All artifacts','Όλα τα αρχεία');
+        library.innerHTML = `
+            <div class="pa-tools">${control('tree','layout-sidebar-inset',t('Hide files','Απόκρυψη αρχείων'))}${icon('folder')}Artifacts
+                <span></span>${control('grid','grid',t('Grid','Πλέγμα'))}${control('list','list-ul',t('List','Λίστα'))}${control('groups','arrows-collapse',t('Collapse all','Σύμπτυξη όλων'))}</div>
+            <div class="pa-layout">
+                <div class="pa-tree"><b>${t('Files','Αρχεία')}</b><input type="search" aria-label="${filter}" placeholder="${filter}">
+                    <button type="button" data-scope="all">${icon('folder')}${all}</button><small>${t('Conversations','Συνομιλίες')}</small><div class="pa-branches"></div></div>
+                <div class="pa-center"><input type="search" placeholder="${search}" aria-label="${search}">
+                    <div class="pa-filters">${select('type',types)}${select('date',[t('Any date','Όλες οι ημερομηνίες'),t('Last 24 hours','Τελευταίες 24 ώρες'),t('Last 7 days','Τελευταίες 7 ημέρες'),t('Last 30 days','Τελευταίες 30 ημέρες')])}
+                    ${select('sort',[t('Newest first','Πιο πρόσφατα'),t('Oldest first','Παλαιότερα'),t('Name A–Z','Όνομα Α–Ω'),t('Largest first','Μεγαλύτερα')])}${control('clear','x-lg',t('Clear all filters','Καθαρισμός φίλτρων'))}</div>
+                    <div class="pa-results"></div></div>
+                <div class="pa-preview" hidden></div>
+            </div>`;
+        const get = selector => library.querySelector(selector);
+        const action = key => get('[data-action="'+key+'"]');
+        const field = get('.pa-center input');
+        const tree = get('.pa-tree');
+        const preview = get('.pa-preview');
+        const results = get('.pa-results');
+        const treeFilter = get('.pa-tree input');
+        let scope = 'all';
+        let current = null;
+        let list = false;
+        const collapsed = new Set();
+        const matches = (item,query) => [item.name,titles[item.chat],types[item.type]].join(' ').toLowerCase().includes(query.trim().toLowerCase());
+        function branches() {
+            const visible = items.filter(item => matches(item,treeFilter.value));
+            get('[data-scope="all"]').setAttribute('aria-pressed',scope==='all');
+            get('.pa-branches').innerHTML = [...new Set(visible.map(item=>item.chat))].map(chat => `
+                <details ${treeFilter.value || scope===String(chat) ? 'open' : ''}><summary>${titles[chat]}</summary>
+                <button type="button" data-scope="${chat}">${icon('chat')}${titles[chat]}</button>
+                ${visible.filter(item=>item.chat===chat).map(item=>`<button type="button" data-item="${item.id}">${icon('file-earmark')}${item.name}</button>`).join('')}</details>`).join('') || t('No matches','Δεν βρέθηκαν αποτελέσματα');
+        }
+        function renderLibrary() {
+            const value = key => Number(get('[data-filter="'+key+'"]').value);
+            const type = value('type');
+            const days = [Infinity,1,7,30][value('date')];
+            const rows = items.filter(item => (scope==='all' || scope===String(item.chat)) && (!type || item.type===type) && item.days<=days && matches(item,field.value));
+            rows.sort([(a,b)=>a.days-b.days,(a,b)=>b.days-a.days,(a,b)=>a.name.localeCompare(b.name),(a,b)=>b.bytes-a.bytes][value('sort')]);
+            const groups = [...new Set(rows.map(item=>item.chat))];
+            action('grid').setAttribute('aria-pressed',!list);
+            action('list').setAttribute('aria-pressed',list);
+            const folded = groups.length && groups.every(chat=>collapsed.has(chat));
+            const label = folded ? t('Expand all','Ανάπτυξη όλων') : t('Collapse all','Σύμπτυξη όλων');
+            action('groups').title = label;
+            action('groups').setAttribute('aria-label',label);
+            action('groups').innerHTML = icon(folded?'arrows-expand':'arrows-collapse');
+            results.innerHTML = groups.map(chat => `<details data-group="${chat}" ${collapsed.has(chat)?'':'open'}><summary>${titles[chat]}</summary>
+                <div class="${list?'pa-list':'pa-grid'}">${rows.filter(item=>item.chat===chat).map(item=>`
+                    <button type="button" data-item="${item.id}" aria-pressed="${current===item}">
+                    ${list ? icon('file-earmark') : `<div class="pa-thumb" aria-hidden="true">${item.body}</div>`}
+                    <b>${item.name}</b><small>${item.ext} · ${item.bytes} B · ${item.date}</small></button>`).join('')}</div></details>`).join('') || t('No artifacts in this view.','Δεν υπάρχουν αρχεία σε αυτή την προβολή.');
+            results.querySelectorAll('details').forEach(group => group.ontoggle = () => {
+                if (group.isConnected) collapsed[group.open?'delete':'add'](Number(group.dataset.group));
+            });
+        }
+        function inspect(item) {
+            current = item;
+            preview.hidden = !item;
+            library.classList.remove('pa-expanded');
+            if (item) {
+                preview.innerHTML = `<div class="pa-tools"><b>${item.name}</b><span></span>${control('expand','arrows-angle-expand',t('Expand preview (Space)','Μεγέθυνση προεπισκόπησης (Space)'))}${control('close','x-lg',t('Close preview','Κλείσιμο προεπισκόπησης'))}</div>
+                    <small>${item.ext} · ${item.bytes} B</small><div class="pa-document">${item.body}</div>
+                    <details open><summary>${t('Details','Λεπτομέρειες')}</summary>${t('Type','Τύπος')}: ${item.ext}<br>${t('Size','Μέγεθος')}: ${item.bytes} B<br>${t('Created','Δημιουργία')}: ${item.date}</details>
+                    <details open><summary>${t('Conversation','Συνομιλία')}</summary>${titles[item.chat]}<button type="button" data-starter="${item.chat}">${icon('chat')}${t('Go to original reply','Μετάβαση στην αρχική απάντηση')}</button></details>`;
+            } else preview.replaceChildren();
+            renderLibrary();
+        }
+        function toggleTree() {
+            tree.hidden = !tree.hidden;
+            const label = tree.hidden ? t('Show files','Εμφάνιση αρχείων') : t('Hide files','Απόκρυψη αρχείων');
+            action('tree').title = label;
+            action('tree').setAttribute('aria-label',label);
+        }
+        field.oninput = () => inspect(null);
+        treeFilter.oninput = branches;
+        library.onchange = event => { if (event.target.matches('select')) inspect(null); };
+        library.onclick = event => {
+            const button = event.target.closest('button');
+            if (!button) return;
+            const {action:key,item,scope:next} = button.dataset;
+            if (item !== undefined || next) {
+                if (tree.contains(button) && getComputedStyle(tree).position==='absolute') toggleTree();
+                if (next) { scope=next; branches(); inspect(null); }
+                else { inspect(items[item]); action('expand').focus({preventScroll:true}); }
+                return;
+            }
+            switch (key) {
+                case 'tree': toggleTree(); break;
+                case 'grid': case 'list': list=key==='list'; renderLibrary(); break;
+                case 'groups': {
+                    const groups = [...results.querySelectorAll('details')];
+                    const open = !groups.some(group=>group.open);
+                    groups.forEach(group=>collapsed[open?'delete':'add'](Number(group.dataset.group)));
+                    renderLibrary(); break;
+                }
+                case 'expand': library.classList.toggle('pa-expanded'); break;
+                case 'close': inspect(null); break;
+                case 'clear':
+                    field.value = treeFilter.value = '';
+                    library.querySelectorAll('select').forEach(select=>select.selectedIndex=0);
+                    scope='all'; collapsed.clear(); branches(); inspect(null); break;
+            }
+        };
+        library.onkeydown = event => {
+            if (event.metaKey && event.key.toLowerCase()==='f') { event.preventDefault(); field.focus(); }
+            if (event.key==='Escape' && current) inspect(null);
+        };
+        if (getComputedStyle(tree).position==='absolute') toggleTree();
+        branches();
+        renderLibrary();
     }
     function inspectCell(event) {
         const cell = event.target.closest('[data-cell]');
@@ -363,7 +536,8 @@ const icons = {
                 answer.querySelectorAll('.pd-switch button').forEach(item => item.setAttribute('aria-pressed', item === button));
                 break;
             }
-            case 'theme': button.setAttribute('aria-pressed', root.classList.toggle('pd-dark')); break;
+            case 'theme': preferences.toggleTheme(); break;
+            case 'settings': case 'artifacts': switchScreen(button.dataset.action); break;
             case 'history': setHistory(history.hidden); break;
             case 'chat': openFile(''); break;
             case 'sidebar': button.setAttribute('aria-pressed', root.classList.toggle('pd-toggle')); break;
