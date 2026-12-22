@@ -1,16 +1,22 @@
 #product {
     --demo-gap:clamp(12px,2svh,24px);
     padding-top:calc(var(--nav-height) + var(--demo-gap));
-    width:clamp(800px,60%,1720px);
+    width:clamp(740px,55%,1440px);
     max-width:94%;
     margin-inline:auto;
+}
+#product .demo-heading {
+    margin:0 0 clamp(24px,2vw,32px);
+    text-align:center;
+    font-size:clamp(28px,3vw,44px);
+
 }
 .product-demo {
     position:relative;
     container:product / inline-size;
     display:flex;
     flex-direction:column;
-    min-height:min(1220px,calc(100svh - var(--nav-height) - 2 * var(--demo-gap)));
+    min-height:min(1000px,calc(85svh - var(--nav-height) - 2 * var(--demo-gap)));
     --paper:#fff; --ink:#202023; --soft:#f5f5f6; --muted:#727276; --edge:#d4d4d6;
     --line:#e9e9eb; --selected:#b1cbd0; --accent:#92cbd3; --blue:#5864ed; --teal:#308fa1;
     text-align:left;

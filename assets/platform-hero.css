@@ -29,6 +29,9 @@
     max-width: 1020px;
     margin: 25px auto 0;
     font-size: clamp(44px, 6.2vw, 82px);
+}
+.platform-hero h1,
+#product .demo-heading {
     line-height: 1.04;
     letter-spacing: -.065em;
     font-weight: 650;
@@ -144,7 +147,8 @@
 
 @media (max-width: 650px) {
     .platform-hero { width: calc(100% - 34px); padding: calc(var(--nav-height) + 66px) 0 36px; }
-    .platform-hero h1 { font-size: clamp(38px, 10vw, 54px); letter-spacing: -.055em; }
+    .platform-hero h1 { font-size: clamp(38px, 10vw, 54px); }
+    .platform-hero h1, #product .demo-heading { letter-spacing: -.055em; }
     .platform-hero .hero-lead { font-size: 16px; }
     .platform-hero .actions { gap: 8px; }
     .platform-hero .actions .btn { padding: 11px 15px; gap: 9px; font-size: 13px; }
