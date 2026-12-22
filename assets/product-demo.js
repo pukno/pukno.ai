@@ -22,6 +22,21 @@ SOFTWARE.
 */
 {
 const icons = {
+    "chevron-up": "<path fill-rule=\"evenodd\" d=\"M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z\"/>",
+    "image": "<path d=\"M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0\"/>\n  <path d=\"M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1z\"/>",
+    "window": "<path d=\"M2.5 4a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1m2-.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0m1 .5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1\"/>\n  <path d=\"M2 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm13 2v2H1V3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1M2 14a1 1 0 0 1-1-1V6h14v7a1 1 0 0 1-1 1z\"/>",
+    "graph-up-arrow": "<path fill-rule=\"evenodd\" d=\"M0 0h1v15h15v1H0zm10 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V4.9l-3.613 4.417a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61L13.445 4H10.5a.5.5 0 0 1-.5-.5\"/>",
+    "trophy": "<path d=\"M2.5.5A.5.5 0 0 1 3 0h10a.5.5 0 0 1 .5.5q0 .807-.034 1.536a3 3 0 1 1-1.133 5.89c-.79 1.865-1.878 2.777-2.833 3.011v2.173l1.425.356c.194.048.377.135.537.255L13.3 15.1a.5.5 0 0 1-.3.9H3a.5.5 0 0 1-.3-.9l1.838-1.379c.16-.12.343-.207.537-.255L6.5 13.11v-2.173c-.955-.234-2.043-1.146-2.833-3.012a3 3 0 1 1-1.132-5.89A33 33 0 0 1 2.5.5m.099 2.54a2 2 0 0 0 .72 3.935c-.333-1.05-.588-2.346-.72-3.935m10.083 3.935a2 2 0 0 0 .72-3.935c-.133 1.59-.388 2.885-.72 3.935M3.504 1q.01.775.056 1.469c.13 2.028.457 3.546.87 4.667C5.294 9.48 6.484 10 7 10a.5.5 0 0 1 .5.5v2.61a1 1 0 0 1-.757.97l-1.426.356a.5.5 0 0 0-.179.085L4.5 15h7l-.638-.479a.5.5 0 0 0-.18-.085l-1.425-.356a1 1 0 0 1-.757-.97V10.5A.5.5 0 0 1 9 10c.516 0 1.706-.52 2.57-2.864.413-1.12.74-2.64.87-4.667q.045-.694.056-1.469z\"/>",
+    "laptop": "<path d=\"M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5\"/>",
+    "chevron-left": "<path fill-rule=\"evenodd\" d=\"M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0\"/>",
+    "chevron-right": "<path fill-rule=\"evenodd\" d=\"M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708\"/>",
+    "tag": "<path d=\"M6 4.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-1 0a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0\"/>\n  <path d=\"M2 1h4.586a1 1 0 0 1 .707.293l7 7a1 1 0 0 1 0 1.414l-4.586 4.586a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 1 6.586V2a1 1 0 0 1 1-1m0 5.586 7 7L13.586 9l-7-7H2z\"/>",
+    "lock-fill": "<path fill-rule=\"evenodd\" d=\"M8 0a4 4 0 0 1 4 4v2.05a2.5 2.5 0 0 1 2 2.45v5a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 13.5v-5a2.5 2.5 0 0 1 2-2.45V4a4 4 0 0 1 4-4m0 1a3 3 0 0 0-3 3v2h6V4a3 3 0 0 0-3-3\"/>",
+    "calendar": "<path d=\"M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z\"/>",
+    "stopwatch": "<path d=\"M8.5 5.6a.5.5 0 1 0-1 0v2.9h-3a.5.5 0 0 0 0 1H8a.5.5 0 0 0 .5-.5z\"/>\n  <path d=\"M6.5 1A.5.5 0 0 1 7 .5h2a.5.5 0 0 1 0 1v.57c1.36.196 2.594.78 3.584 1.64l.012-.013.354-.354-.354-.353a.5.5 0 0 1 .707-.708l1.414 1.415a.5.5 0 1 1-.707.707l-.353-.354-.354.354-.013.012A7 7 0 1 1 7 2.071V1.5a.5.5 0 0 1-.5-.5M8 3a6 6 0 1 0 .001 12A6 6 0 0 0 8 3\"/>",
+    "file-earmark-text": "<path d=\"M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5\"/>\n  <path d=\"M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z\"/>",
+    "keyboard": "<path d=\"M14 5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM2 4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z\"/>\n  <path d=\"M13 10.25a.25.25 0 0 1 .25-.25h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25zm0-2a.25.25 0 0 1 .25-.25h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25zm-5 0A.25.25 0 0 1 8.25 8h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5A.25.25 0 0 1 8 8.75zm2 0a.25.25 0 0 1 .25-.25h1.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-1.5a.25.25 0 0 1-.25-.25zm1 2a.25.25 0 0 1 .25-.25h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25zm-5-2A.25.25 0 0 1 6.25 8h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5A.25.25 0 0 1 6 8.75zm-2 0A.25.25 0 0 1 4.25 8h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5A.25.25 0 0 1 4 8.75zm-2 0A.25.25 0 0 1 2.25 8h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5A.25.25 0 0 1 2 8.75zm11-2a.25.25 0 0 1 .25-.25h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25zm-2 0a.25.25 0 0 1 .25-.25h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25zm-2 0A.25.25 0 0 1 9.25 6h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5A.25.25 0 0 1 9 6.75zm-2 0A.25.25 0 0 1 7.25 6h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5A.25.25 0 0 1 7 6.75zm-2 0A.25.25 0 0 1 5.25 6h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5A.25.25 0 0 1 5 6.75zm-3 0A.25.25 0 0 1 2.25 6h1.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-1.5A.25.25 0 0 1 2 6.75zm0 4a.25.25 0 0 1 .25-.25h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25zm2 0a.25.25 0 0 1 .25-.25h5.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-5.5a.25.25 0 0 1-.25-.25z\"/>",
+    "link-45deg": "<path d=\"M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z\"/>\n  <path d=\"M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z\"/>",
     "layout-sidebar": "<path d=\"M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm5-1v12h9a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zM4 2H2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2z\"/>",
     "play": "<path d=\"M10.804 8 5 4.633v6.734zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696z\"/>",
     "pencil": "<path d=\"M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325\"/>",
@@ -117,7 +132,10 @@ const icons = {
     const descriptions = [t("Tell PUKNO what you're working on. It tracks the tasks and decisions.", 'Πες στο PUKNO με τι ασχολείσαι. Παρακολουθεί τις εργασίες και τις αποφάσεις σου.'), t("Look into a topic and keep what's found, to come back to later.", 'Ερεύνησε ένα θέμα και κράτησε τα ευρήματα για αργότερα.')];
     const starter = i => `<button type="button" data-starter="${i}">${icon(starters[i][0])}<span>${starters[i][1]}</span>${i < 2 ? `<small>${descriptions[i]}</small>` : ''}</button>`;
     const skillsLabel = t('Skills','Δεξιότητες');
-        const menu = [['activity', t('Activity', 'Δραστηριότητα')], ['clock', t('Timeline', 'Χρονολόγιο')], ['search', t('Search', 'Αναζήτηση')], ['magic', t('Customise PUKNO', 'Προσαρμογή PUKNO')]];
+    const activityLabel = t('Activity','Δραστηριότητα');
+    const timelineLabel = t('Timeline', 'Χρονολόγιο');
+    const lookupLabel = t('Search', 'Αναζήτηση');
+    const customiseLabel = t('Customise PUKNO', 'Προσαρμογή PUKNO');
     const browse = t('Browse examples', 'Δες παραδείγματα');
     const ask = t('Ask a question…', 'Κάνε μια ερώτηση…');
     const samples = [
@@ -175,11 +193,17 @@ const icons = {
                     <button type="button" data-action="home" aria-current="page" title="${t('Ask PUKNO', 'Ρώτησε το PUKNO')}">${icon('chat')}<span>${t('Ask PUKNO', 'Ρώτησε το PUKNO')}</span></button>
                     <button type="button" data-action="artifacts" title="Artifacts">${icon('folder')}<span>Artifacts</span></button>
                     <button type="button" data-action="skills" title="${skillsLabel}">${icon('stars')}<span>${skillsLabel}</span></button>
-                    ${menu.map(([key,label]) => `<div title="${label}">${icon(key)}<span>${label}</span></div>`).join('')}
+                    <button type="button" data-action="activity" title="${activityLabel}">${icon('activity')}<span>${activityLabel}</span></button>
+                    <button type="button" data-action="timeline" title="${timelineLabel}">${icon('clock')}<span>${timelineLabel}</span></button>
+                    <button type="button" data-action="search" title="${lookupLabel}">${icon('search')}<span>${lookupLabel}</span></button>
+                    <div title="${customiseLabel}">${icon('magic')}<span>${customiseLabel}</span></div>
                     <div class="pd-bottom">${control('settings','gear',settingsLabel)}${['info-circle','list-columns-reverse','lock'].map(icon).join('')}</div>
                 </div>
                 <div class="pd-settings" hidden></div>
                 <div class="pd-skills" hidden></div>
+                <div class="pd-activity" hidden></div>
+                <div class="pd-timeline" hidden></div>
+                <div class="pd-lookup" hidden></div>
                 <div class="pd-library" hidden></div>
                 <div class="pd-main">
                     <div class="pd-tools">${control('history','layout-sidebar-inset',panelLabel)}<span class="pd-model">${icon('cpu')}Gemma 4 E2B Instruct · afq4 <i></i>${icon('chevron-down')}</span>
@@ -356,6 +380,10 @@ const icons = {
     }
     const library = find('.pd-library');
     const settings = find('.pd-settings');
+    const activity = find('.pd-activity');
+    const timeline = find('.pd-timeline');
+    const lookup = find('.pd-lookup');
+    let showTimelineEvent;
     const skills = find('.pd-skills'), pick = find('.pk-pick');
     find('[data-action=theme]').setAttribute('aria-pressed', 'false');
     const preferences = createProductSettings(root, settings, t, icon);
@@ -363,14 +391,26 @@ const icons = {
         library.hidden = screen !== 'artifacts';
         settings.hidden = screen !== 'settings';
         skills.hidden = screen !== 'skills';
+        activity.hidden = screen !== 'activity';
+        timeline.hidden = screen !== 'timeline';
+        lookup.hidden = screen !== 'search';
         find('.pd-main').hidden = screen !== 'home';
-        for (const action of ['home','artifacts','skills','settings']) {
+        for (const action of ['home','artifacts','skills','activity','timeline','search','settings']) {
             const item = find('.pd-side [data-action="'+action+'"]');
             item.setAttribute('aria-current', action === screen ? 'page' : 'false');
         }
         if (getComputedStyle(find('.pd-side')).position === 'absolute') root.classList.remove('pd-toggle');
         if (!library.hidden && !library.firstElementChild) initLibrary();
         if (!settings.hidden) preferences.open();
+        if (!activity.hidden && !activity.firstElementChild) createProductActivity(activity,t,icon);
+        if (!timeline.hidden && !showTimelineEvent) showTimelineEvent = createProductTimeline(timeline,t,icon);
+        if (!lookup.hidden) {
+            if (!lookup.firstElementChild) createProductSearch(lookup,t,icon,start => {
+                switchScreen('timeline');
+                showTimelineEvent(start);
+            });
+            (lookup.querySelector('[data-dismiss]') || lookup.querySelector('input')).focus({preventScroll:true});
+        }
         if (!skills.hidden && !skills.firstElementChild) createProductSkills(skills,t,icon,name => {
             switchScreen('home');
             openFile('');
@@ -563,7 +603,7 @@ const icons = {
             }
             case 'theme': preferences.toggleTheme(); break;
             case 'unpick': pick.hidden = true; break;
-            case 'skills': case 'settings': case 'artifacts': switchScreen(button.dataset.action); break;
+            case 'search': case 'activity': case 'timeline': case 'skills': case 'settings': case 'artifacts': switchScreen(button.dataset.action); break;
             case 'history': setHistory(history.hidden); break;
             case 'chat': openFile(''); break;
             case 'sidebar': button.setAttribute('aria-pressed', root.classList.toggle('pd-toggle')); break;
