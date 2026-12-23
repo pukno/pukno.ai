@@ -1,112 +1,62 @@
-# PUKNO — Personalized Universal Knowledge
+# PUKNO — Personalised Intelligence
 
-**Your memories today. Your intelligence tomorrow.**
+**For your eyes only.**
 
-PUKNO is a private, local-first AI memory app being built for Mac. It turns your digital activity into personal context you can explore, search, and ask questions about—helping you reconnect with what you’ve seen, learned, and worked on.
+PUKNO is a local-first AI app for Mac. It turns your activity into a searchable timeline of apps, sessions and captured screens. Find a moment by topic, ask a question about it in chat, and follow the source cards back to what you saw.
 
-Instead of starting every conversation from scratch, give your AI the context to understand your past and help you make more of what comes next.
+[Try the interactive demo](https://pukno.ai/#product) · [Request the private beta](https://pukno.ai/#notify) · [Browse the guides](https://pukno.ai/knowledge.html) · [Ελληνικά](https://pukno.ai/index-el.html)
 
-[Explore PUKNO](https://pukno.ai) · [Get Early Access](https://pukno.ai/#notify) · [Ελληνικά](https://pukno.ai/index-el.html)
+## Meet PUKNO
 
-## Remember. Find. Ask.
+Remember reading a paper about private AI but not where you found it? Search for the topic, open the matching screen in your timeline, or ask PUKNO Memory to bring the relevant context into chat.
 
-### Remember — return to the moments that matter
+The [browser demo](https://pukno.ai/#product) uses sample data. Pick a starter to see an example reply, explore the timeline, or try the search and model settings. The demo doesn’t send your questions to an AI service.
 
-Explore your activity in a private timeline, with apps, sessions, timestamps, and captured screen previews. Revisit a moment with the context behind it, rather than trying to remember exactly where or when it happened.
+## Get started on your Mac
 
-![PUKNO timeline showing activity across applications and captured moments](assets/screenshots/darkmode/3_pukno_screen_timeline.png)
+PUKNO is in **private beta** for Apple silicon Macs. [Request a download link by email](https://pukno.ai/#notify), then follow the [installation guide](https://pukno.ai/guides/en/getting-started/install.html).
 
-### Find — rediscover what you only partly remember
+Choose a video below to open the corresponding guide. Each guide also includes an interactive walkthrough and written instructions.
 
-Search captured screens by topic and find relevant moments without needing an exact filename or date. Explore ranked results and take a closer look at the original context.
+| Getting started | Local AI | Tinfoil | Phala |
+| --- | --- | --- | --- |
+| [![Watch Getting started with PUKNO](https://r2.media.pukno.net/knowledge-base/media/1_VIDEO_GETTING_STARTED/THUMBNAILS/1a5698c3-635f-4064-a31c-4b9fa8edb929.png)](https://pukno.ai/guides/en/getting-started/getting-started.html#video) | [![Watch Run AI on your Mac](https://r2.media.pukno.net/knowledge-base/media/2_VIDEO_RUN_AI_ON_YOUR_MAC/THUMBNAILS/PUKNO_01_thumbnail_A.png)](https://pukno.ai/guides/en/models-providers/on-this-mac.html#video) | [![Watch Use Tinfoil confidential AI in PUKNO](https://r2.media.pukno.net/knowledge-base/media/4_VIDEO_USE_TINFOIL/THUMBNAILS/PUKNO_02_thumbnail.png)](https://pukno.ai/guides/en/models-providers/tinfoil.html#video) | [![Watch Use Phala confidential AI in PUKNO](https://r2.media.pukno.net/knowledge-base/media/3_VIDEO_USE_PHALA/THUMBNAILS/PUKNO_03_thumbnail.png)](https://pukno.ai/guides/en/models-providers/phala.html#video) |
+| [Explore PUKNO](https://pukno.ai/guides/en/getting-started/getting-started.html) | [Run a model without an account](https://pukno.ai/guides/en/models-providers/on-this-mac.html) | [Connect Tinfoil with an API key](https://pukno.ai/guides/en/models-providers/tinfoil.html) | [Connect Phala](https://pukno.ai/guides/en/models-providers/phala.html) |
 
-![PUKNO screenshot search with results ranked by similarity](assets/screenshots/darkmode/4_pukno_screen_search_snapshot.png)
+## Where your data is processed
 
-### Ask — connect memories with understanding
+- **On your Mac by default.** Activity capture, history and local AI recall work offline. You don’t need a remote provider to search your memory.
+- **Confidential inference.** If you choose a remote model through a provider such as Tinfoil, the context needed for that request is processed in a protected environment. This requires an internet connection. Tinfoil bills API usage separately from its Chat subscription.
+- **Confidential Compute.** This is a separate option for running agents remotely, with support for verifying the trusted execution environment through attestation.
 
-Ask about your activity, ask questions about image content, or explore the context of a YouTube video. PUKNO brings relevant memories and source cards into the conversation to help you connect what you’ve seen and learned.
-
-![PUKNO chat inferring context from YouTube content](assets/screenshots/darkmode/5_pukno_screen_chat_youtube_2.png)
-
-Visit [PUKNO today](https://pukno.ai/#product) for more screenshots, interactive galleries, and a video walkthrough.
-
-## Private by design
-
-- **Local-first memory:** activity and personal context are processed on your Mac by default.
-- **Local AI:** core activity capture, history, and local recall can work offline without sending your personal context to a remote AI service.
-- **Optional Private Compute:** more demanding requests can use larger models in protected confidential-computing environments. Remote processing requires an internet connection, your explicit consent, and settings you control.
-
-Local AI remains the default. Private Compute is an option, not a requirement for using your local memory.
-
-## What’s available, and what’s next?
-
-PUKNO is in early development, with the first releases focused on **Apple silicon Macs**. Join the early-access list for availability updates.
-
-| Capability | Current status |
-| --- | --- |
-| Activity capture and timeline | Captures and organizes activity on your Mac. |
-| PUKNO Memory | Integrated into search and chat, with captured moments, context, and source cards. |
-| Local AI | Processes requests on your device by default. |
-| Private Compute | Optional access to larger models with explicit consent. |
-| Agent access to memory | Read-only retrieval of local memory and context; no data changes or actions. |
-| PUKNO Sync | Planned cross-device memory with end-to-end encryption. Not available yet. |
-| Agent actions | Multi-agent coordination and task execution are planned. Not available yet. |
-| Windows and Linux | Planned; macOS is the initial focus. |
-
-Planned features describe the direction of the product, not capabilities available today.
-
-## Get early access
-
-Every day adds to your personal memory. Help shape what PUKNO becomes next.
-
-**[Get Early Access →](https://pukno.ai/#notify)**
-
----
+Agents currently have read-only access to memory. They can retrieve context but cannot change your data or take actions for you. Agent actions, multi-agent coordination, cross-device sync, and Windows and Linux support are planned, not available in the current beta.
 
 ## About this repository
 
-This repository contains the **PUKNO marketing website**, not the Mac application’s source code. It is a bilingual static site with English and Greek pages, light/dark themes, product galleries, and an embedded Tally signup form.
-
-### Project structure
-
-```text
-pukno.ai/
-├── assets/
-│   ├── site.css          # Shared styles, themes, and responsive layouts
-│   ├── site.js           # Tabs, accordions, theme switching, and site interactions
-│   ├── gallery.js        # Product galleries, swipe navigation, and enlarged viewer
-│   ├── theme-init.js     # Restores the saved theme before rendering
-│   ├── screenshots/     # Product screenshots
-│   ├── destinations/    # Supporting website imagery
-│   ├── audio/
-│   └── ...              # Logo assets
-├── index.html            # English
-├── index-el.html         # Greek
-├── CNAME                 # Custom domain for GitHub Pages
-└── README.md
-```
+This is the **PUKNO website**, not the Mac app’s source code. It contains English and Greek landing pages, the interactive product demo and an English knowledge base. No package installation or build step is required.
 
 ### Preview locally
 
-From the repository root, run:
+From the directory containing `index.html`, run:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open [the English page](http://localhost:8000/index.html) or [the Greek page](http://localhost:8000/index-el.html). No package installation or build step is required.
+Open the [English landing page](http://localhost:8000/index.html), [Greek landing page](http://localhost:8000/index-el.html) or [knowledge base](http://localhost:8000/knowledge.html).
 
-### Editing content
+### Editing the site
 
-- Edit English copy in `index.html` and Greek copy in `index-el.html`.
-- Keep section IDs aligned so the language switch preserves the current section.
-- Both pages share CSS and JavaScript. The `ui-text` JSON in each page supplies translated labels for shared site interactions; gallery captions and controls are in the HTML.
-- Product galleries appear under Remember, Find, and Ask. Keep the screenshot order aligned between languages and provide translated captions and accessible labels.
-- Clicking a category starts at its first image. Arrows and swipes continue across categories; the enlarged viewer supports keyboard navigation and full-size zoom.
-- Screenshots and the video walkthrough retain their original language. The signup form is hosted by Tally; translating its contents requires configuring a Greek form and updating the Greek page’s `data-tally-src`.
+| Area | Files |
+| --- | --- |
+| Landing pages and FAQs | `index.html` and `index-el.html`. Keep section IDs aligned and update both translations. |
+| Shared layout and interactions | `assets/site.css`, `assets/site.js`, `assets/theme-init.js` and `assets/platform-hero.css` |
+| Interactive demo | `assets/product-demo.css`, `assets/product-demo.js` and the `assets/product-*.js` feature modules |
+| Knowledge base | `knowledge.html`, `assets/knowledge.js` and `assets/guide-directory.js` |
+| Guides | `guides/en/`, `assets/guide.js` and `assets/guide-walkthrough.js` |
+
+To add a video in `assets/guide-videos.js`, use the guide filename without `.html` as the key and `guideMedia(folder, video, thumbnail)` as the value. The R2 folder must contain the MP4 under `VIDEO/` and the PNG under `THUMBNAILS/`. Check both the knowledge base card and the guide’s `#video` link.
 
 ### Deployment
 
-Deploy both HTML files and the `assets/` directory together to GitHub Pages or another static host, preserving their relative paths. Keep `CNAME` when deploying to the existing custom domain.
-
-JavaScript runs in the visitor’s browser; there is no server-side application or build pipeline required by this site. Tally handles signup submissions, and the video walkthrough is embedded from YouTube. These external services require an internet connection.
+Publish `index.html`, `index-el.html`, `knowledge.html`, `guides/` and `assets/` together, preserving their relative paths. Keep `CNAME` for the existing GitHub Pages domain. The site is static; the beta request form uses Tally and guide videos play directly from Cloudflare R2 using native browser controls. Both services require an internet connection.
