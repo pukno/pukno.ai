@@ -98,12 +98,15 @@
             player.preload = 'none';
             player.poster = video.poster;
             player.src = video.src;
-            const external = document.createElement('a');
-            external.href = video.src;
-            external.target = '_blank';
-            external.rel = 'noopener';
-            external.textContent = 'Open video in a new tab ↗';
-            watch.append(player, external);
+            watch.append(player);
+            if (video.youtubeId) {
+                const external = document.createElement('a');
+                external.href = 'https://youtu.be/' + video.youtubeId;
+                external.target = '_blank';
+                external.rel = 'noopener';
+                external.textContent = 'Watch on YouTube ↗';
+                watch.append(external);
+            }
         } else if (!watching) {
             watch.querySelector('video')?.pause();
             watch.replaceChildren();
