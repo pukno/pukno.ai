@@ -91,16 +91,21 @@
         watch.hidden = !watching;
         demo.hidden = reading || watching;
         if (watching && !watch.firstChild) {
-            const player = document.createElement('iframe');
-            player.title = document.querySelector('h1').innerText;
-            player.src = 'https://www.youtube-nocookie.com/embed/' + video;
-            player.allowFullscreen = true;
+            const player = document.createElement('video');
+            player.setAttribute('aria-label', document.querySelector('h1').innerText);
+            player.controls = true;
+            player.playsInline = true;
+            player.preload = 'none';
+            player.poster = video.poster;
+            player.src = video.src;
             const external = document.createElement('a');
-            external.href = 'https://youtu.be/' + video;
-            external.textContent = 'Watch on YouTube ↗';
+            external.href = video.src;
+            external.target = '_blank';
+            external.rel = 'noopener';
+            external.textContent = 'Open video in a new tab ↗';
             watch.append(player, external);
         } else if (!watching) {
-            // Removing the iframe also stops playback in the background.
+            watch.querySelector('video')?.pause();
             watch.replaceChildren();
         }
         if (!demo.hidden) render();
