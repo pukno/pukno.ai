@@ -1,0 +1,78 @@
+.beta {
+    text-align: center;
+    padding: clamp(110px, 16vh, 180px) 20px 60px;
+    background: radial-gradient(ellipse at 50% 32%, #35f4e619, transparent 62%);
+    color: var(--white);
+}
+#beta-title span { white-space: nowrap; }
+.beta-logo { display: inline-block; width: .84em; vertical-align: -.06em; margin-right: .2em; border-radius: 24%; }
+.beta-heading { position: relative; width: fit-content; margin: 20px auto; }
+#beta-title { margin: 0; }
+#beta-email { scroll-margin-block: 42vh; }
+.beta-sticker {
+    position: absolute;
+    left: calc(100% + 2vw);
+    top: 0;
+    white-space: nowrap;
+    font-family: inherit;
+    cursor: pointer;
+    padding: .55em .85em .55em 3.2em;
+    transform: rotate(-8deg);
+    background: #fffaf0;
+    color: #11251f;
+    border: .2em solid white;
+    border-radius: 1.4em .85em .85em 1.4em;
+    box-shadow: 0 3px 4px #17291c14, 0 10px 24px #17291c26;
+    font-size: clamp(14px, 1.65vw, 23px);
+    line-height: 1.1;
+    letter-spacing: -.04em;
+}
+.beta-sticker strong { font-weight: 850; }
+.beta-sticker em { display: block; font-family: 'Bradley Hand', 'Segoe Print', Georgia, serif; color: #17604b; }
+.beta-sticker::before {
+    content: '';
+    position: absolute;
+    inset: -.5em auto -.3em -.35em;
+    width: 3.65em;
+    background: url('christmas-tree.svg') center / contain no-repeat;
+}
+.beta-sticker::after {
+    content: '✦';
+    position: absolute;
+    top: -.9em;
+    right: -.6em;
+    color: #e8ad36;
+    text-shadow: -.6em -.45em #ffda7e;
+}
+#beta-title:lang(el) { font-size: min(6vw, 90px); }
+@media (max-width: 980px) {
+    #beta { padding-top: 156px; }
+    .beta-heading { width: auto; }
+    .beta-sticker { inset: auto 10px calc(100% + 16px) auto; }
+    #beta-title:lang(el) { font-size: clamp(32px, 8vw, 60px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .beta-sticker { animation: gift-float 4s ease-in-out infinite alternate; transition: translate .2s, rotate .2s; }
+    .beta-sticker:is(:hover, :focus-visible) { translate: 0 -4px; rotate: 4deg; }
+    @keyframes gift-float { to { transform: translateY(-6px) rotate(-6deg); } }
+}
+.beta h1 { margin: 20px auto; font-size: clamp(42px, 7vw, 100px); line-height: 1.04; letter-spacing: -.055em; text-wrap: balance; }
+.beta p { font-size: clamp(18px, 2vw, 25px); line-height: 1.45; margin: 16px auto 28px; text-wrap: balance; }
+.beta small { display: block; color: var(--grey); font-size: 14px; margin: 12px auto; }
+.beta small:empty { display: none; }
+.beta small a, .beta-help { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.beta-form { display: flex; max-width: 520px; margin: 32px auto 18px; padding: 6px; border-radius: 40px; background: var(--control-bg, #191919); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.beta-form input[type=email] { flex: 1; min-width: 0; border-radius: 30px; border: 0; background: transparent; padding: 15px 20px; font: inherit; color: inherit; }
+.beta .btn.primary { background: #35f4e6; color: #071d1c; border: none; border-radius: 40px; font-size: 16px; font-weight: 650; cursor: pointer; }
+.beta button:disabled { opacity: .6; cursor: wait; }
+.beta-discover { display: inline-block; margin-top: 40px; }
+.download-nav .brand { margin-right: auto; }
+.beta-setup { max-width: 860px; margin: 48px auto 0; padding-top: 32px; border-top: 1px solid var(--line); }
+.beta-setup h2 { font-size: clamp(30px, 4vw, 54px); letter-spacing: -.04em; }
+.beta-setup video { width: 100%; aspect-ratio: 16/9; border-radius: 22px; background: black; box-shadow: var(--shadow); }
+.beta-setup ol { display: flex; justify-content: space-around; gap: 24px; padding: 0; margin: 36px auto; list-style-position: inside; }
+@media (max-width: 600px) {
+    #beta-title { font-size: clamp(32px, 10vw, 42px); }
+    .beta-form { flex-direction: column; border-radius: 26px; gap: 6px; }
+    .beta-setup ol { flex-direction: column; gap: 12px; }
+}
