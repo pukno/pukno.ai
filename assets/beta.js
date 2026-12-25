@@ -9,6 +9,10 @@ if (location.protocol === 'file:') {
     downloadLink.pathname += 'index.html';
 }
 
+document.querySelector('.beta-sticker')?.addEventListener('click', () => {
+    betaForm.elements.email.focus();
+});
+
 function resetBetaForm() {
     betaButton.disabled = false;
     betaStatus.textContent = '';

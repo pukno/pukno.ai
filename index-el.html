@@ -87,13 +87,17 @@
     </header>
     <main id="top">
         <section class="beta" id="beta" aria-labelledby="beta-title">
-            <img class="beta-logo" src="assets/pukno-logo-lightmode.JPG" data-light-src="assets/pukno-logo-lightmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG" alt="">
-            <!-- Remove this sticker after Christmas. -->
-            <span class="beta-sticker">🎄 Η Public Beta είναι εδώ!</span>
-            <h1 id="beta-title">Το PUKNO είναι εδώ.</h1>
+            <div class="beta-heading">
+                <h1 id="beta-title"><span><img class="beta-logo" src="assets/pukno-logo-lightmode.JPG" data-light-src="assets/pukno-logo-lightmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG" alt="">Το PUKNO</span> είναι εδώ.</h1>
+                <!-- Remove this sticker after Christmas. -->
+                <button class="beta-sticker" type="button">
+                    <em>Κατέβασε την</em>
+                    <strong>Public Beta</strong>
+                </button>
+            </div>
             <p>Προσωπική νοημοσύνη για το Mac σου.<br>Με σεβασμό στην ιδιωτικότητά σου.</p>
             <form class="beta-form" action="https://ikiform.com/f/frm_rhghv1p2rtvge1nt" method="POST">
-                <input type="email" name="email" autocomplete="email" placeholder="Η διεύθυνση email σου" aria-label="Η διεύθυνση email σου" aria-describedby="email-purpose" required>
+                <input id="beta-email" type="email" name="email" autocomplete="email" placeholder="Η διεύθυνση email σου" aria-label="Η διεύθυνση email σου" aria-describedby="email-purpose" required>
                 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
                 <input type="hidden" name="_redirect" value="https://pukno.ai/download/?lang=el#start">
                 <button class="btn primary" type="submit"><i class="fa-brands fa-apple" aria-hidden="true"></i> Λήψη ↓</button>
