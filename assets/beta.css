@@ -1,0 +1,38 @@
+.beta {
+    text-align: center;
+    padding: clamp(110px, 16vh, 180px) 20px 60px;
+    background: radial-gradient(ellipse at 50% 32%, #35f4e619, transparent 62%);
+    color: var(--white);
+}
+.beta-logo { display: block; width: 76px; margin: auto; border-radius: 24%; }
+.beta-sticker {
+    display: inline-block;
+    transform: rotate(-6deg) translate(55%, -20px);
+    background: #9afff7;
+    color: #0a2423;
+    border: 3px solid white;
+    padding: 9px 16px;
+    border-radius: 40px;
+    font-weight: 700;
+    box-shadow: 0 6px 20px #005f5529;
+}
+.beta h1 { margin: 20px auto; font-size: clamp(42px, 7vw, 100px); line-height: 1.04; letter-spacing: -.055em; text-wrap: balance; }
+.beta p { font-size: clamp(18px, 2vw, 25px); line-height: 1.45; margin: 16px auto 28px; text-wrap: balance; }
+.beta small { display: block; color: var(--grey); font-size: 14px; margin: 12px auto; }
+.beta small:empty { display: none; }
+.beta small a, .beta-help { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.beta-form { display: flex; max-width: 520px; margin: 32px auto 18px; padding: 6px; border-radius: 40px; background: var(--control-bg, #191919); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.beta-form input[type=email] { flex: 1; min-width: 0; border-radius: 30px; border: 0; background: transparent; padding: 15px 20px; font: inherit; color: inherit; }
+.beta .btn.primary { background: #35f4e6; color: #071d1c; border: none; border-radius: 40px; font-size: 16px; font-weight: 650; cursor: pointer; }
+.beta button:disabled { opacity: .6; cursor: wait; }
+.beta-discover { display: inline-block; margin-top: 40px; }
+.download-nav .brand { margin-right: auto; }
+.beta-setup { max-width: 860px; margin: 48px auto 0; padding-top: 32px; border-top: 1px solid var(--line); }
+.beta-setup h2 { font-size: clamp(30px, 4vw, 54px); letter-spacing: -.04em; }
+.beta-setup video { width: 100%; aspect-ratio: 16/9; border-radius: 22px; background: black; box-shadow: var(--shadow); }
+.beta-setup ol { display: flex; justify-content: space-around; gap: 24px; padding: 0; margin: 36px auto; list-style-position: inside; }
+@media (max-width: 600px) {
+    .beta-sticker { transform: rotate(-5deg); margin-top: 14px; }
+    .beta-form { flex-direction: column; border-radius: 26px; gap: 6px; }
+    .beta-setup ol { flex-direction: column; gap: 12px; }
+}

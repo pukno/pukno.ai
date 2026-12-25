@@ -74,49 +74,6 @@ privacyCards.forEach(card => {
     });
 });
 
-const themeToggle = document.querySelector('.theme-toggle');
-const applyTheme = theme => {
-    document.documentElement.dataset.theme = theme;
-    const label = theme === 'light' ? ui.dark : ui.light;
-    themeToggle.setAttribute('aria-label', label);
-    themeToggle.title = label;
-    document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#ffffff' : '#090909';
-    document.querySelectorAll('img[data-light-src]').forEach(img => {
-        img.src = theme === 'light' ? img.dataset.lightSrc : img.dataset.darkSrc;
-    });
-};
-applyTheme(resolveTheme());
-systemThemeQuery?.addEventListener('change', () => {
-    if (!preferredTheme) applyTheme(resolveTheme());
-});
-themeToggle.addEventListener('click', () => {
-    const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    preferredTheme = theme;
-    applyTheme(theme);
-    try { localStorage.setItem('pukno-theme', theme); } catch (_) { /* The toggle still works without storage. */ }
-});
-
-var tallyDocument = document;
-var tallyEmbedUrl = "https://tally.so/widgets/embed.js";
-var loadTallyEmbeds = function () {
-    if (typeof Tally !== "undefined") {
-        Tally.loadEmbeds();
-    } else {
-        tallyDocument.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (iframe) {
-            iframe.src = iframe.dataset.tallySrc;
-        });
-    }
-};
-if (typeof Tally !== "undefined") {
-    loadTallyEmbeds();
-} else if (tallyDocument.querySelector('script[src="' + tallyEmbedUrl + '"]') === null) {
-    var tallyScript = tallyDocument.createElement("script");
-    tallyScript.src = tallyEmbedUrl;
-    tallyScript.onload = loadTallyEmbeds;
-    tallyScript.onerror = loadTallyEmbeds;
-    tallyDocument.body.appendChild(tallyScript);
-}
-
 const ob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ob.unobserve(e.target) } }), { threshold: .12 }); document.querySelectorAll('.reveal').forEach(el => ob.observe(el));
 
 const heroSlider = document.getElementById('hero-slider');
@@ -287,12 +244,10 @@ if (researchAudio && researchAudioToggle && researchAudioGlyph && researchAudioP
 const languageToggle = document.querySelector('.language-toggle');
 const languagePage = languageToggle.getAttribute('href');
 const updateLanguageLink = () => {
-    let anchor = location.hash === '#notify' ? '#notify' : '#top';
-    if (anchor !== '#notify') {
-        document.querySelectorAll('main > section[id]').forEach(section => {
-            if (section.getBoundingClientRect().top <= innerHeight * .45) anchor = `#${section.id}`;
-        });
-    }
+    let anchor = '#top';
+    document.querySelectorAll('main > section[id]').forEach(section => {
+        if (section.getBoundingClientRect().top <= innerHeight * .45) anchor = `#${section.id}`;
+    });
     languageToggle.href = languagePage + anchor;
 };
 languageToggle.addEventListener('click', updateLanguageLink);

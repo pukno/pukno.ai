@@ -42,6 +42,7 @@
     <link rel="stylesheet" href="assets/platform-hero.css">
     <link rel="stylesheet" href="assets/hero-refinements.css">
     <link rel="stylesheet" href="assets/product-demo.css">
+    <link rel="stylesheet" href="assets/beta.css">
 </head>
 
 <body>
@@ -58,7 +59,7 @@
                 <a href="#faq" data-nav-link>FAQ</a>
                 <a href="knowledge.html">Knowledge Base</a>
             </nav>
-            <a class="pill" href="#notify" aria-haspopup="dialog">Download</a>
+            <a class="pill" href="#beta">Download</a>
             <a class="language-toggle" href="index-el.html" hreflang="el" aria-label="Switch to Greek" title="Switch to Greek"><span lang="en" class="is-current">EN</span><span aria-hidden="true">/</span><span lang="el">ΕΛ</span></a>
             <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
                 <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
@@ -84,6 +85,24 @@
         </nav>
     </header>
     <main id="top">
+        <section class="beta" id="beta" aria-labelledby="beta-title">
+            <img class="beta-logo" src="assets/pukno-logo-lightmode.JPG" data-light-src="assets/pukno-logo-lightmode.JPG" data-dark-src="assets/pukno-logo-darkmode.JPG" alt="">
+            <!-- Remove this sticker after Christmas. -->
+            <span class="beta-sticker">🎄 Public Beta is here!</span>
+            <h1 id="beta-title">PUKNO is here.</h1>
+            <p>Personalised intelligence for your Mac.<br>Private by design. Yours by nature.</p>
+            <form class="beta-form" action="https://ikiform.com/f/frm_rhghv1p2rtvge1nt" method="POST">
+                <input type="email" name="email" autocomplete="email" placeholder="Your email address" aria-label="Your email address" aria-describedby="email-purpose" required>
+                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+                <input type="hidden" name="_redirect" value="https://pukno.ai/download/#start">
+                <button class="btn primary" type="submit"><i class="fa-brands fa-apple" aria-hidden="true"></i> Download ↓</button>
+            </form>
+            <small role="status"></small>
+            <small id="email-purpose">Share your email to receive beta updates.</small>
+            <small>Don't want to share your email? <a class="beta-skip" href="download/#start">Download here.</a></small>
+            <small>macOS 15+ · Apple Silicon · Public Beta</small>
+            <a class="beta-discover" href="#product">Discover PUKNO ↓</a>
+        </section>
         <section id="product" aria-label="Interactive PUKNO demo">
             <h2 class="demo-heading">Meet PUKNO.</h2>
             <div class="product-demo"></div>
@@ -97,7 +116,7 @@
             <p class="hero-tagline">For your eyes only</p>
             <p class="hero-lead">A local-first personal intelligence platform combining persistent memory, contextual reasoning, AI agents and private computing. Designed to understand you, your knowledge and your work.</p>
             <div class="actions">
-                <a class="btn primary" href="#notify" aria-haspopup="dialog">Download <span aria-hidden="true">↗</span></a>
+                <a class="btn primary" href="#beta">Download <span aria-hidden="true">↗</span></a>
                 <a class="btn secondary" href="#product">Explore PUKNO <span aria-hidden="true">↑</span></a>
             </div>
             <div class="orbit" role="group" aria-label="Five capabilities of PUKNO">
@@ -938,7 +957,7 @@
                 <div class="compare-close reveal">
                     <p>Personal intelligence isn't only about what you can do next.</p>
                     <h3>It starts with remembering<br><span class="gradient">what made you, you.</span></h3>
-                    <a class="btn primary" href="#notify" aria-haspopup="dialog">Download</a>
+                    <a class="btn primary" href="#beta">Download</a>
                 </div>
 
 
@@ -969,7 +988,7 @@
                     <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-2-0" aria-expanded="false" aria-controls="faq-answer-2-0">Will my memory sync across devices?<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-2-0" role="region" aria-labelledby="faq-question-2-0" inert><div><p>PUKNO Sync is planned, not available yet. It is designed to connect your memory across devices using end-to-end encryption, so only your authorized devices can read it.</p></div></div></article>
                     <article class="faq-card"><h3><button class="faq-question" type="button" id="faq-question-2-1" aria-expanded="false" aria-controls="faq-answer-2-1">Can PUKNO take actions for me?<span class="faq-icon" aria-hidden="true"></span></button></h3><div class="faq-answer" id="faq-answer-2-1" role="region" aria-labelledby="faq-question-2-1" inert><div><p>Not yet. Agents can currently read your local memory and retrieve context, but cannot change data or take actions. Multi-agent coordination and task execution are planned.</p></div></div></article>
                 </div>
-                <div class="faq-cta"><div><h3>Want to try PUKNO?</h3><p>Get the private beta download link by email.</p></div><a class="pill" href="#notify" aria-haspopup="dialog">Download</a></div>
+                <div class="faq-cta"><div><h3>Want to try PUKNO?</h3><p>Download the Public Beta for Apple Silicon Macs.</p></div><a class="pill" href="#beta">Download</a></div>
             </div>
         </section>
 
@@ -1131,7 +1150,7 @@
                     </article>
                 </div>
                 <p class="lead">Personalised intelligence for your eyes only.</p>
-                <a class="btn primary notify-trigger" href="#notify" aria-haspopup="dialog">
+                <a class="btn primary" href="#beta">
                     <i class="fa-brands fa-apple" aria-hidden="true"></i>
                     Download
                 </a>
@@ -1139,38 +1158,6 @@
             </div>
         </section>
     </main>
-
-
-
-
-
-
-
-
-
-
-
-
-    <div id="notify" class="notify-modal">
-        <a href="#early" class="notify-modal-bg" aria-label="Close notification form"></a>
-
-        <div class="notify-modal-content" role="dialog" aria-modal="true" aria-labelledby="notify-title"
-            aria-describedby="notify-description">
-            <a class="notify-modal-close" href="#early" aria-label="Close notification form">✕</a>
-
-            <div class="notify-modal-head">
-                <h3 id="notify-title" class="notify-modal-title">Download PUKNO for Mac</h3>
-                <p id="notify-description" class="notify-modal-sub">PUKNO is in private beta. Enter your email address below and we’ll send you a download link.</p>
-            </div>
-
-            <div class="notify-modal-body">
-                <iframe
-                    data-tally-src="https://tally.so/embed/vGekoA?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-                    loading="lazy" width="100%" height="170" frameborder="0" marginheight="0" marginwidth="0"
-                    title="PUKNO private beta download request"></iframe>
-            </div>
-        </div>
-    </div>
 
     <footer>
         <div class="footerin">
@@ -1199,6 +1186,8 @@
         </div>
     </footer>
     <script id="ui-text" type="application/json">{"light": "Switch to light mode", "dark": "Switch to dark mode", "open": "Open navigation", "close": "Close navigation", "of": "of", "play": "Play", "pause": "Pause", "queries": ["What bike rides did I look into this year?", "Find the paper I read about private AI on GPUs.", "Show me the photos from the trip where I read the Dan Brown book.", "What trips did I look into taking this year?", "What places did I research for a weekend getaway?"]}</script>
+    <script src="assets/theme-toggle.js"></script>
+    <script src="assets/beta.js"></script>
     <script src="assets/site.js"></script>
     <script async defer src="https://buttons.github.io/buttons.js"></script>
 
