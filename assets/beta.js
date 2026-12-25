@@ -2,6 +2,12 @@ const betaForm = document.querySelector('.beta-form');
 const betaStatus = document.querySelector('.beta [role="status"]');
 const betaButton = betaForm.querySelector('button');
 const greek = document.documentElement.lang === 'el';
+const downloadLink = document.querySelector('.beta-skip');
+
+// A file:// preview has no web server to resolve a directory's index page.
+if (location.protocol === 'file:') {
+    downloadLink.pathname += 'index.html';
+}
 
 function resetBetaForm() {
     betaButton.disabled = false;
@@ -30,7 +36,7 @@ betaForm.addEventListener('submit', async event => {
             return;
         }
         betaStatus.textContent = greek ? 'Ευχαριστούμε! Η λήψη ξεκινά…' : 'Thanks! Starting your download…';
-        location.assign(document.querySelector('.beta-skip').href);
+        location.assign(downloadLink.href);
     } catch {
         betaButton.disabled = false;
         betaStatus.textContent = greek ? 'Δοκίμασε ξανά ή συνέχισε χωρίς email.' : 'Please try again or download without email.';
