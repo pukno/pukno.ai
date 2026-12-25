@@ -392,8 +392,17 @@ const icons = {
     const lookup = find('.pd-lookup');
     let showTimelineEvent;
     const skills = find('.pd-skills'), pick = find('.pk-pick');
-    find('[data-action=theme]').setAttribute('aria-pressed', 'false');
     const preferences = createProductSettings(root, settings, t, icon);
+    const themeButton = find('[data-action=theme]');
+    function syncPageTheme() {
+        const dark = document.documentElement.dataset.theme === 'dark';
+        if (root.classList.contains('pd-dark') !== dark) preferences.toggleTheme();
+        themeButton.setAttribute('aria-pressed', dark);
+    }
+    syncPageTheme();
+    new MutationObserver(syncPageTheme).observe(document.documentElement, {
+        attributeFilter: ['data-theme']
+    });
     function switchScreen(screen) {
         library.hidden = screen !== 'artifacts';
         settings.hidden = screen !== 'settings';
